@@ -11,6 +11,7 @@ import { AiPlannerWizard } from '@/components/AiPlannerWizard';
 import { RequirementFormModal } from '@/components/RequirementFormModal';
 import { WhatsAppChatbotWidget } from '@/components/WhatsAppChatbotWidget';
 import { Footer } from '@/components/Footer';
+import { useLanguage } from '@/context/LanguageContext';
 
 const INDIAN_WEDDING_CEREMONIES = [
   {
@@ -76,6 +77,7 @@ const SIGNATURE_PREVIEW_ITEMS = [
 
 export default function HomePage() {
   const router = useRouter();
+  const { t } = useLanguage();
   const [plannerOpen, setPlannerOpen] = useState(false);
   const [rfqOpen, setRfqOpen] = useState(false);
   const [rfqInitialData, setRfqInitialData] = useState<any | null>(null);
@@ -110,13 +112,13 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="space-y-2 max-w-2xl">
               <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#B38E36] block">
-                Multi-Day Celebrations in Dubai
+                {t('multiDayKicker')}
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1A16]">
-                Every Function, Styled to Perfection
+                {t('multiDayTitle')}
               </h2>
               <p className="text-sm text-[#474036]">
-                From intimate morning Haldi rituals to 600-guest grand ballroom receptions across Dubai’s premier resorts.
+                {t('multiDayDesc')}
               </p>
             </div>
             <button
@@ -124,7 +126,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-[#E2D4B7] text-xs font-bold text-[#785E1A] hover:bg-[#F6EED8] transition-colors shadow-sm self-start md:self-auto"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#B38E36]" />
-              <span>Plan All 4 Functions</span>
+              <span>{t('planAll4')}</span>
             </button>
           </div>
 
@@ -174,13 +176,13 @@ export default function HomePage() {
             <div className="max-w-2xl space-y-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F6EED8] border border-[#E2D4B7] text-[#785E1A] text-[11px] font-bold uppercase tracking-widest">
                 <Compass className="w-3.5 h-3.5 text-[#B38E36]" />
-                Curated Atelier Preview
+                {t('curatedKicker')}
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1A16]">
-                Signature In-House Inventory
+                {t('curatedTitle')}
               </h2>
               <p className="text-sm text-[#474036]">
-                A glimpse of our owned wedding architecture. Explore the full 26+ piece catalog inside the studio.
+                {t('curatedDesc')}
               </p>
             </div>
 
@@ -188,7 +190,7 @@ export default function HomePage() {
               href="/studio"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1E1A16] text-white hover:bg-[#B38E36] transition-colors text-xs sm:text-sm font-bold shadow-md self-start md:self-auto"
             >
-              <span>Open Full Inventory Studio</span>
+              <span>{t('openFullStudio')}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -249,17 +251,17 @@ export default function HomePage() {
               <div className="p-7 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <h3 className="font-serif text-2xl font-bold text-[#1E1A16]">
-                    The Champagne Atelier Lounge
+                    {t('atelierSuiteTitle')}
                   </h3>
                   <p className="text-sm text-[#474036] leading-relaxed">
-                    Experience custom floral palettes, silk swatches, brass architectural samples, and live 4K AI ballroom previews with our senior wedding directors.
+                    {t('atelierSuiteDesc')}
                   </p>
                 </div>
                 <button
                   onClick={() => handleOpenRfq('Private Atelier Consultation')}
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#785E1A] hover:text-[#B38E36] transition-colors self-start"
                 >
-                  <span>Book Private Consultation</span>
+                  <span>{t('bookConsult')}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
@@ -279,17 +281,17 @@ export default function HomePage() {
               <div className="p-7 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <h3 className="font-serif text-2xl font-bold text-[#1E1A16]">
-                    Gold-Foil Suites & Interactive Invites
+                    {t('stationeryTitle')}
                   </h3>
                   <p className="text-sm text-[#474036] leading-relaxed">
-                    Pair bespoke embossed wedding stationery with instant digital invitations, multi-ceremony itineraries, and live WhatsApp guest RSVP tracking.
+                    {t('stationeryDesc')}
                   </p>
                 </div>
                 <Link
                   href="/invitations"
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#785E1A] hover:text-[#B38E36] transition-colors self-start"
                 >
-                  <span>Design Your Invitation</span>
+                  <span>{t('designInvite')}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -303,10 +305,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { href: '/packages', icon: Package, title: 'Luxury Packages', desc: 'Essential, Signature & Royal Luxe bundles' },
-              { href: '/invitations', icon: Mail, title: 'Digital Invitations', desc: 'Interactive invites with live RSVP' },
-              { href: '/portfolio', icon: Camera, title: 'Real Celebrations', desc: 'Past Dubai weddings & case studies' },
-              { href: '/services', icon: HeartHandshake, title: 'Turnkey Services', desc: 'Architecture, lighting & hospitality' },
+              { href: '/packages', icon: Package, title: t('destPackages'), desc: t('destPackagesDesc') },
+              { href: '/invitations', icon: Mail, title: t('destInvitations'), desc: t('destInvitationsDesc') },
+              { href: '/portfolio', icon: Camera, title: t('destPortfolio'), desc: t('destPortfolioDesc') },
+              { href: '/services', icon: HeartHandshake, title: t('destServices'), desc: t('destServicesDesc') },
             ].map((card, i) => {
               const Icon = card.icon;
               return (

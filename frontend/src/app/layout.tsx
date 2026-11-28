@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 // Dynamic SEO metadata generator reading from backend settings with high-impact luxury defaults
 export async function generateMetadata(): Promise<Metadata> {
@@ -135,7 +136,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased min-h-screen bg-fs-navy text-fs-cream">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

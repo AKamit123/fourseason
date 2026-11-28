@@ -5,6 +5,7 @@ import {
   Sparkles, ArrowRight, Award, Users,
   ShieldCheck, Compass, CheckCircle2, ChevronRight, MapPin
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface HeroSectionProps {
   onOpenPlanner: () => void;
@@ -62,6 +63,7 @@ const DUBAI_VENUES = [
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExploreStudio }) => {
   const [activeIdx, setActiveIdx] = useState(0);
+  const { t } = useLanguage();
   const current = CEREMONY_SHOWCASE[activeIdx];
 
   return (
@@ -82,20 +84,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
               <span className="w-2 h-2 rounded-full bg-[#B38E36] animate-pulse" />
               <span className="font-serif tracking-[0.2em] uppercase text-[10px] font-bold">Four Seasons Atelier</span>
               <span className="text-[#C5BDB0]">•</span>
-              <span className="text-[#474036] text-[11px] font-medium">Indian Weddings in Dubai</span>
+              <span className="text-[#474036] text-[11px] font-medium">{t('heroBadgeRight')}</span>
             </div>
 
             <div className="font-script text-3xl sm:text-4xl text-[#8F6E22] leading-tight">
-              Royal Indian Celebrations, Crafted in Dubai
+              {t('heroScript')}
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1E1A16] tracking-tight leading-[1.06]">
-              Design your grand Indian wedding with{' '}
-              <span className="gold-gradient-text">AI Precision</span>
+              {t('heroTitle1')}{' '}
+              <span className="gold-gradient-text">{t('heroTitleGold')}</span>
             </h1>
 
             <p className="text-sm sm:text-base text-[#474036] leading-relaxed max-w-xl">
-              From sunlit beachfront Haldi courtyards and silk Mehendi jhoolas to live-fire Red Naomi mandaps and 7.3m Sangeet wave stages across Dubai’s iconic palaces — preview your exact decor in 4K before committing your budget.
+              {t('heroDesc')}
             </p>
 
             {/* Primary CTAs */}
@@ -105,7 +107,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
                 className="gold-gradient-btn px-7 py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2.5 group shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all text-white"
               >
                 <Sparkles className="w-4 h-4 text-white transition-transform group-hover:rotate-12" />
-                <span>Plan My Wedding</span>
+                <span>{t('ctaPlan')}</span>
                 <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
               </button>
 
@@ -114,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
                 className="px-6 py-4 rounded-2xl border border-[#DDD5C7] hover:border-[#B38E36] text-[#1E1A16] bg-white/90 hover:bg-[#F6EED8]/60 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
               >
                 <Compass className="w-4 h-4 text-[#B38E36]" />
-                <span>Explore Inventory</span>
+                <span>{t('ctaExplore')}</span>
                 <ChevronRight className="w-4 h-4 text-[#786F62]" />
               </button>
             </div>
@@ -123,19 +125,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#E8E0D2] text-[11px] text-[#474036]">
               <div className="flex items-center gap-2">
                 <Award className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">27+ Years in Dubai</span>
+                <span className="font-semibold">{t('trustYears')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">4,800+ Royal Galas</span>
+                <span className="font-semibold">{t('trustGalas')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">In-House Inventory</span>
+                <span className="font-semibold">{t('trustInventory')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">Live-Fire Approved</span>
+                <span className="font-semibold">{t('trustFire')}</span>
               </div>
             </div>
           </div>
@@ -205,7 +207,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
                   className="w-full py-3 rounded-xl border border-[#E2D4B7] bg-[#FAF8F5] hover:bg-[#F6EED8] text-[#785E1A] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#B38E36]" />
-                  <span>Customize This Ceremony in Studio</span>
+                  <span>{t('customizeCeremony')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -217,7 +219,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
         {/* Prestigious Dubai Venues Strip */}
         <div className="mt-14 pt-8 border-t border-[#E8E0D2] text-center">
           <span className="text-[10px] font-bold tracking-[0.25em] text-[#785E1A] uppercase block mb-4">
-            PREFERRED DECOR ATELIER AT DUBAI’S ICONIC VENUES
+            {t('venuesHeading')}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5">
             {DUBAI_VENUES.map((v, i) => (

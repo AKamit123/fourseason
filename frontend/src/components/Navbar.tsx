@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sparkles, Shield, FileText } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface NavbarProps {
   onOpenPlanner?: () => void;
@@ -18,17 +19,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [lang, setLang] = useState<'en' | 'ar' | 'ru'>('en');
+  const { lang, setLang, t } = useLanguage();
 
-  const handleLanguageChange = (nextLang: 'en' | 'ar' | 'ru') => {
+  const handleLanguageChange = (nextLang: 'en' | 'ar') => {
     setLang(nextLang);
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = nextLang;
-      document.documentElement.dir = nextLang === 'ar' ? 'rtl' : 'ltr';
-    }
-    try {
-      localStorage.setItem('fs_lang', nextLang);
-    } catch (_) {}
   };
 
   useEffect(() => {
@@ -40,12 +34,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/studio', label: 'Inventory Studio', badge: 'AI' },
-    { href: '/packages', label: 'Packages' },
-    { href: '/invitations', label: 'Invitations' },
-    { href: '/portfolio', label: 'Portfolio' },
-    { href: '/services', label: 'Services' },
+    { href: '/', label: t('navHome') },
+    { href: '/studio', label: t('navStudio'), badge: 'AI' },
+    { href: '/packages', label: t('navPackages') },
+    { href: '/invitations', label: t('navInvitations') },
+    { href: '/portfolio', label: t('navPortfolio') },
+    { href: '/services', label: t('navServices') },
   ];
 
   return (
@@ -73,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 FOUR SEASONS
               </span>
               <span className="text-[7.5px] sm:text-[8.5px] tracking-[0.18em] text-[#8F6E22] font-semibold uppercase truncate hidden min-[360px]:block">
-                Luxury Events Atelier
+                {t('brandSub')}
               </span>
             </div>
           </Link>
@@ -119,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="gold-gradient-btn px-2.5 sm:px-3.5 py-1.5 sm:py-1.8 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-md shadow-[#B38E36]/20 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap text-white"
             >
               <Sparkles className="w-3.5 h-3.5 text-white flex-shrink-0 animate-pulse" />
-              <span className="hidden min-[420px]:inline">Plan with AI</span>
+              <span className="hidden min-[420px]:inline">{t('planWithAi')}</span>
               <span className="min-[420px]:hidden">AI</span>
             </button>
 
@@ -128,12 +122,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold border border-[#B38E36]/40 text-[#785E1A] bg-[#FAF5E8] hover:bg-[#F3E7CA] transition-colors flex items-center gap-1 whitespace-nowrap"
             >
               <FileText className="w-3 h-3 text-[#B38E36] flex-shrink-0" />
-              <span className="hidden sm:inline">Get Quote</span>
+              <span className="hidden sm:inline">{t('getQuote')}</span>
             </button>
 
-            {/* Language Switcher (EN | AR RTL | RU) */}
+            {/* Language Switcher (EN | AR RTL) */}
             <div className="hidden lg:flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
-              {(['en', 'ar', 'ru'] as const).map((code) => (
+              {(['en', 'ar'] as const).map((code) => (
                 <button
                   key={code}
                   onClick={() => handleLanguageChange(code)}

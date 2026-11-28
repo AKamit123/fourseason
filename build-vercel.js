@@ -29,13 +29,7 @@ try {
     fs.rmSync(destNext, { recursive: true, force: true });
   }
 
-  // 1. Install root & frontend dependencies (root node_modules required for Vercel .nft.json serverless traces)
-  console.log('> Installing root dependencies for Vercel serverless tracing...');
-  execSync('npm install --omit=dev --legacy-peer-deps --no-audit', {
-    cwd: __dirname,
-    stdio: 'inherit',
-  });
-
+  // 1. Install frontend dependencies & build Next.js FIRST (before root node_modules)
   console.log('> Installing frontend dependencies...');
   execSync('npm install --include=dev --legacy-peer-deps --no-audit', {
     cwd: frontendDir,
@@ -48,6 +42,13 @@ try {
     cwd: frontendDir,
     stdio: 'inherit',
     env,
+  });
+
+  // 3. Install root dependencies for Vercel .nft.json serverless tracing
+  console.log('> Installing root dependencies for Vercel serverless tracing...');
+  execSync('npm install --omit=dev --no-package-lock --legacy-peer-deps --no-audit', {
+    cwd: __dirname,
+    stdio: 'inherit',
   });
 
   // 3. Clean and mirror fresh .next and public to root
