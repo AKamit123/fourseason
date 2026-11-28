@@ -17,10 +17,10 @@ export const Footer: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] via-[#B38E36] to-[#8F6E22] flex items-center justify-center shadow-md text-white font-serif font-bold text-xl">
-                4S
+                WI
               </div>
               <div>
-                <span className="font-serif font-bold text-lg text-[#1E1A16] block">FOUR SEASONS</span>
+                <span className="font-serif font-bold text-lg text-[#1E1A16] block">WED IT</span>
                 <span className="text-[9px] tracking-[0.2em] text-[#785E1A] block uppercase font-bold">
                   {isAr ? 'أتيليه الفعاليات' : 'Events Atelier'}
                 </span>
@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-[#DDD5C7] flex flex-col sm:flex-row items-center justify-between text-xs text-[#786F62] gap-4">
-          <p>{isAr ? '© فور سيزونز لتنظيم الفعاليات. جميع الحقوق محفوظة.' : '© Four Seasons Events Organizers LLC. All Rights Reserved.'}</p>
+          <p>{isAr ? '© WED IT لتنظيم الفعاليات. جميع الحقوق محفوظة.' : '© WED IT Events Atelier. All Rights Reserved.'}</p>
           <div className="flex items-center gap-6">
             <Link href="/admin" className="text-[#785E1A] font-semibold hover:underline flex items-center gap-1">
               <Shield className="w-3.5 h-3.5" />

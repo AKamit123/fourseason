@@ -185,7 +185,7 @@ export const AcrylicFloralArchCard: React.FC<AcrylicFloralArchCardProps> = ({
               className="text-[9px] tracking-[0.32em] uppercase block font-sans font-bold"
               style={{ color: secondaryColor }}
             >
-              FOUR SEASONS ATELIER
+              WED IT ATELIER
             </span>
             {customMessage && (
               <p

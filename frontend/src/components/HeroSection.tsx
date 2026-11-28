@@ -133,7 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-[#E2D4B7] text-[#785E1A] text-xs font-semibold shadow-sm backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-[#B38E36] animate-pulse" />
-              <span className="font-serif tracking-[0.2em] uppercase text-[10px] font-bold">Four Seasons Atelier</span>
+              <span className="font-serif tracking-[0.2em] uppercase text-[10px] font-bold">WED IT Atelier</span>
               <span className="text-[#C5BDB0]">•</span>
               <span className="text-[#474036] text-[11px] font-medium">{t('heroBadgeRight')}</span>
             </div>

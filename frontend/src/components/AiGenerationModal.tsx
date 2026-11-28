@@ -282,7 +282,7 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                 />
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
                   <span className="text-white/35 font-serif text-3xl font-bold tracking-[0.35em] -rotate-12 uppercase drop-shadow">
-                    FOUR SEASONS
+                    WED IT
                   </span>
                 </div>
                 <div className="absolute top-3 left-3 px-3 py-1 rounded-lg bg-fs-navy/90 text-xs font-bold text-emerald-400 border border-emerald-500/40 backdrop-blur-md flex items-center gap-1.5">

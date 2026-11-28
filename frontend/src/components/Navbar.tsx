@@ -60,11 +60,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Four Seasons"
           >
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#DFBE6F] via-[#B38E36] to-[#8C6A1D] flex items-center justify-center shadow-md shadow-[#B38E36]/25 border border-[#DFBE6F]/40 group-hover:scale-105 transition-transform flex-shrink-0">
-              <span className="font-serif font-bold text-lg sm:text-xl text-white tracking-tight">4S</span>
+              <span className="font-serif font-bold text-lg sm:text-xl text-white tracking-tight">WI</span>
             </div>
             <div className="flex flex-col">
               <span className="font-serif font-bold text-sm sm:text-base lg:text-lg tracking-wider text-[#1E1A16] whitespace-nowrap">
-                FOUR SEASONS
+                WED IT
               </span>
               <span className="text-[7.5px] sm:text-[8.5px] tracking-[0.18em] text-[#8F6E22] font-semibold uppercase truncate hidden min-[360px]:block">
                 {t('brandSub')}

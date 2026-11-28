@@ -4,7 +4,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 
 // Dynamic SEO metadata generator reading from backend settings with high-impact luxury defaults
 export async function generateMetadata(): Promise<Metadata> {
-  const defaultTitle = "Four Seasons | Luxury Wedding & Event Atelier";
+  const defaultTitle = "WED IT | Luxury Wedding & Event Atelier";
   const defaultDesc = "Premier luxury wedding & event organizers. AI-powered event concepting, authentic rental mandaps, wave screen stages, Versace bars, and turnkey celebrations.";
   const defaultKeywords = "luxury wedding planner, event organizers, wedding decor rental, mandap rental, stage design, arabic nikah decor, royal wedding, corporate event planner, four seasons";
   const defaultOgImage = "/reference_assets/luxury_mandap_twilight.jpg";
@@ -37,9 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     keywords,
-    authors: [{ name: seoData.author || "Four Seasons Events Organizers LLC" }],
-    creator: "Four Seasons",
-    publisher: "Four Seasons Events Organizers LLC",
+    authors: [{ name: seoData.author || "WED IT Events Atelier" }],
+    creator: "WED IT",
+    publisher: "WED IT Events Atelier",
     metadataBase: new URL(canonical),
     alternates: {
       canonical: "/",
@@ -53,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: ogTitle,
       description: ogDesc,
       url: canonical,
-      siteName: "Four Seasons — Luxury Events Atelier",
+      siteName: "WED IT — Luxury Events Atelier",
       locale: seoData.locale || "en_AE",
       alternateLocale: ["ar_AE"],
       images: [
@@ -61,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: "Four Seasons — Luxury Indian & Arabic Weddings in Dubai",
+          alt: "WED IT — Luxury Indian & Arabic Weddings in Dubai",
         },
       ],
       type: "website",

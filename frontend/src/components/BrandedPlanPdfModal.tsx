@@ -105,7 +105,7 @@ export const BrandedPlanPdfModal: React.FC<BrandedPlanPdfModalProps> = ({
           <div className="flex items-start justify-between border-b-2 border-[#B38E36] pb-5">
             <div>
               <span className="text-[10px] font-bold tracking-[0.25em] text-[#B38E36] uppercase block">
-                Four Seasons Events · Your Event Plan
+                WED IT Events · Your Event Plan
               </span>
               <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1A16] mt-1">
                 Prepared for {plan.clientName || 'Valued Guest'}
@@ -157,7 +157,7 @@ export const BrandedPlanPdfModal: React.FC<BrandedPlanPdfModalProps> = ({
               {!plan.isVerified && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
                   <span className="text-white/35 font-serif text-3xl sm:text-4xl font-bold tracking-[0.35em] -rotate-12 uppercase drop-shadow">
-                    FOUR SEASONS
+                    WED IT
                   </span>
                 </div>
               )}
