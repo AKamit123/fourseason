@@ -96,85 +96,84 @@ export const PortfolioSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-            {categories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setFilter(c)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
-                  filter === c
-                    ? 'bg-[#B38E36] text-white font-bold shadow-md'
-                    : 'bg-white border border-[#DDD5C7] text-[#474036] hover:bg-[#FAF8F5]'
+        {/* Category Filter Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {categories.map((c) => (
+            <button
+              key={c}
+              onClick={() => setFilter(c)}
+              className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${filter === c
+                  ? 'bg-[#B38E36] text-white font-bold shadow-md'
+                  : 'bg-white border border-[#DDD5C7] text-[#474036] hover:bg-[#FAF8F5]'
                 }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Portfolio Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.map((proj, idx) => (
-            <div
-              key={idx}
-              className="group bg-white rounded-3xl overflow-hidden border border-[#E8E0D2] hover:border-[#B38E36]/50 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl"
             >
-              {/* Cover Image */}
-              <div className="relative h-64 overflow-hidden bg-[#EAE3D6]">
-                <img
-                  src={proj.image}
-                  alt={proj.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-
-                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-[#E2D4B7] text-[10px] font-bold text-[#785E1A] uppercase backdrop-blur-md shadow-sm">
-                  {proj.category}
-                </div>
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-xs text-white">
-                  <span className="flex items-center gap-1.5 font-medium drop-shadow-sm">
-                    <MapPin className="w-3.5 h-3.5 text-[#F6EED8]" />
-                    {proj.location}
-                  </span>
-                  <span className="flex items-center gap-1 text-[11px] text-white/90 drop-shadow-sm">
-                    <Calendar className="w-3 h-3 text-[#F6EED8]" />
-                    {proj.date}
-                  </span>
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <span className="text-[11px] font-serif italic text-[#785E1A] block mb-1">
-                    Client: {proj.client}
-                  </span>
-                  <h4 className="font-serif font-bold text-lg text-[#1E1A16] group-hover:text-[#8F6E22] transition-colors leading-snug">
-                    {proj.title}
-                  </h4>
-                  <p className="text-xs text-[#474036] leading-relaxed mt-2.5">
-                    {proj.desc}
-                  </p>
-                </div>
-
-                {/* Tags */}
-                <div className="pt-4 border-t border-[#E8E0D2] flex flex-wrap gap-1.5">
-                  {proj.tags.map((t, tidx) => (
-                    <span
-                      key={tidx}
-                      className="px-2.5 py-1 rounded-lg bg-[#FAF8F5] text-[10px] font-medium text-[#785E1A] border border-[#E8E0D2]"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+              {c}
+            </button>
           ))}
         </div>
       </div>
-    </section>
+
+      {/* Portfolio Projects Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {filtered.map((proj, idx) => (
+          <div
+            key={idx}
+            className="group bg-white rounded-3xl overflow-hidden border border-[#E8E0D2] hover:border-[#B38E36]/50 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl"
+          >
+            {/* Cover Image */}
+            <div className="relative h-64 overflow-hidden bg-[#EAE3D6]">
+              <img
+                src={proj.image}
+                alt={proj.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+
+              <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 border border-[#E2D4B7] text-[10px] font-bold text-[#785E1A] uppercase backdrop-blur-md shadow-sm">
+                {proj.category}
+              </div>
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-xs text-white">
+                <span className="flex items-center gap-1.5 font-medium drop-shadow-sm">
+                  <MapPin className="w-3.5 h-3.5 text-[#F6EED8]" />
+                  {proj.location}
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-white/90 drop-shadow-sm">
+                  <Calendar className="w-3 h-3 text-[#F6EED8]" />
+                  {proj.date}
+                </span>
+              </div>
+            </div>
+
+            {/* Card Body */}
+            <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <span className="text-[11px] font-serif italic text-[#785E1A] block mb-1">
+                  Client: {proj.client}
+                </span>
+                <h4 className="font-serif font-bold text-lg text-[#1E1A16] group-hover:text-[#8F6E22] transition-colors leading-snug">
+                  {proj.title}
+                </h4>
+                <p className="text-xs text-[#474036] leading-relaxed mt-2.5">
+                  {proj.desc}
+                </p>
+              </div>
+
+              {/* Tags */}
+              <div className="pt-4 border-t border-[#E8E0D2] flex flex-wrap gap-1.5">
+                {proj.tags.map((t, tidx) => (
+                  <span
+                    key={tidx}
+                    className="px-2.5 py-1 rounded-lg bg-[#FAF8F5] text-[10px] font-medium text-[#785E1A] border border-[#E8E0D2]"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    </section >
   );
 };
