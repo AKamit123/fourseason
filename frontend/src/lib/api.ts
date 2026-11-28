@@ -1,11 +1,15 @@
 export const getApiBase = () => {
+  const envUrl = process.env.NEXT_PUBLIC_API_URL;
   if (typeof window !== 'undefined') {
-    // When running in production browser (like *.vercel.app), use relative '/api'
     if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      // Use configured production backend URL if set and non-local; otherwise use Next.js /api serverless route
+      if (envUrl && !envUrl.includes('localhost') && !envUrl.includes('127.0.0.1')) {
+        return envUrl;
+      }
       return '/api';
     }
   }
-  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
+  return envUrl || 'http://localhost:4000/api';
 };
 
 export async function fetchApi<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
