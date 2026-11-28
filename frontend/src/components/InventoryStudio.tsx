@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Sparkles, Plus, Check, Eye, Trash2, ArrowRight, Filter, Search, Layers, Info, X } from 'lucide-react';
 import { api } from '@/lib/api';
 import { DEMO_CATEGORIES, DEMO_ITEMS } from '@/lib/demoData';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface InventoryStudioProps {
   onTriggerAiGeneration: (selectedItems: any[]) => void;
@@ -14,6 +15,8 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   onTriggerAiGeneration,
   onOpenRfqWithCart,
 }) => {
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
   const [categories, setCategories] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -129,7 +132,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
               }`}
             >
               <Sparkles className="w-4 h-4" />
-              <span>{viewMode === 'builder' ? 'Back to Full Catalog' : 'Open Combination Builder'}</span>
+              <span>{viewMode === 'builder' ? (isAr ? 'العودة للكتالوج الكامل' : 'Back to Full Catalog') : (isAr ? 'فتح منشئ التشكيلات' : 'Open Combination Builder')}</span>
               {cartItems.length > 0 && (
                 <span className="w-5 h-5 rounded-full bg-[#B38E36] text-white text-xs flex items-center justify-center font-bold">
                   {cartItems.length}
@@ -148,7 +151,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C8375]" />
               <input
                 type="text"
-                placeholder="Search mandap, 7.3m stage, bar, photobooth, swing..."
+                placeholder={isAr ? 'ابحث عن منداب، مسرح ٧.٣م، بار، أرجوحة...' : 'Search mandap, 7.3m stage, bar, photobooth, swing...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#FAF8F5] border border-[#DDD5C7] text-[#1E1A16] placeholder-[#8C8375] text-xs sm:text-sm focus:outline-none focus:border-[#B38E36]"

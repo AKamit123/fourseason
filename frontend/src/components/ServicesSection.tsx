@@ -2,12 +2,15 @@
 
 import React from 'react';
 import { Sparkles, HeartHandshake, Film, Mail, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ServicesSectionProps {
   onOpenRfq: (serviceName?: string) => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenRfq }) => {
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
   const services = [
     {
       title: 'Bespoke Wedding Architecture & Production',
@@ -66,13 +69,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenRfq }) =
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6EED8] border border-[#E2D4B7] text-[#785E1A] text-xs font-semibold uppercase tracking-wider mb-3">
             <HeartHandshake className="w-3.5 h-3.5 text-[#B38E36]" />
-            Our Atelier Services
+            {isAr ? 'خدمات الأتيليه الشاملة' : 'Our Atelier Services'}
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A16]">
-            Turnkey Luxury Event Services
+            {isAr ? 'خدمات تنفيذ حفلات الزفاف المتكاملة' : 'Turnkey Luxury Event Services'}
           </h2>
           <p className="text-sm text-[#474036] font-normal mt-3 leading-relaxed">
-            From architectural staging and bespoke Dutch florals to AI visual simulation and automated WhatsApp guest concierge.
+            {isAr
+              ? 'من هندسة المسارح وتنسيق الزهور الفاخرة إلى المحاكاة بالذكاء الاصطناعي وخدمة كونسيرج الضيوف عبر واتساب.'
+              : 'From architectural staging and bespoke Dutch florals to AI visual simulation and automated WhatsApp guest concierge.'}
           </p>
         </div>
 

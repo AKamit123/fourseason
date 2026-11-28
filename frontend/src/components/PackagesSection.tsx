@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Check, Sparkles, ArrowRight, Star } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface PackagesSectionProps {
   onSelectPackage: (pkg: any) => void;
@@ -9,6 +10,8 @@ interface PackagesSectionProps {
 }
 
 export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackage, onOpenRfq }) => {
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
   const packages = [
     {
       id: 'essential',
@@ -78,13 +81,15 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6EED8] border border-[#E2D4B7] text-[#785E1A] text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#B38E36]" />
-            Curated Atelier Packages
+            {isAr ? 'باقات الأتيليه المختارة' : 'Curated Atelier Packages'}
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A16]">
-            Pre-Curated Luxury Bundles
+            {isAr ? 'باقات فاخرة جاهزة للتخصيص' : 'Pre-Curated Luxury Bundles'}
           </h2>
           <p className="text-sm text-[#474036] font-normal mt-3 leading-relaxed">
-            Engineered from authentic Four Seasons catalog inventory with bundled production savings. Customize every single element in our AI Studio.
+            {isAr
+              ? 'مصممة من مخزون فور سيزونز الحصري مع توفير شامل للإنتاج. خصص كل عنصر في استوديو الذكاء الاصطناعي.'
+              : 'Engineered from authentic Four Seasons catalog inventory with bundled production savings. Customize every single element in our AI Studio.'}
           </p>
         </div>
 
@@ -102,7 +107,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
               {pkg.star && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#B38E36] text-white text-xs font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5">
                   <Star className="w-3.5 h-3.5 fill-white" />
-                  Most Popular Choice
+                  {isAr ? 'الأكثر طلباً' : 'Most Popular Choice'}
                 </div>
               )}
 
@@ -132,7 +137,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
                 {/* Inclusions List */}
                 <div className="py-6 space-y-3">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#785E1A] block">
-                    Curated Inclusions:
+                    {isAr ? 'المحتويات المشمولة:' : 'Curated Inclusions:'}
                   </span>
                   <ul className="space-y-2.5 text-xs text-[#2D261E]">
                     {pkg.items.map((it, idx) => (
@@ -155,7 +160,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
                       : 'bg-[#1E1A16] text-white hover:bg-[#B38E36] transition-colors shadow-sm'
                   }`}
                 >
-                  Book Package Consultation
+                  {isAr ? 'احجز استشارة الباقة' : 'Book Package Consultation'}
                 </button>
                 <button
                   onClick={() => {
@@ -164,7 +169,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onSelectPackag
                   }}
                   className="w-full py-2.5 rounded-xl bg-[#FAF8F5] border border-[#DDD5C7] text-[#474036] hover:bg-[#F3EDE2] text-xs font-semibold text-center transition-colors block"
                 >
-                  Customize Elements in Studio →
+                  {isAr ? 'خصص العناصر في الاستوديو ←' : 'Customize Elements in Studio →'}
                 </button>
               </div>
             </div>

@@ -5,10 +5,13 @@ import { Mail, Sparkles, Download, Share2, Check, RefreshCw, Palette, Type, Cale
 import { api } from '@/lib/api';
 import { DEMO_TEMPLATES } from '@/lib/demoData';
 import { AcrylicFloralArchCard, InvitationSuiteCard, InvitationVisualVariant } from '@/components/AcrylicFloralArchCard';
+import { useLanguage } from '@/context/LanguageContext';
 
 const TEMPLATE_VARIANTS: InvitationVisualVariant[] = ['floral-arch', 'royal-gold', 'garden-wreath', 'velvet-palace'];
 
 export const DynamicInvitationBuilder: React.FC = () => {
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
   const [templates, setTemplates] = useState<any[]>([]);
   const [selectedTemplate, setSelectedTemplate] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -146,13 +149,15 @@ export const DynamicInvitationBuilder: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6EED8] border border-[#E2D4B7] text-[#785E1A] text-xs font-semibold uppercase tracking-wider mb-3">
             <Mail className="w-3.5 h-3.5 text-[#B38E36]" />
-            Dynamic Digital Invitation Atelier
+            {isAr ? 'أتيليه الدعوات الرقمية التفاعلية' : 'Dynamic Digital Invitation Atelier'}
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A16]">
-            Bespoke Interactive Invitations
+            {isAr ? 'دعوات تفاعلية مصممة خصيصاً' : 'Bespoke Interactive Invitations'}
           </h2>
           <p className="text-sm text-[#474036] font-normal mt-3 leading-relaxed">
-            Customize typography, regal color palettes, event venues, and personal messages in real-time. Share instantly via WhatsApp with live RSVP tracking.
+            {isAr
+              ? 'خصّص الخطوط ولوحات الألوان الملكية وأماكن الحفل والرسائل الشخصية مباشرةً، وشاركها فوراً عبر واتساب مع تتبع الحضور.'
+              : 'Customize typography, regal color palettes, event venues, and personal messages in real-time. Share instantly via WhatsApp with live RSVP tracking.'}
           </p>
         </div>
 

@@ -2,9 +2,12 @@
 
 import React, { useState } from 'react';
 import { Camera, MapPin, Calendar, ArrowRight, Sparkles } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export const PortfolioSection: React.FC = () => {
   const [filter, setFilter] = useState('All');
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
 
   const projects = [
     {
@@ -81,13 +84,15 @@ export const PortfolioSection: React.FC = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6EED8] border border-[#E2D4B7] text-[#785E1A] text-xs font-semibold uppercase tracking-wider mb-3">
               <Camera className="w-3.5 h-3.5 text-[#B38E36]" />
-              Real Celebrations &amp; Case Studies
+              {isAr ? 'احتفالات حقيقية ودراسات حالة' : 'Real Celebrations & Case Studies'}
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A16]">
-              Our Past Work
+              {isAr ? 'أبرز أعمالنا السابقة' : 'Our Past Work'}
             </h2>
             <p className="text-sm text-[#474036] max-w-2xl mt-3 leading-relaxed">
-              Explore real weddings and celebrations brought to life across iconic palaces, luxury ballrooms, and prestigious private estates.
+              {isAr
+                ? 'استكشف حفلات الزفاف والاحتفالات الملكية التي نفذناها في أبرز القصور والفنادق الفاخرة بدبي.'
+                : 'Explore real weddings and celebrations brought to life across iconic palaces, luxury ballrooms, and prestigious private estates.'}
             </p>
           </div>
 

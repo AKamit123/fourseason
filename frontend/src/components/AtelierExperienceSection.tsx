@@ -5,9 +5,42 @@ import {
   Compass, Wand2, ShieldCheck,
   Star, Quote, ArrowRight, Sparkles
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export const AtelierExperienceSection: React.FC<{ onOpenPlanner?: () => void }> = ({ onOpenPlanner }) => {
-  const steps = [
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
+
+  const steps = isAr ? [
+    {
+      step: '01',
+      title: 'اختر من المخزون الفعلي',
+      desc: 'تصفح كتالوج مقتنياتنا الحصرية من المسارح المنحنية، بارات فيرساتشي، الأراجيح الملكية، والمنصات الفاخرة بمقاسات هندسية دقيقة.',
+      icon: Compass,
+      tag: 'مخزون خاص ١٠٠٪',
+    },
+    {
+      step: '02',
+      title: 'تنسيق الطابع الجمالي',
+      desc: 'اختر لوحة الألوان المفضلة لديك: الأحمر الملكي، الأزرق المتوسطي، الذهبي الكلاسيكي، أو النكاح العربي العصري.',
+      icon: Wand2,
+      tag: 'تصميم مخصص',
+    },
+    {
+      step: '03',
+      title: 'توليد تصاميم 4K بالذكاء الاصطناعي',
+      desc: 'يقوم محرك الذكاء الاصطناعي بدمج القطع التي اخترتها في تصور واقعي لقاعة الحفل خلال ثوانٍ.',
+      icon: Sparkles,
+      tag: 'دقة فائقة',
+    },
+    {
+      step: '04',
+      title: 'احجز مع ضمان عدم التعارض',
+      desc: 'ثبّت موعد حفلك مع نظامنا الذي يمنع الحجز المزدوج، مع تنسيق فوري عبر كونسيرج واتساب.',
+      icon: ShieldCheck,
+      tag: 'توافر مضمون',
+    },
+  ] : [
     {
       step: '01',
       title: 'Curate Real Inventory',
@@ -73,13 +106,19 @@ export const AtelierExperienceSection: React.FC<{ onOpenPlanner?: () => void }> 
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6EED8] border border-[#E3D4B3] text-[#785E1A] text-xs font-semibold uppercase tracking-widest shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#B38E36]" />
-            <span>The Four Seasons Atelier Process</span>
+            <span>{isAr ? 'آلية عمل أتيليه فور سيزونز' : 'The Four Seasons Atelier Process'}</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1E1A16] tracking-tight">
-            How physical mastery meets <span className="gold-gradient-text">Generative AI</span>
+            {isAr ? (
+              <>كيف يلتقي الإتقان الهندسي مع <span className="gold-gradient-text">الذكاء الاصطناعي</span></>
+            ) : (
+              <>How physical mastery meets <span className="gold-gradient-text">Generative AI</span></>
+            )}
           </h2>
           <p className="text-sm sm:text-base text-[#474036] font-light leading-relaxed">
-            Eliminate event guesswork. We combine our most sought-after physical wedding inventory with advanced AI visualizers for flawless execution.
+            {isAr
+              ? 'ودّع التخمين في تنظيم الحفلات. نجمع بين أفخم مقتنيات الزفاف الفعلية وتقنيات التصور الذكي لتنفيذ مثالي.'
+              : 'Eliminate event guesswork. We combine our most sought-after physical wedding inventory with advanced AI visualizers for flawless execution.'}
           </p>
         </div>
 
@@ -120,10 +159,10 @@ export const AtelierExperienceSection: React.FC<{ onOpenPlanner?: () => void }> 
         <div className="mt-16 pt-12 border-t border-[#E8E0D2]">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold tracking-[0.25em] text-[#785E1A] uppercase block mb-1">
-              PROVEN AT GCC&apos;S MOST PRESTIGIOUS GALA CELEBRATIONS
+              {isAr ? 'موثوق في أرقى الحفلات الملكية بدول الخليج' : "PROVEN AT GCC'S MOST PRESTIGIOUS GALA CELEBRATIONS"}
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1A16]">
-              Client &amp; Royal Protocol Testimonials
+              {isAr ? 'آراء العملاء والبروتوكول الملكي' : 'Client & Royal Protocol Testimonials'}
             </h3>
           </div>
 
@@ -160,13 +199,15 @@ export const AtelierExperienceSection: React.FC<{ onOpenPlanner?: () => void }> 
           </div>
 
           {/* Quick CTA Banner */}
-          <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-white border border-[#E2D8C6] shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+          <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-white border border-[#E2D8C6] shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-start">
             <div className="space-y-1">
               <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#1E1A16]">
-                Ready to experience bespoke event planning with AI?
+                {isAr ? 'هل أنت مستعد لتجربة تخطيط حفل زفافك بالذكاء الاصطناعي؟' : 'Ready to experience bespoke event planning with AI?'}
               </h4>
               <p className="text-xs sm:text-sm text-[#474036] font-light">
-                Answer 7 simple questions and our concierge will curate your complete inventory &amp; 3D proposal.
+                {isAr
+                  ? 'أجب عن ٧ أسئلة بسيطة وسنقوم بإعداد قائمة الديكور الكاملة والعرض التقديمي.'
+                  : 'Answer 7 simple questions and our concierge will curate your complete inventory & 3D proposal.'}
               </p>
             </div>
             <button
@@ -174,7 +215,7 @@ export const AtelierExperienceSection: React.FC<{ onOpenPlanner?: () => void }> 
               className="gold-gradient-btn px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 shadow-lg text-white"
             >
               <Sparkles className="w-4 h-4 text-white" />
-              <span>Launch AI Planner Wizard</span>
+              <span>{isAr ? 'تشغيل مخطط الذكاء الاصطناعي' : 'Launch AI Planner Wizard'}</span>
               <ArrowRight className="w-4 h-4 text-white" />
             </button>
           </div>
