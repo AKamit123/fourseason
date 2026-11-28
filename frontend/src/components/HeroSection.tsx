@@ -12,7 +12,7 @@ interface HeroSectionProps {
   onExploreStudio: () => void;
 }
 
-const CEREMONY_SHOWCASE = [
+const CEREMONY_SHOWCASE_EN = [
   {
     id: 'mandap',
     label: 'Royal Mandap',
@@ -51,7 +51,46 @@ const CEREMONY_SHOWCASE = [
   },
 ];
 
-const DUBAI_VENUES = [
+const CEREMONY_SHOWCASE_AR = [
+  {
+    id: 'mandap',
+    label: 'المنداب الملكي',
+    title: 'منداب القصر الكبير عند الغسق',
+    venue: 'أتلانتس ذا رويال، نخلة جميرا',
+    specs: '٦.٠م × ٤.٥م · معتمد للنار الحية',
+    image: '/reference_assets/luxury_mandap_twilight.jpg',
+    highlights: ['قبة زهور وردية وعاجية', 'ثريات كريستال وفوانيس نحاسية', 'ممر بتلات الورود الملكي', 'منصة هافان نحاسية مخصصة'],
+  },
+  {
+    id: 'haldi',
+    label: 'هالدي إغريقي',
+    title: 'هالدي الفناء المشمس والحمضيات',
+    venue: 'منتجع بولغري، جزيرة جميرا باي',
+    specs: 'فناء ساحلي · أعمدة زهرية',
+    image: '/reference_assets/hero_grecian_haldi.jpg',
+    highlights: ['أعمدة رومانية منحوتة', 'زهور القطيفة والحمضيات الطازجة', 'مقاعد ممر بألوان باستيل', 'مسرح موسيقي تراثي'],
+  },
+  {
+    id: 'mehendi',
+    label: 'أرجوحة الحناء',
+    title: 'أرجوحة الحناء الحريرية الملكية',
+    venue: 'ون آند أونلي رويال ميراج، دبي',
+    specs: 'مظلة منحوتة يدوياً · ستائر حرير',
+    image: '/catalog/fs_catalog_13_swing_jhoola_floral_magenta_royal.jpg',
+    highlights: ['مظلة حرير فوشيا وفيروزي', 'جلسات سجاد فارسي فاخرة', 'فوانيس زجاجية مغربية', 'خلفية زهور فنية متقنة'],
+  },
+  {
+    id: 'sangeet',
+    label: 'مسرح السانغيت',
+    title: 'مسرح الموجة المنحني بشاشات LED',
+    venue: 'فندق أرماني، برج خليفة',
+    specs: 'عرض ٧.٣م · أقواس ثلاثية 4K',
+    image: '/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg',
+    highlights: ['شاشة موجة منحنية ٧.٣م', 'نظام صوتي احترافي للحفلات', 'نوافير شرار بارد آمنة', 'بار فيرساتشي الذهبي الفاخر'],
+  },
+];
+
+const DUBAI_VENUES_EN = [
   'Atlantis The Royal',
   'Armani Hotel Burj Khalifa',
   'Bulgari Resort Dubai',
@@ -61,9 +100,21 @@ const DUBAI_VENUES = [
   'The Ritz-Carlton DIFC',
 ];
 
+const DUBAI_VENUES_AR = [
+  'أتلانتس ذا رويال',
+  'فندق أرماني برج خليفة',
+  'منتجع بولغري دبي',
+  'مدينة جميرا',
+  'بلازو فيرساتشي دبي',
+  'ون آند أونلي رويال ميراج',
+  'ريتز كارلتون مركز دبي المالي',
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExploreStudio }) => {
   const [activeIdx, setActiveIdx] = useState(0);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const CEREMONY_SHOWCASE = lang === 'ar' ? CEREMONY_SHOWCASE_AR : CEREMONY_SHOWCASE_EN;
+  const DUBAI_VENUES = lang === 'ar' ? DUBAI_VENUES_AR : DUBAI_VENUES_EN;
   const current = CEREMONY_SHOWCASE[activeIdx];
 
   return (

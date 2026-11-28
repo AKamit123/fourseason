@@ -77,8 +77,46 @@ const SIGNATURE_PREVIEW_ITEMS = [
 
 export default function HomePage() {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [plannerOpen, setPlannerOpen] = useState(false);
+
+  const ceremonies = lang === 'ar' ? [
+    {
+      step: '٠١ · الصباح',
+      title: 'فناء الهالدي والحمضيات',
+      venue: 'منتجع بولغري والحدائق الساحلية',
+      image: '/reference_assets/hero_grecian_haldi.jpg',
+      desc: 'أعمدة رومانية منحوتة، زهور القطيفة الصفراء الطازجة، وجلسات ساحلية مشمسة.',
+    },
+    {
+      step: '٠٢ · بعد الظهر',
+      title: 'حناء الحرير الملكية',
+      venue: 'ون آند أونلي رويال ميراج',
+      image: '/reference_assets/luxury_editorial_celebration.jpg',
+      desc: 'ضيافة فناء مشمس، أقمشة فاخرة، وتنسيقات نباتية استوائية.',
+    },
+    {
+      step: '٠٣ · الغسق',
+      title: 'منداب القصر الكبير',
+      venue: 'أتلانتس ذا رويال، نخلة جميرا',
+      image: '/reference_assets/luxury_mandap_twilight.jpg',
+      desc: 'قبة زهور وردية وعاجية معتمدة للنار الحية مع ثريات كريستال وممر ورد.',
+    },
+    {
+      step: '٠٤ · منتصف الليل',
+      title: 'السانغيت والاستقبال الملكي',
+      venue: 'فندق أرماني، برج خليفة',
+      image: '/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg',
+      desc: 'مسرح LED منحني بعرض ٧.٣م، بارات فيرساتشي الذهبية، وشرار بارد.',
+    },
+  ] : INDIAN_WEDDING_CEREMONIES;
+
+  const previewItems = lang === 'ar' ? [
+    { name: 'منداب الورد الأحمر الملكي', category: 'المنداب والأجنحة', dimensions: '٦.٠م × ٤.٥م', price: 'AED 32,000', image: '/reference_assets/hero_mandap_red.jpg' },
+    { name: 'مسرح الموجة المنحني المتدرج', category: 'المسارح والخلفيات', dimensions: 'عرض ٧.٣م', price: 'AED 42,000', image: '/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg' },
+    { name: 'بار فيرساتشي الذهبي آرت ديكو', category: 'البارات الفاخرة', dimensions: 'امتداد ٥.٩م', price: 'AED 19,500', image: '/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg' },
+    { name: 'هالدي الأعمدة الرومانية', category: 'الهواء الطلق والهالدي', dimensions: 'فناء مخصص', price: 'AED 24,000', image: '/reference_assets/hero_grecian_haldi.jpg' },
+  ] : SIGNATURE_PREVIEW_ITEMS;
   const [rfqOpen, setRfqOpen] = useState(false);
   const [rfqInitialData, setRfqInitialData] = useState<any | null>(null);
 
@@ -131,7 +169,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INDIAN_WEDDING_CEREMONIES.map((c, i) => (
+            {ceremonies.map((c, i) => (
               <div
                 key={i}
                 onClick={() => setPlannerOpen(true)}
@@ -160,7 +198,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   <span className="text-xs font-bold text-[#785E1A] pt-2 inline-flex items-center gap-1">
-                    Visualize Setup <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    {t('visualizeSetup')} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
               </div>
@@ -196,7 +234,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SIGNATURE_PREVIEW_ITEMS.map((item, idx) => (
+            {previewItems.map((item, idx) => (
               <Link
                 key={idx}
                 href="/studio"
@@ -221,7 +259,7 @@ export default function HomePage() {
                   </div>
                   <div className="pt-3 border-t border-[#E8E0D2] flex items-center justify-between text-xs">
                     <span className="font-bold text-[#8F6E22]">{item.price}</span>
-                    <span className="text-[#474036] font-semibold">Customize →</span>
+                    <span className="text-[#474036] font-semibold">{t('customize')} →</span>
                   </div>
                 </div>
               </Link>
@@ -245,7 +283,7 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E2D4B7] text-[10px] font-bold uppercase tracking-widest text-[#785E1A]">
-                  Private Design Suite · Dubai
+                  {t('atelierSuiteTag')}
                 </span>
               </div>
               <div className="p-7 flex-1 flex flex-col justify-between space-y-4">
@@ -275,7 +313,7 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E2D4B7] text-[10px] font-bold uppercase tracking-widest text-[#785E1A]">
-                  Royal Stationery & Digital RSVP
+                  {t('stationeryTag')}
                 </span>
               </div>
               <div className="p-7 flex-1 flex flex-col justify-between space-y-4">
@@ -327,7 +365,7 @@ export default function HomePage() {
                     <p className="text-xs text-[#474036] mt-1">{card.desc}</p>
                   </div>
                   <span className="text-xs font-bold text-[#785E1A] flex items-center gap-1">
-                    Explore <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    {t('explore')} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>
               );

@@ -7,6 +7,7 @@ import {
   Layers, Compass, User
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface WhatsAppChatbotWidgetProps {
   onOpenPlanner?: () => void;
@@ -27,6 +28,7 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
   onOpenPlanner,
   onOpenRfq,
 }) => {
+  const { lang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [inputMsg, setInputMsg] = useState('');
   const [loading, setLoading] = useState(false);
@@ -163,7 +165,7 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
           <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
             <MessageCircle className="w-3.5 h-3.5 text-white" />
           </div>
-          <span className="tracking-wide">WhatsApp Concierge</span>
+          <span className="tracking-wide">{lang === 'ar' ? 'كونسيرج واتساب' : 'WhatsApp Concierge'}</span>
         </a>
 
         {/* AI Concierge Chatbot Launcher Button */}
@@ -180,10 +182,10 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
           </div>
 
           <div className="flex flex-col text-left">
-            <span className="text-[11px] font-bold text-[#1E1A16] leading-tight">AI Concierge</span>
+            <span className="text-[11px] font-bold text-[#1E1A16] leading-tight">{lang === 'ar' ? 'المساعد الذكي' : 'AI Concierge'}</span>
             <span className="text-[9px] text-emerald-700 font-semibold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
-              Online 24/7
+              {lang === 'ar' ? 'متاح ٢٤/٧' : 'Online 24/7'}
             </span>
           </div>
 

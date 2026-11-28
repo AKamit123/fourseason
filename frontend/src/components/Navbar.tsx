@@ -147,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href="/portal"
               className="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border border-[#E2D8C6] text-[#474036] bg-white hover:bg-[#F5EFE6] transition-colors whitespace-nowrap"
             >
-              My Plans
+              {t('myPlans')}
             </Link>
 
             <Link
