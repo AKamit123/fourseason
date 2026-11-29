@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ModularMockProvider } from './providers/modular-mock.provider';
+import { GeminiImageProvider } from './providers/gemini-image.provider';
 import { AiGenType, AiGenStatus, ItemRoleInGen } from '@prisma/client';
 
 @Injectable()
@@ -10,6 +11,7 @@ export class AiService {
   constructor(
     private prisma: PrismaService,
     private mockProvider: ModularMockProvider,
+    private geminiProvider: GeminiImageProvider,
   ) {}
 
   // ==========================================
@@ -165,24 +167,29 @@ export class AiService {
               })),
             };
 
+            const useGemini =
+              genRecord.generationType === AiGenType.IMAGE && this.geminiProvider.isConfigured();
+
             let providerResult: any;
             let attempts = 0;
             while (attempts < 2) {
               try {
                 attempts += 1;
-                providerResult = await this.mockProvider.generateImage(payload);
+                providerResult = useGemini
+                  ? await this.geminiProvider.generateImage(payload)
+                  : await this.mockProvider.generateImage(payload);
                 break;
               } catch (retryErr: any) {
                 this.logger.warn(`AI generation attempt ${attempts} failed for ${generationId}: ${retryErr.message}`);
                 if (attempts >= 2) {
-                  // Graceful fallback to matched catalog cover image
-                  providerResult = {
+                  // Graceful fallback to modular compositor
+                  providerResult = await this.mockProvider.generateImage(payload).catch(() => ({
                     resultUrl: items[0]?.coverImage || '/reference_assets/hero_mandap_red.jpg',
                     thumbnailUrls: items.map(i => i.coverImage).filter(Boolean),
                     provider: 'fallback_atelier_renderer',
                     providerModel: 'catalog-harmonizer-v1',
                     rawResponse: { fallback: true, reason: retryErr.message },
-                  };
+                  }));
                 }
               }
             }
