@@ -293,6 +293,28 @@ export default function AdminDashboardPage() {
   };
 
   const [uploadingAsset, setUploadingAsset] = useState(false);
+  const [showInlineNewCat, setShowInlineNewCat] = useState(false);
+  const [inlineCatName, setInlineCatName] = useState('');
+  const [creatingInlineCat, setCreatingInlineCat] = useState(false);
+
+  const handleCreateInlineCategory = async () => {
+    const clean = inlineCatName.trim();
+    if (!clean) return;
+    try {
+      setCreatingInlineCat(true);
+      const created = await api.createCategory({ name: clean, description: `${clean} collection`, icon: 'Layers' });
+      const newCat = created?.id ? created : { id: `cat-${Date.now()}`, name: clean };
+      setCategories((prev) => [...prev, newCat]);
+      setItemForm((prev) => ({ ...prev, categoryId: newCat.id }));
+      setInlineCatName('');
+      setShowInlineNewCat(false);
+      notifySuccess(`Category "${clean}" created & selected!`);
+    } catch (err: any) {
+      alert('Failed to create category: ' + (err.message || 'Unknown error'));
+    } finally {
+      setCreatingInlineCat(false);
+    }
+  };
 
   const handleAssetFileSelect = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -2083,16 +2105,52 @@ export default function AdminDashboardPage() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-fs-gold block mb-1 font-semibold">Category</label>
-                  <select
-                    value={itemForm.categoryId}
-                    onChange={(e) => setItemForm({ ...itemForm, categoryId: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7] text-[#1E1A16] placeholder:text-[#A0988A] focus:outline-none focus:border-[#B38E36] focus:bg-white shadow-sm"
-                  >
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
-                  </select>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-fs-gold font-semibold">Category</label>
+                    <button
+                      type="button"
+                      onClick={() => setShowInlineNewCat((v) => !v)}
+                      className="text-[11px] font-bold text-[#8F6E22] hover:text-[#B38E36] underline"
+                    >
+                      {showInlineNewCat ? 'Cancel' : '+ New Category'}
+                    </button>
+                  </div>
+                  {showInlineNewCat ? (
+                    <div className="flex gap-1.5">
+                      <input
+                        type="text"
+                        placeholder="New category name..."
+                        value={inlineCatName}
+                        onChange={(e) => setInlineCatName(e.target.value)}
+                        className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#FBF9F5] border border-[#B38E36] text-[#1E1A16] text-xs focus:outline-none focus:bg-white"
+                      />
+                      <button
+                        type="button"
+                        disabled={creatingInlineCat || !inlineCatName.trim()}
+                        onClick={handleCreateInlineCategory}
+                        className="px-3 py-2 rounded-xl bg-[#B38E36] text-white text-xs font-bold hover:bg-[#9E7B2B] disabled:opacity-50 shrink-0"
+                      >
+                        {creatingInlineCat ? '...' : 'Add'}
+                      </button>
+                    </div>
+                  ) : (
+                    <select
+                      value={itemForm.categoryId}
+                      onChange={(e) => {
+                        if (e.target.value === '__NEW__') {
+                          setShowInlineNewCat(true);
+                        } else {
+                          setItemForm({ ...itemForm, categoryId: e.target.value });
+                        }
+                      }}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7] text-[#1E1A16] placeholder:text-[#A0988A] focus:outline-none focus:border-[#B38E36] focus:bg-white shadow-sm"
+                    >
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>{c.name}</option>
+                      ))}
+                      <option value="__NEW__">+ Create New Category...</option>
+                    </select>
+                  )}
                 </div>
                 <div>
                   <label className="text-fs-gold block mb-1 font-semibold">Theme</label>
