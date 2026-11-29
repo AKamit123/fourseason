@@ -292,6 +292,30 @@ export default function AdminDashboardPage() {
     setShowItemModal(true);
   };
 
+  const [uploadingAsset, setUploadingAsset] = useState(false);
+
+  const handleAssetFileSelect = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    target: 'item' | 'portfolio',
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setUploadingAsset(true);
+      const uploaded = await api.uploadImage(file);
+      if (target === 'item') {
+        setItemForm((prev) => ({ ...prev, coverImage: uploaded.url }));
+      } else {
+        setPortfolioForm((prev) => ({ ...prev, coverImage: uploaded.url }));
+      }
+      notifySuccess(`Image "${file.name}" uploaded successfully!`);
+    } catch (err: any) {
+      alert('Image upload failed: ' + (err.message || 'Please check file type (JPG/PNG/WEBP, max 5MB)'));
+    } finally {
+      setUploadingAsset(false);
+    }
+  };
+
   const handleSaveItem = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -2112,13 +2136,29 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
               <div>
-                <label className="text-fs-gold block mb-1 font-semibold">Image Asset URL / Path</label>
-                <input
-                  type="text"
-                  value={itemForm.coverImage}
-                  onChange={(e) => setItemForm({ ...itemForm, coverImage: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7] text-[#1E1A16] placeholder:text-[#A0988A] focus:outline-none focus:border-[#B38E36] focus:bg-white shadow-sm"
-                />
+                <label className="text-fs-gold block mb-1.5 font-semibold">Asset Image File (JPG / PNG / WEBP)</label>
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7]">
+                  <img
+                    src={itemForm.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                    alt="Asset preview"
+                    className="w-14 h-14 rounded-lg object-cover border border-[#E2D4B7] shrink-0 bg-white"
+                  />
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#B38E36] hover:bg-[#9E7B2B] text-white text-xs font-bold cursor-pointer transition-colors shadow-sm">
+                      <span>{uploadingAsset ? 'Uploading…' : 'Choose Image File'}</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        disabled={uploadingAsset}
+                        onChange={(e) => handleAssetFileSelect(e, 'item')}
+                        className="hidden"
+                      />
+                    </label>
+                    <p className="text-[10px] text-[#786F62] truncate">
+                      {itemForm.coverImage}
+                    </p>
+                  </div>
+                </div>
               </div>
               <div>
                 <label className="text-fs-gold block mb-1 font-semibold">Description &amp; Exact Dimensions</label>
@@ -2308,14 +2348,29 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
               <div>
-                <label className="text-fs-gold block mb-1 font-semibold">Cover Image Path / URL</label>
-                <input
-                  type="text"
-                  value={portfolioForm.coverImage}
-                  onChange={(e) => setPortfolioForm({ ...portfolioForm, coverImage: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7] text-[#1E1A16] placeholder:text-[#A0988A] focus:outline-none focus:border-[#B38E36] focus:bg-white shadow-sm"
-                  required
-                />
+                <label className="text-fs-gold block mb-1.5 font-semibold">Cover Image File (JPG / PNG / WEBP)</label>
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7]">
+                  <img
+                    src={portfolioForm.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                    alt="Portfolio preview"
+                    className="w-14 h-14 rounded-lg object-cover border border-[#E2D4B7] shrink-0 bg-white"
+                  />
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#B38E36] hover:bg-[#9E7B2B] text-white text-xs font-bold cursor-pointer transition-colors shadow-sm">
+                      <span>{uploadingAsset ? 'Uploading…' : 'Choose Image File'}</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        disabled={uploadingAsset}
+                        onChange={(e) => handleAssetFileSelect(e, 'portfolio')}
+                        className="hidden"
+                      />
+                    </label>
+                    <p className="text-[10px] text-[#786F62] truncate">
+                      {portfolioForm.coverImage}
+                    </p>
+                  </div>
+                </div>
               </div>
               <div>
                 <label className="text-fs-gold block mb-1 font-semibold">Tags (Comma separated)</label>

@@ -167,6 +167,30 @@ export const api = {
   syncZohoLead: (inquiryId: string) => fetchApi(`/zoho/sync-lead/${inquiryId}`, { method: 'POST' }),
   getWhatsAppConfig: () => fetchApi('/whatsapp/config'),
   updateWhatsAppConfig: (data: any) => fetchApi('/whatsapp/config', { method: 'POST', body: JSON.stringify(data) }),
+
+  // Secure File Upload
+  uploadImage: async (file: File): Promise<{ success: boolean; url: string; filename: string }> => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('fs_auth_token') : null;
+    const formData = new FormData();
+    formData.append('file', file);
+    const apiBase = getApiBase();
+    const res = await fetch(`${apiBase}/uploads/image`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData,
+    });
+    if (!res.ok) {
+      let msg = `Upload failed (${res.status})`;
+      try {
+        const j = await res.json();
+        msg = j.message || msg;
+      } catch (_) {}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    const origin = apiBase.startsWith('http') ? apiBase.replace(/\/api\/?$/, '') : '';
+    return { ...data, url: data.url?.startsWith('/uploads') && origin ? `${origin}${data.url}` : data.url };
+  },
   sendWhatsAppMessage: (data: any) => fetchApi('/whatsapp/send-message', { method: 'POST', body: JSON.stringify(data) }),
   getWhatsAppLogs: () => fetchApi('/whatsapp/logs'),
 };
