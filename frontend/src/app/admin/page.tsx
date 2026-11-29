@@ -179,12 +179,20 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     const token = localStorage.getItem('fs_auth_token');
     const uStr = localStorage.getItem('fs_user');
-    if (!token) {
+    const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!token || (isLocal && token === 'fs_live_secure_admin_token_2026')) {
+      localStorage.removeItem('fs_auth_token');
       router.push('/admin/login');
       return;
     }
     if (uStr) {
       setUser(JSON.parse(uStr));
+    }
+    if (isLocal) {
+      api.getProfile().catch(() => {
+        localStorage.removeItem('fs_auth_token');
+        router.push('/admin/login');
+      });
     }
     loadAllAdminData();
   }, [activeTab]);
