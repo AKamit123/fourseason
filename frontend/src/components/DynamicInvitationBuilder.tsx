@@ -9,6 +9,49 @@ import { useLanguage } from '@/context/LanguageContext';
 
 const TEMPLATE_VARIANTS: InvitationVisualVariant[] = ['floral-arch', 'royal-gold', 'garden-wreath', 'velvet-palace'];
 
+const EXTRA_CURATED_STYLES = [
+  {
+    id: 'style-frosted-spring',
+    title: 'Spring Garden Acrylic Arch',
+    category: 'Floral Arch Acrylic',
+    previewImage: '/reference_assets/luxury_mandap_twilight.jpg',
+    variant: 'floral-arch' as InvitationVisualVariant,
+    primaryColor: '#FAF6F0',
+    secondaryColor: '#C8A24B',
+    fontFamily: 'Playfair Display',
+  },
+  {
+    id: 'style-royal-foil-box',
+    title: 'Royal Gold-Foil Heirloom',
+    category: 'Gold Foil Box',
+    previewImage: '/reference_assets/luxury_royal_invite_box.jpg',
+    variant: 'royal-gold' as InvitationVisualVariant,
+    primaryColor: '#FAF6F0',
+    secondaryColor: '#B38E36',
+    fontFamily: 'Pinyon Script',
+  },
+  {
+    id: 'style-blush-garden',
+    title: 'Blush Peony Wreath Suite',
+    category: 'Botanical Wreath',
+    previewImage: '/reference_assets/luxury_atelier_suite.jpg',
+    variant: 'garden-wreath' as InvitationVisualVariant,
+    primaryColor: '#FDF2F4',
+    secondaryColor: '#B77D84',
+    fontFamily: 'Playfair Display',
+  },
+  {
+    id: 'style-emerald-nikah',
+    title: 'Dubai Emerald & Gold Arch',
+    category: 'Palace Arch',
+    previewImage: '/reference_assets/luxury_editorial_celebration.jpg',
+    variant: 'velvet-palace' as InvitationVisualVariant,
+    primaryColor: '#0F2E28',
+    secondaryColor: '#DFBE6F',
+    fontFamily: 'Georgia',
+  },
+];
+
 export const DynamicInvitationBuilder: React.FC = () => {
   const { lang } = useLanguage();
   const isAr = lang === 'ar';
@@ -31,6 +74,8 @@ export const DynamicInvitationBuilder: React.FC = () => {
   const [bloomRevealed, setBloomRevealed] = useState(true);
   const [templateVariant, setTemplateVariant] = useState<InvitationVisualVariant>('floral-arch');
   const [suiteCard, setSuiteCard] = useState<InvitationSuiteCard>('invitation');
+  const [cardSize, setCardSize] = useState<'5x7' | '4.5x6.25' | '4.25x5.5'>('5x7');
+  const [cardFinish, setCardFinish] = useState<'Frosted Acrylic' | 'Clear Botanical' | 'Embossed Cotton' | 'Gold Foil Silk'>('Frosted Acrylic');
 
   // Share state
   const [createdSlug, setCreatedSlug] = useState<string | null>(null);
@@ -72,9 +117,12 @@ export const DynamicInvitationBuilder: React.FC = () => {
   const handleTemplateSelect = (t: any, idx?: number) => {
     setSelectedTemplate(t);
     const resolvedIdx = typeof idx === 'number' ? idx : Math.max(0, templates.findIndex((x) => x.id === t.id));
-    const nextVariant = TEMPLATE_VARIANTS[resolvedIdx % TEMPLATE_VARIANTS.length];
+    const nextVariant: InvitationVisualVariant = t.variant || TEMPLATE_VARIANTS[resolvedIdx % TEMPLATE_VARIANTS.length];
     setTemplateVariant(nextVariant);
-    if (nextVariant === 'floral-arch') {
+    if (t.primaryColor && t.secondaryColor) {
+      setPrimaryColor(t.primaryColor);
+      setSecondaryColor(t.secondaryColor);
+    } else if (nextVariant === 'floral-arch') {
       setPrimaryColor('#FAF6F0');
       setSecondaryColor('#C8A24B');
     } else if (nextVariant === 'garden-wreath') {
@@ -87,6 +135,7 @@ export const DynamicInvitationBuilder: React.FC = () => {
       setPrimaryColor('#0E1B3A');
       setSecondaryColor('#C8A24B');
     }
+    if (t.fontFamily) setFontFamily(t.fontFamily);
     if (t.defaultSettings) {
       const s = t.defaultSettings;
       if (s.coupleNames) setCoupleNames(s.coupleNames);
@@ -161,21 +210,23 @@ export const DynamicInvitationBuilder: React.FC = () => {
           </p>
         </div>
 
-        {/* Template Selector Ribbon */}
+        {/* Template Selector Ribbon (DB Templates + Curated Zazzle-style Presets) */}
         <div className="mb-10">
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="text-xs uppercase font-bold text-[#785E1A] tracking-wider">
-              Choose an Invitation Aesthetic:
+              Choose an Invitation Template &amp; Card Style:
             </span>
             <span className="text-xs text-[#786F62]">
-              {templates.length} Atelier Templates Available
+              {templates.length + EXTRA_CURATED_STYLES.length} Curated Styles Available
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {templates.map((tpl, idx) => {
+            {[...templates, ...EXTRA_CURATED_STYLES].map((tpl: any, idx) => {
               const isSelected = selectedTemplate?.id === tpl.id;
-              const styleTag = ['Floral Arch Acrylic', 'Royal Gold Foil', 'Spring Garden Suite', 'Palace Arch'][idx % 4];
+              const styleTag = tpl.variant
+                ? tpl.category
+                : ['Floral Arch Acrylic', 'Royal Gold Foil', 'Spring Garden Suite', 'Palace Arch'][idx % 4];
               return (
                 <div
                   key={tpl.id}
@@ -350,33 +401,76 @@ export const DynamicInvitationBuilder: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#474036] block mb-1 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-[#474036] block mb-1.5 flex items-center gap-1.5">
                     <Palette className="w-3.5 h-3.5 text-[#B38E36]" />
                     Palette Preset
                   </label>
-                  <div className="flex gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {[
                       { name: 'Spring Acrylic', p: '#FAF6F0', s: '#C8A24B' },
                       { name: 'Blush Garden', p: '#FDF2F4', s: '#B77D84' },
+                      { name: 'Sage Garden', p: '#F2F7F3', s: '#6F8F72' },
+                      { name: 'Emerald Nikah', p: '#0F2E28', s: '#DFBE6F' },
                       { name: 'Royal Navy', p: '#0E1B3A', s: '#C8A24B' },
                       { name: 'Crimson Silk', p: '#4A0E17', s: '#E7C977' },
                     ].map((preset) => (
                       <button
                         key={preset.name}
+                        type="button"
                         onClick={() => {
                           setPrimaryColor(preset.p);
                           setSecondaryColor(preset.s);
                         }}
-                        className={`flex-1 py-2 rounded-lg border text-[11px] font-medium flex items-center justify-center gap-1.5 ${
+                        className={`py-2 px-2 rounded-lg border text-[10px] font-medium flex items-center justify-center gap-1.5 ${
                           primaryColor === preset.p
                             ? 'border-[#B38E36] bg-[#F6EED8] text-[#1E1A16] font-bold shadow-sm'
                             : 'border-[#DDD5C7] bg-[#FAF8F5] text-[#474036] hover:bg-[#F3EDE2]'
                         }`}
                       >
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: preset.s }} />
-                        <span className="hidden sm:inline">{preset.name}</span>
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: preset.s }} />
+                        <span className="truncate">{preset.name}</span>
                       </button>
                     ))}
+                  </div>
+                </div>
+
+                {/* Zazzle-Style Size & Material Finish Options */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                  <div>
+                    <label className="text-xs font-semibold text-[#474036] block mb-1.5">
+                      Card Size
+                    </label>
+                    <div className="flex gap-1.5">
+                      {(['5x7', '4.5x6.25', '4.25x5.5'] as const).map((sz) => (
+                        <button
+                          key={sz}
+                          type="button"
+                          onClick={() => setCardSize(sz)}
+                          className={`flex-1 py-2 rounded-lg border text-[11px] font-semibold transition-all ${
+                            cardSize === sz
+                              ? 'border-[#B38E36] bg-[#F6EED8] text-[#1E1A16] shadow-sm'
+                              : 'border-[#DDD5C7] bg-[#FAF8F5] text-[#474036] hover:bg-[#F3EDE2]'
+                          }`}
+                        >
+                          {sz.replace('x', '" × ')}"
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold text-[#474036] block mb-1.5">
+                      Acrylic / Paper Finish
+                    </label>
+                    <select
+                      value={cardFinish}
+                      onChange={(e) => setCardFinish(e.target.value as any)}
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#FBF9F5] border border-[#DDD5C7] text-[#1E1A16] text-xs font-semibold focus:outline-none focus:border-[#B38E36] focus:bg-white"
+                    >
+                      <option value="Frosted Acrylic">Frosted Acrylic (Signature)</option>
+                      <option value="Clear Botanical">Clear Botanical Glass</option>
+                      <option value="Embossed Cotton">Embossed Cotton 600gsm</option>
+                      <option value="Gold Foil Silk">Gold Foil Silk Suite</option>
+                    </select>
                   </div>
                 </div>
               </div>
@@ -429,7 +523,11 @@ export const DynamicInvitationBuilder: React.FC = () => {
               </button>
             </div>
 
-            {/* Suite Card Switcher (Main Invite / More Details / RSVP) */}
+            {/* Suite Card Switcher (Main Invite / More Details / RSVP) + Size/Finish Tag */}
+            <div className="w-full max-w-[380px] flex items-center justify-between text-[10px] text-[#786F62] mb-2 px-1">
+              <span className="font-semibold">{cardSize.replace('x', '" × ')}" · {cardFinish}</span>
+              <span className="uppercase tracking-wider text-[#8F6E22] font-bold">{templateVariant.replace('-', ' ')}</span>
+            </div>
             <div className="w-full max-w-[380px] flex gap-1.5 mb-3 p-1 rounded-full bg-white border border-[#E8E0D2] shadow-sm">
               {[
                 { id: 'invitation' as InvitationSuiteCard, label: 'Main Invite' },
