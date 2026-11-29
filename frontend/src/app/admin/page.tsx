@@ -25,7 +25,28 @@ import {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [activeTab, setActiveTabState] = useState<string>('dashboard');
+
+  const setActiveTab = (tab: string) => {
+    setActiveTabState(tab);
+    try {
+      sessionStorage.setItem('fs_admin_tab', tab);
+      if (typeof window !== 'undefined') {
+        window.history.replaceState(null, '', `/admin#${tab}`);
+      }
+    } catch (_) {}
+  };
+
+  useEffect(() => {
+    try {
+      const hashTab = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
+      const savedTab = sessionStorage.getItem('fs_admin_tab');
+      const restored = hashTab || savedTab;
+      if (restored && restored !== 'dashboard') {
+        setActiveTabState(restored);
+      }
+    } catch (_) {}
+  }, []);
   const [user, setUser] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
 
