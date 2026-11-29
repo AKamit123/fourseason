@@ -29,6 +29,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
 
   // Combination Builder / Cart State
   const [cart, setCart] = useState<Record<string, number>>({});
+  const [cartMeta, setCartMeta] = useState<Record<string, any>>({});
   const [cartVariants, setCartVariants] = useState<Record<string, string>>({});
   const [activeItemDetail, setActiveItemDetail] = useState<any | null>(null);
 
@@ -62,12 +63,33 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
     }
   };
 
-  // Cart operations
+  // Cart operations: enforce 1 selected item per category (selecting another in same category replaces it)
   const addToCart = (item: any) => {
-    setCart((prev) => ({
-      ...prev,
-      [item.id]: (prev[item.id] || 0) + 1,
-    }));
+    const itemCatKey = item.categoryId || item.category?.id || item.category?.slug || item.category?.name || '';
+    const idsToRemove: string[] = [];
+    setCart((prev) => {
+      const copy = { ...prev };
+      if (itemCatKey) {
+        Object.keys(copy).forEach((existingId) => {
+          const existingItem = items.find((i) => i.id === existingId) || cartMeta[existingId];
+          const existingCatKey =
+            existingItem?.categoryId || existingItem?.category?.id || existingItem?.category?.slug || existingItem?.category?.name || '';
+          if (existingCatKey && existingCatKey === itemCatKey) {
+            delete copy[existingId];
+            idsToRemove.push(existingId);
+          }
+        });
+      }
+      copy[item.id] = 1;
+      return copy;
+    });
+    setCartMeta((prev) => {
+      const next = { ...prev, [item.id]: item };
+      idsToRemove.forEach((id) => {
+        if (id !== item.id) delete next[id];
+      });
+      return next;
+    });
   };
 
   const removeFromCart = (itemId: string) => {
@@ -92,7 +114,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
 
   const cartItems = Object.entries(cart)
     .map(([id, qty]) => {
-      const found = items.find((i) => i.id === id);
+      const found = items.find((i) => i.id === id) || cartMeta[id];
       return found ? { ...found, cartQty: qty, selectedVariant: cartVariants[id] || found.theme || 'Ivory & Gold' } : null;
     })
     .filter(Boolean) as any[];
