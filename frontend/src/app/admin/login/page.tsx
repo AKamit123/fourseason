@@ -61,10 +61,10 @@ export default function AdminLoginPage() {
         {/* Brand Crest */}
         <div className="text-center space-y-2">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D4AF37] via-[#B38E36] to-[#8F6E22] flex items-center justify-center mx-auto shadow-md text-white font-serif font-bold text-2xl">
-            4S
+            WI
           </div>
           <h2 className="font-serif text-2xl font-bold text-[#1E1A16] tracking-wide">
-            FOUR SEASONS
+            WED IT
           </h2>
           <span className="text-[10px] tracking-[0.25em] text-[#B38E36] block uppercase font-bold">
             Enterprise Operations Portal

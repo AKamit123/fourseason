@@ -137,7 +137,7 @@ export default function AdminDashboardPage() {
     { id: 4, sender: 'Assistant', channel: 'WhatsApp', time: 'Tue 23:15', text: 'Our stages are built in several widths. I have passed your question to our team, who will confirm the size in the morning.', internal: false },
   ]);
   const [legoSettings, setLegoSettings] = useState({
-    brandName: 'Four Seasons',
+    brandName: 'WED IT',
     watermarkStrength: 'Light',
     freePictureLimit: 5,
     tokenChargeAed: 25,
@@ -620,11 +620,11 @@ export default function AdminDashboardPage() {
           <div className="p-5 border-b border-[#E8E0D2] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#B38E36] flex items-center justify-center font-serif font-bold text-white text-lg shadow-md">
-                4S
+                WI
               </div>
               <div>
                 <span className="font-serif font-bold text-base text-[#1E1A16] block">
-                  FOUR SEASONS
+                  WED IT
                 </span>
                 <span className="text-[9px] tracking-[0.2em] text-[#785E1A] block uppercase font-bold">
                   Atelier Enterprise
