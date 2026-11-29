@@ -10,23 +10,49 @@ import {
   DEMO_PORTFOLIO,
 } from '@/lib/demoData';
 
+const DEMO_SETTINGS = {
+  meta_title: 'WED IT | Luxury Wedding & Event Atelier',
+  meta_description:
+    'Premier luxury wedding & event organizers. AI-powered event concepting, authentic rental mandaps, wave screen stages, Versace bars, and turnkey celebrations.',
+  meta_keywords: 'luxury wedding planner, royal mandap, wave stage, event organizers, wed it',
+  og_title: 'WED IT — Bespoke Luxury Celebrations & Weddings',
+  og_description: 'Design your dream celebration with AI precision and authentic luxury atelier inventory.',
+  og_image: '/reference_assets/luxury_mandap_twilight.jpg',
+  twitter_card: 'summary_large_image',
+  canonical_url: 'https://fourseasons.events',
+  robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  author: 'WED IT Events Atelier',
+  google_verification: 'google-site-verification-token-fourseasons',
+  locale: 'en_AE',
+  geo_region: 'AE',
+  geo_placename: 'Luxury Events Atelier',
+  brand_name: 'WED IT',
+  brand_tagline: 'Luxury Weddings & Events Atelier',
+};
+
 export async function GET(req: NextRequest) {
   try {
     const pathname = req.nextUrl.pathname.replace(/^\/api\/?/, '');
     const searchParams = req.nextUrl.searchParams;
 
-    // 1. Auth Profile
+    // 1. Auth Profile & Customer Portal
     if (pathname === 'auth/profile') {
       return NextResponse.json({
         id: 'admin-001',
-        name: 'Four Seasons Administrator',
+        name: 'WED IT Administrator',
         email: 'admin@fourseasons.ae',
         role: 'Administrator',
       });
     }
+    if (pathname === 'auth/my-plans') {
+      return NextResponse.json({
+        inquiries: DEMO_INQUIRIES.slice(0, 2),
+        bookings: DEMO_BOOKINGS.slice(0, 1),
+      });
+    }
 
     // 2. Inventory Categories
-    if (pathname === 'inventory/categories') {
+    if (pathname === 'inventory/categories' || pathname === 'inventory/categories/all') {
       return NextResponse.json(DEMO_CATEGORIES);
     }
 
@@ -63,9 +89,32 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // 4. Analytics KPI
+    // 4. Analytics KPI, Activity Logs & Backup Export
     if (pathname === 'analytics/dashboard') {
       return NextResponse.json(DEMO_KPIS);
+    }
+    if (pathname === 'analytics/logs') {
+      return NextResponse.json([
+        {
+          id: 'log-1',
+          action: 'SYSTEM_AUDIT_READY',
+          entityType: 'Platform',
+          entityId: 'wedit-prod',
+          actorEmail: 'admin@fourseasons.ae',
+          createdAt: new Date().toISOString(),
+          details: { status: 'Verified staging baseline' },
+        },
+      ]);
+    }
+    if (pathname === 'analytics/export-backup') {
+      return NextResponse.json({
+        exportedAt: new Date().toISOString(),
+        source: 'vercel-demo-snapshot',
+        categories: DEMO_CATEGORIES,
+        items: DEMO_ITEMS,
+        inquiries: DEMO_INQUIRIES,
+        bookings: DEMO_BOOKINGS,
+      });
     }
 
     // 5. Inquiries
@@ -78,9 +127,29 @@ export async function GET(req: NextRequest) {
       return NextResponse.json(DEMO_BOOKINGS);
     }
 
-    // 7. Invitations Templates
+    // 7. Invitations Templates & Public View
     if (pathname === 'invitations/templates') {
       return NextResponse.json(DEMO_TEMPLATES);
+    }
+    if (pathname.startsWith('invitations/view/')) {
+      const slug = pathname.split('/').pop() || 'royal-celebration';
+      return NextResponse.json({
+        id: 'inv-demo-1',
+        shareSlug: slug,
+        title: 'Priya & Rohan — The Grand Wedding & Reception',
+        coupleNames: 'Priya & Rohan',
+        eventName: 'The Grand Wedding & Reception',
+        eventDate: '2026-11-20',
+        eventTime: '6:30 PM Onwards',
+        venueName: 'The Grand St. Regis Ballroom',
+        venueAddress: 'The Palm, Dubai',
+        customMessage: 'Together with their families, we invite you to celebrate our union.',
+        contactDetails: '+971 4 398 2211 | concierge@fourseasons.com',
+        fontFamily: 'Playfair Display',
+        primaryColor: '#FAF6F0',
+        secondaryColor: '#C8A24B',
+        template: DEMO_TEMPLATES[0],
+      });
     }
 
     // 8. Services
@@ -95,25 +164,7 @@ export async function GET(req: NextRequest) {
 
     // 10. Settings & SEO
     if (pathname === 'settings/seo' || pathname === 'settings/all' || pathname === 'settings/public') {
-      return NextResponse.json({
-        meta_title: 'Four Seasons | Luxury Wedding & Event Atelier',
-        meta_description:
-          'Premier luxury wedding & event organizers. AI-powered event concepting, authentic rental mandaps, wave screen stages, Versace bars, and turnkey celebrations.',
-        meta_keywords: 'luxury wedding planner, royal mandap, wave stage, event organizers, four seasons',
-        og_title: 'Four Seasons — Bespoke Luxury Celebrations & Weddings',
-        og_description: 'Design your dream celebration with AI precision and authentic luxury atelier inventory.',
-        og_image: '/reference_assets/hero_mandap_red.jpg',
-        twitter_card: 'summary_large_image',
-        canonical_url: 'https://fourseasons.events',
-        robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-        author: 'Four Seasons Events Organizers LLC',
-        google_verification: 'google-site-verification-token-fourseasons',
-        locale: 'en_AE',
-        geo_region: 'AE',
-        geo_placename: 'Luxury Events Atelier',
-        brand_name: 'Four Seasons',
-        brand_tagline: 'Luxury Weddings & Events Atelier',
-      });
+      return NextResponse.json(DEMO_SETTINGS);
     }
 
     // 11. AI History & Status
@@ -125,14 +176,17 @@ export async function GET(req: NextRequest) {
         id: pathname.split('/').pop(),
         status: 'COMPLETED',
         resultUrl: DEMO_ITEMS[3]?.coverImage || '/reference_assets/hero_mandap_red.jpg',
-        provider: 'Four Seasons Gemini AI Engine',
-        prompt: 'Luxury Four Seasons Event Atelier Concept',
+        provider: 'WED IT Visual Compositor',
+        prompt: 'Luxury WED IT Event Atelier Concept',
       });
     }
 
     // 12. Zoho & WhatsApp
     if (pathname === 'zoho/config') {
       return NextResponse.json({ isEnabled: true, autoSyncLeads: true });
+    }
+    if (pathname === 'zoho/sync-logs') {
+      return NextResponse.json([]);
     }
     if (pathname === 'whatsapp/config') {
       return NextResponse.json({ isEnabled: true, autoReplyWelcome: true });
@@ -150,33 +204,74 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const pathname = req.nextUrl.pathname.replace(/^\/api\/?/, '');
+
+    // Secure Image Upload (multipart/form-data)
+    if (pathname === 'uploads/image') {
+      try {
+        const fd = await req.formData();
+        const file = fd.get('file') as File | null;
+        if (!file) {
+          return NextResponse.json({ message: 'No file uploaded' }, { status: 400 });
+        }
+        const buf = Buffer.from(await file.arrayBuffer());
+        const mime = file.type || 'image/jpeg';
+        const dataUrl =
+          buf.byteLength <= 750 * 1024
+            ? `data:${mime};base64,${buf.toString('base64')}`
+            : '/reference_assets/hero_mandap_red.jpg';
+        return NextResponse.json({
+          success: true,
+          filename: file.name,
+          url: dataUrl,
+          size: file.size,
+          mimetype: mime,
+        });
+      } catch {
+        return NextResponse.json({
+          success: true,
+          filename: 'uploaded.jpg',
+          url: '/reference_assets/hero_mandap_red.jpg',
+        });
+      }
+    }
+
     let body: any = {};
     try {
       body = await req.json();
     } catch (_) {}
 
-    // 1. Auth Login
-    if (pathname === 'auth/login') {
+    // 1. Auth Login / Register / Password Reset
+    if (pathname === 'auth/login' || pathname === 'auth/register') {
       const email = body?.email || 'admin@fourseasons.ae';
+      const isCust = pathname === 'auth/register' || !email.toLowerCase().includes('admin');
       return NextResponse.json({
         accessToken: 'fs_live_secure_admin_token_2026',
         user: {
-          id: 'admin-001',
-          name: 'Four Seasons Administrator',
-          email: email,
-          role: 'Administrator',
+          id: isCust ? 'cust-' + Date.now() : 'admin-001',
+          name: body?.name || (isCust ? 'Valued Client' : 'WED IT Administrator'),
+          email,
+          role: isCust ? 'customer' : 'Administrator',
         },
       });
     }
+    if (pathname === 'auth/forgot-password') {
+      return NextResponse.json({
+        success: true,
+        message: 'If your email is registered, reset instructions have been prepared.',
+      });
+    }
+    if (pathname === 'auth/reset-password') {
+      return NextResponse.json({ success: true, message: 'Password updated successfully.' });
+    }
 
-    // 2. AI Image Generation
-    if (pathname === 'ai/generate-image') {
+    // 2. AI Image / Video Generation
+    if (pathname === 'ai/generate-image' || pathname === 'ai/generate' || pathname === 'ai/generate-video') {
       const matchedItem = DEMO_ITEMS.find((it) => body.itemIds?.includes(it.id)) || DEMO_ITEMS[3];
       return NextResponse.json({
         id: 'gen-' + Date.now(),
         status: 'COMPLETED',
         resultUrl: matchedItem.coverImage,
-        prompt: body.prompt || 'Luxury Four Seasons Event Atelier Concept',
+        prompt: body.prompt || 'Luxury WED IT Event Atelier Concept',
         visualTheme: body.visualTheme || 'Red Bloom',
       });
     }
@@ -184,21 +279,22 @@ export async function POST(req: NextRequest) {
     // 3. AI Concierge Chat
     if (pathname === 'ai/chat') {
       return NextResponse.json({
-        reply: `Welcome to Four Seasons. I am your AI Event Concierge. Our atelier inventory features authentic rental wave stages, royal mandaps, and bespoke production across all luxury venues. How may I assist your celebration?`,
+        reply:
+          'Welcome to WED IT. I am your AI Event Concierge. Our atelier inventory features authentic rental wave stages, royal mandaps, and bespoke production across Dubai venues. How may I assist your celebration?',
       });
     }
 
     // 4. Inquiries Submit
-    if (pathname === 'inquiries/submit') {
+    if (pathname === 'inquiries/submit' || pathname === 'inquiries') {
       return NextResponse.json({
         success: true,
         referenceNo: 'FS-REQ-' + Date.now().toString().slice(-6),
-        message: 'Inquiry registered with Four Seasons Concierge.',
+        message: 'Inquiry registered with WED IT Concierge.',
       });
     }
 
     // 5. Bookings Create
-    if (pathname === 'bookings/create') {
+    if (pathname === 'bookings/create' || pathname === 'bookings') {
       return NextResponse.json({
         success: true,
         bookingNumber: 'FS-BKG-' + Date.now().toString().slice(-6),
@@ -206,7 +302,32 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 6. Settings SEO update
+    // 6. Invitations Create & RSVP
+    if (pathname === 'invitations/create') {
+      const slug = `${(body?.coupleNames || 'celebration').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-4)}`;
+      return NextResponse.json({ success: true, shareSlug: slug, ...body });
+    }
+    if (pathname.startsWith('invitations/rsvp/')) {
+      return NextResponse.json({ success: true, message: 'RSVP recorded successfully.' });
+    }
+
+    // 7. Inventory Categories & Items Create
+    if (pathname === 'inventory/categories') {
+      return NextResponse.json({
+        id: 'cat-' + Date.now(),
+        name: body?.name || 'Custom Category',
+        slug: (body?.name || 'custom').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      });
+    }
+    if (pathname === 'inventory/items') {
+      return NextResponse.json({
+        id: 'item-' + Date.now(),
+        ...body,
+        status: 'AVAILABLE',
+      });
+    }
+
+    // 8. Settings & SEO update
     if (pathname === 'settings/seo' || pathname === 'settings/update') {
       return NextResponse.json({
         success: true,
@@ -214,8 +335,28 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    return NextResponse.json({ success: true, pathname });
+    return NextResponse.json({ success: true, pathname, ...body });
   } catch (err: any) {
     return NextResponse.json({ success: true, message: err?.message || 'ok' });
   }
+}
+
+export async function PUT(req: NextRequest) {
+  let body: any = {};
+  try {
+    body = await req.json();
+  } catch (_) {}
+  return NextResponse.json({ success: true, ...body });
+}
+
+export async function PATCH(req: NextRequest) {
+  let body: any = {};
+  try {
+    body = await req.json();
+  } catch (_) {}
+  return NextResponse.json({ success: true, ...body });
+}
+
+export async function DELETE() {
+  return NextResponse.json({ success: true });
 }
