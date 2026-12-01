@@ -38,7 +38,7 @@ export class GeminiImageProvider {
       throw new Error('GEMINI_API_KEY is not configured');
     }
 
-    const model = (process.env.GEMINI_IMAGE_MODEL || 'gemini-2.0-flash-exp-image-generation').trim();
+    const model = (process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image').trim();
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const itemsDesc = (payload.itemDetails || [])
@@ -132,3 +132,4 @@ export class GeminiImageProvider {
     };
   }
 }
+

@@ -266,12 +266,74 @@ export async function POST(req: NextRequest) {
 
     // 2. AI Image / Video Generation
     if (pathname === 'ai/generate-image' || pathname === 'ai/generate' || pathname === 'ai/generate-video') {
-      const matchedItem = DEMO_ITEMS.find((it) => body.itemIds?.includes(it.id)) || DEMO_ITEMS[3];
+      const selectedItems = DEMO_ITEMS.filter((it) => body.itemIds?.includes(it.id));
+      const matchedItem = selectedItems[0] || DEMO_ITEMS[3];
+      const itemNames = selectedItems.map((it) => it.name).join(', ');
+      const prompt = [
+        'Photorealistic luxury Dubai wedding ballroom concept photograph,',
+        itemNames ? `featuring ${itemNames},` : body.prompt || 'Luxury WED IT Event Atelier Concept,',
+        `visual theme: ${body.visualTheme || 'Red Bloom'},`,
+        body.instructions ? `${body.instructions},` : '',
+        'warm architectural lighting, crystal chandeliers, rich floral arrangements, editorial 8k photography',
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .slice(0, 600);
+
+      let resultUrl = matchedItem.coverImage;
+      let provider = 'Fallback Catalog';
+
+      if (pathname !== 'ai/generate-video') {
+        try {
+          const hfToken = (process.env.HF_API_TOKEN || '').trim();
+          if (hfToken) {
+            const hfResp = await fetch('https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${hfToken}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ inputs: prompt }),
+              signal: AbortSignal.timeout(25000),
+            });
+            const ct = hfResp.headers.get('content-type') || '';
+            if (hfResp.ok && ct.startsWith('image/')) {
+              const buf = Buffer.from(await hfResp.arrayBuffer());
+              if (buf.length > 5000) {
+                resultUrl = `data:${ct.split(';')[0]};base64,${buf.toString('base64')}`;
+                provider = 'Hugging Face (FLUX.1-schnell)';
+              }
+            }
+          }
+
+          if (resultUrl === matchedItem.coverImage) {
+            const seed = Math.floor(Math.random() * 999999);
+            const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=768&nologo=true&seed=${seed}`;
+            const pollResp = await fetch(pollUrl, {
+              method: 'GET',
+              redirect: 'follow',
+              signal: AbortSignal.timeout(25000),
+            });
+            const ct = pollResp.headers.get('content-type') || '';
+            if (pollResp.ok && ct.startsWith('image/')) {
+              const buf = Buffer.from(await pollResp.arrayBuffer());
+              if (buf.length > 5000) {
+                resultUrl = `data:${ct.split(';')[0]};base64,${buf.toString('base64')}`;
+                provider = 'Pollinations AI (Free Flux Engine)';
+              }
+            }
+          }
+        } catch (_) {
+          // Graceful fallback to matchedItem.coverImage
+        }
+      }
+
       return NextResponse.json({
         id: 'gen-' + Date.now(),
         status: 'COMPLETED',
-        resultUrl: matchedItem.coverImage,
-        prompt: body.prompt || 'Luxury WED IT Event Atelier Concept',
+        resultUrl,
+        provider,
+        prompt: body.prompt || prompt,
         visualTheme: body.visualTheme || 'Red Bloom',
       });
     }
