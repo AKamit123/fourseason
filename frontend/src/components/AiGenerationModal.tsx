@@ -66,7 +66,13 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
           visualTheme,
           aspectRatio,
         });
-        setTaskId(res.id);
+        if (res.status === 'COMPLETED' && res.resultUrl) {
+          setResultData(res);
+          setTaskStatus('COMPLETED');
+          setTaskId(res.id);
+        } else {
+          setTaskId(res.id);
+        }
       } else {
         const res = await api.generateVideo({
           itemIds,
@@ -74,7 +80,13 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
           visualTheme,
           durationSeconds,
         });
-        setTaskId(res.id);
+        if (res.status === 'COMPLETED' && res.resultUrl) {
+          setResultData(res);
+          setTaskStatus('COMPLETED');
+          setTaskId(res.id);
+        } else {
+          setTaskId(res.id);
+        }
       }
     } catch (err: any) {
       setTaskStatus('FAILED');

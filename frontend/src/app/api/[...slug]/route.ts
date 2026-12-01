@@ -30,6 +30,9 @@ const DEMO_SETTINGS = {
   brand_tagline: 'Luxury Weddings & Events Atelier',
 };
 
+// In-memory store for recent AI generations so /ai/status/:id also returns the generated image
+const recentAiGenerations = new Map<string, any>();
+
 export async function GET(req: NextRequest) {
   try {
     const pathname = req.nextUrl.pathname.replace(/^\/api\/?/, '');
@@ -172,8 +175,13 @@ export async function GET(req: NextRequest) {
       return NextResponse.json([]);
     }
     if (pathname.startsWith('ai/status/')) {
+      const id = pathname.split('/').pop() || '';
+      const cached = recentAiGenerations.get(id);
+      if (cached) {
+        return NextResponse.json(cached);
+      }
       return NextResponse.json({
-        id: pathname.split('/').pop(),
+        id,
         status: 'COMPLETED',
         resultUrl: DEMO_ITEMS[3]?.coverImage || '/reference_assets/hero_mandap_red.jpg',
         provider: 'WED IT Visual Compositor',
@@ -328,14 +336,16 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      return NextResponse.json({
+      const resultPayload = {
         id: 'gen-' + Date.now(),
         status: 'COMPLETED',
         resultUrl,
         provider,
         prompt: body.prompt || prompt,
         visualTheme: body.visualTheme || 'Red Bloom',
-      });
+      };
+      recentAiGenerations.set(resultPayload.id, resultPayload);
+      return NextResponse.json(resultPayload);
     }
 
     // 3. AI Concierge Chat
