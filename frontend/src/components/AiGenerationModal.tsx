@@ -305,14 +305,6 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   AI Conceptual Visual
                 </div>
-                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-fs-navy-dark/85 backdrop-blur-md border border-fs-gold/20 text-xs">
-                  <span className="text-[10px] text-fs-gold-light uppercase font-bold block mb-0.5">
-                    Engine: {resultData.provider}
-                  </span>
-                  <p className="text-fs-cream/90 text-[11px] line-clamp-1">
-                    {resultData.prompt}
-                  </p>
-                </div>
               </div>
 
               {/* Actions: Download, WhatsApp Share, Regenerate */}
