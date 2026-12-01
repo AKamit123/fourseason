@@ -282,7 +282,7 @@ export async function POST(req: NextRequest) {
         itemNames ? `featuring ${itemNames},` : body.prompt || 'Luxury WED IT Event Atelier Concept,',
         `visual theme: ${body.visualTheme || 'Red Bloom'},`,
         body.instructions ? `${body.instructions},` : '',
-        'warm architectural lighting, crystal chandeliers, rich floral arrangements, editorial 8k photography',
+        'sharp focus, high detail, warm architectural lighting, crystal chandeliers, rich floral arrangements, editorial 8k DSLR photography',
       ]
         .filter(Boolean)
         .join(' ')

@@ -58,10 +58,14 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
       setResultData(null);
 
       const itemIds = selectedItems.map((i) => i.id);
+      const itemSummary = selectedItems
+        .map((i) => `${i.name}${i.category?.name ? ` (${i.category.name})` : ''}`)
+        .join(', ');
 
       if (generationType === 'IMAGE') {
         const res = await api.generateImage({
           itemIds,
+          prompt: itemSummary ? `Luxury wedding setup featuring ${itemSummary}` : undefined,
           instructions,
           visualTheme,
           aspectRatio,
