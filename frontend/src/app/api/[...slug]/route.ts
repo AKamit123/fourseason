@@ -316,7 +316,7 @@ export async function POST(req: NextRequest) {
 
           if (resultUrl === matchedItem.coverImage) {
             const seed = Math.floor(Math.random() * 999999);
-            const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=768&nologo=true&seed=${seed}`;
+            const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=824&nologo=true&seed=${seed}`;
             const pollResp = await fetch(pollUrl, {
               method: 'GET',
               redirect: 'follow',

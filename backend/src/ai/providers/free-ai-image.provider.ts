@@ -73,7 +73,7 @@ export class FreeAiImageProvider {
 
   private async tryPollinations(prompt: string): Promise<{ buf: Buffer; ext: string; model: string }> {
     const seed = Math.floor(Math.random() * 999999);
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=768&nologo=true&seed=${seed}`;
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=824&nologo=true&seed=${seed}`;
 
     const resp = await fetch(url, {
       method: 'GET',
