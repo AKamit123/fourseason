@@ -164,6 +164,62 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
           </div>
         </div>
 
+        {/* Live 3-Step Guided Flow */}
+        <div className="bg-gradient-to-r from-[#FAF6EC] via-white to-[#FAF6EC] rounded-2xl p-4 mb-6 border border-[#E5D7B8] shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {/* Step 1 */}
+            <div className={`flex items-start gap-3 p-3 rounded-xl border transition-all ${cartItems.length === 0 ? 'bg-white border-[#B38E36] shadow-sm' : 'bg-[#F5FBF7] border-emerald-200'}`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${cartItems.length === 0 ? 'bg-[#B38E36] text-white' : 'bg-emerald-600 text-white'}`}>
+                {cartItems.length > 0 ? <Check className="w-4 h-4" /> : '1'}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1E1A16]">
+                  {isAr ? '١. اختر قطع الديكور' : '1. Select Decor Items'}
+                </p>
+                <p className="text-[11px] text-[#5C5346] mt-0.5">
+                  {cartItems.length === 0
+                    ? (isAr ? 'اضغط "إضافة للتصميم" على ١ إلى ٤ قطع (كوشة، زهور، كراسي).' : 'Click "+ Add" on 1–4 items below (Mandap, Florals, Chairs).')
+                    : (isAr ? `تم اختيار ${cartItems.length} قطع بنجاح.` : `${cartItems.length} item${cartItems.length > 1 ? 's' : ''} selected — you can add more or move to Step 2.`)}
+                </p>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className={`flex items-start gap-3 p-3 rounded-xl border transition-all ${cartItems.length > 0 ? 'bg-white border-[#B38E36] shadow-sm' : 'bg-white/60 border-[#E8E0D2] opacity-75'}`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${cartItems.length > 0 ? 'bg-[#B38E36] text-white' : 'bg-[#E8E0D2] text-[#785E1A]'}`}>
+                2
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1E1A16]">
+                  {isAr ? '٢. إنشاء تصور الذكاء الاصطناعي' : '2. Generate AI Concept'}
+                </p>
+                <p className="text-[11px] text-[#5C5346] mt-0.5">
+                  {cartItems.length === 0
+                    ? (isAr ? 'اختر قطعة واحدة على الأقل أولاً.' : 'Select at least 1 item first to unlock AI render.')
+                    : viewMode === 'grid'
+                    ? (isAr ? 'اضغط "فتح منشئ التشكيلات" بالأعلى ثم "Generate AI Render".' : 'Click "Open Combination Builder" above, then "Generate 4K AI Render".')
+                    : (isAr ? 'اضغط زر "Generate 4K AI Render" بالأسفل.' : 'Click "Generate 4K AI Render" below to visualize your setup.')}
+                </p>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="flex items-start gap-3 p-3 rounded-xl border bg-white/60 border-[#E8E0D2]">
+              <div className="w-7 h-7 rounded-full bg-[#F6EED8] text-[#785E1A] flex items-center justify-center text-xs font-bold flex-shrink-0">
+                3
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1E1A16]">
+                  {isAr ? '٣. طلب عرض السعر والحجز' : '3. Download or Request Quote'}
+                </p>
+                <p className="text-[11px] text-[#5C5346] mt-0.5">
+                  {isAr ? 'حمّل التصميم أو اضغط "Request Quote" لإرساله لفريقنا.' : 'Download your AI render or click "Request Quote" to book with our team.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Filter Controls */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 mb-8 border border-[#E8E0D2] shadow-sm space-y-4">
           {/* Top Bar: Search & Theme Chips */}

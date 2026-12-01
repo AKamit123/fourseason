@@ -254,7 +254,7 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                 />
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2">
                 <button
                   onClick={handleStartGeneration}
                   className="gold-gradient-btn w-full py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 shadow-xl"
@@ -262,6 +262,9 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                   <Sparkles className="w-5 h-5 text-fs-navy" />
                   <span>Launch Asynchronous {generationType} Generation</span>
                 </button>
+                <p className="text-[11px] text-center text-[#785E1A] font-medium">
+                  Next step: Choose your Visual Theme &amp; Aspect Ratio above, then click Generate.
+                </p>
               </div>
             </div>
           ) : taskStatus === 'PENDING' || taskStatus === 'PROCESSING' ? (
@@ -336,6 +339,9 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                   <span>New Variation</span>
                 </button>
               </div>
+              <p className="text-[11px] text-center text-[#785E1A] font-medium">
+                Next step: Download this render, share on WhatsApp, or close and click &quot;Request Quote&quot; to book.
+              </p>
             </div>
           ) : (
             /* Error State */
