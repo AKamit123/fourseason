@@ -74,6 +74,11 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
           // Keep original if canvas tainted
         }
       };
+      img.onerror = () => {
+        if (resultData.fallbackUrl && resultData.resultUrl !== resultData.fallbackUrl) {
+          setResultData((prev: any) => (prev ? { ...prev, resultUrl: resultData.fallbackUrl, _cleaned: true } : prev));
+        }
+      };
       img.src = resultData.resultUrl;
     }
   }, [taskStatus, resultData]);
@@ -327,6 +332,12 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                   src={resultData.resultUrl || '/reference_assets/hero_mandap_red.jpg'}
                   alt="AI Generated Concept"
                   className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const fallback = resultData.fallbackUrl || '/reference_assets/hero_mandap_red.jpg';
+                    if (e.currentTarget.src !== fallback) {
+                      e.currentTarget.src = fallback;
+                    }
+                  }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
                   <span className="text-white/35 font-serif text-3xl font-bold tracking-[0.35em] -rotate-12 uppercase drop-shadow">

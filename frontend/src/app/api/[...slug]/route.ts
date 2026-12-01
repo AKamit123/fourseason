@@ -290,6 +290,7 @@ export async function POST(req: NextRequest) {
 
       let resultUrl = matchedItem.coverImage;
       let provider = 'Fallback Catalog';
+      const fallbackUrl = matchedItem.coverImage;
 
       if (pathname !== 'ai/generate-video') {
         try {
@@ -302,7 +303,7 @@ export async function POST(req: NextRequest) {
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({ inputs: prompt }),
-              signal: AbortSignal.timeout(25000),
+              signal: AbortSignal.timeout(7500),
             });
             const ct = hfResp.headers.get('content-type') || '';
             if (hfResp.ok && ct.startsWith('image/')) {
@@ -315,24 +316,14 @@ export async function POST(req: NextRequest) {
           }
 
           if (resultUrl === matchedItem.coverImage) {
+            // Return direct Pollinations URL immediately so Vercel never hits its 10s serverless timeout (500)
+            // and the browser fetches from the user's own IP (avoiding shared Vercel IP 402 limits).
             const seed = Math.floor(Math.random() * 999999);
-            const pollUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=824&nologo=true&seed=${seed}`;
-            const pollResp = await fetch(pollUrl, {
-              method: 'GET',
-              redirect: 'follow',
-              signal: AbortSignal.timeout(25000),
-            });
-            const ct = pollResp.headers.get('content-type') || '';
-            if (pollResp.ok && ct.startsWith('image/')) {
-              const buf = Buffer.from(await pollResp.arrayBuffer());
-              if (buf.length > 5000) {
-                resultUrl = `data:${ct.split(';')[0]};base64,${buf.toString('base64')}`;
-                provider = 'Pollinations AI (Free Flux Engine)';
-              }
-            }
+            resultUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=824&nologo=true&seed=${seed}`;
+            provider = 'Pollinations AI (Free Flux Engine)';
           }
         } catch (_) {
-          // Graceful fallback to matchedItem.coverImage
+          resultUrl = fallbackUrl;
         }
       }
 
@@ -340,6 +331,7 @@ export async function POST(req: NextRequest) {
         id: 'gen-' + Date.now(),
         status: 'COMPLETED',
         resultUrl,
+        fallbackUrl,
         provider,
         prompt: body.prompt || prompt,
         visualTheme: body.visualTheme || 'Red Bloom',
