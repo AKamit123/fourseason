@@ -294,8 +294,34 @@ export async function POST(req: NextRequest) {
 
       if (pathname !== 'ai/generate-video') {
         try {
+          const openRouterKey = (process.env.OPENROUTER_API_KEY || '').trim();
+          if (openRouterKey) {
+            const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-2.5-flash-image').trim();
+            const orResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${openRouterKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: orModel,
+                messages: [{ role: 'user', content: prompt }],
+                modalities: ['image', 'text'],
+              }),
+              signal: AbortSignal.timeout(7500),
+            });
+            if (orResp.ok) {
+              const orJson: any = await orResp.json();
+              const imgUrl = orJson?.choices?.[0]?.message?.images?.[0]?.image_url?.url;
+              if (typeof imgUrl === 'string' && imgUrl.length > 20) {
+                resultUrl = imgUrl;
+                provider = `OpenRouter (${orModel})`;
+              }
+            }
+          }
+
           const hfToken = (process.env.HF_API_TOKEN || '').trim();
-          if (hfToken) {
+          if (resultUrl === matchedItem.coverImage && hfToken) {
             const hfResp = await fetch('https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell', {
               method: 'POST',
               headers: {
@@ -342,6 +368,38 @@ export async function POST(req: NextRequest) {
 
     // 3. AI Concierge Chat
     if (pathname === 'ai/chat') {
+      const openRouterKey = (process.env.OPENROUTER_API_KEY || '').trim();
+      if (openRouterKey && body?.message) {
+        try {
+          const chatModel = (process.env.OPENROUTER_CHAT_MODEL || 'stealth/tinsel-alpha').trim();
+          const orChat = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${openRouterKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              model: chatModel,
+              messages: [
+                {
+                  role: 'system',
+                  content:
+                    'You are the Luxury AI Event Concierge for WED IT / Four Seasons Events Atelier in Dubai. Keep replies concise, warm, and helpful about luxury wedding mandaps, stages, floral decor, and packages.',
+                },
+                { role: 'user', content: String(body.message) },
+              ],
+            }),
+            signal: AbortSignal.timeout(7500),
+          });
+          if (orChat.ok) {
+            const data: any = await orChat.json();
+            const replyText = data?.choices?.[0]?.message?.content;
+            if (typeof replyText === 'string' && replyText.trim()) {
+              return NextResponse.json({ reply: replyText.trim() });
+            }
+          }
+        } catch (_) {}
+      }
       return NextResponse.json({
         reply:
           'Welcome to WED IT. I am your AI Event Concierge. Our atelier inventory features authentic rental wave stages, royal mandaps, and bespoke production across Dubai venues. How may I assist your celebration?',

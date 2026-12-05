@@ -3,6 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { ModularMockProvider } from './providers/modular-mock.provider';
 import { GeminiImageProvider } from './providers/gemini-image.provider';
 import { FreeAiImageProvider } from './providers/free-ai-image.provider';
+import { OpenRouterProvider } from './providers/openrouter.provider';
 import { AiGenType, AiGenStatus, ItemRoleInGen } from '@prisma/client';
 
 @Injectable()
@@ -14,6 +15,7 @@ export class AiService {
     private mockProvider: ModularMockProvider,
     private geminiProvider: GeminiImageProvider,
     private freeAiProvider: FreeAiImageProvider,
+    private openRouterProvider: OpenRouterProvider,
   ) {}
 
   // ==========================================
@@ -171,7 +173,15 @@ export class AiService {
 
             let providerResult: any;
             if (genRecord.generationType === AiGenType.IMAGE) {
-              if (this.geminiProvider.isConfigured()) {
+              if (this.openRouterProvider.isConfigured()) {
+                try {
+                  providerResult = await this.openRouterProvider.generateImage(payload);
+                } catch (orErr: any) {
+                  this.logger.warn(`OpenRouter failed for ${generationId}, falling back: ${orErr.message}`);
+                }
+              }
+
+              if (!providerResult && this.geminiProvider.isConfigured()) {
                 try {
                   providerResult = await this.geminiProvider.generateImage(payload);
                 } catch (geminiErr: any) {
@@ -461,7 +471,19 @@ Would you like to design an invitation right now?`;
       };
     }
 
-    // F. General Hospitality Welcome / Fallback
+    // F. General Hospitality Welcome / OpenRouter AI Concierge Fallback
+    if (this.openRouterProvider.isConfigured() && !inquiryCreated) {
+      const aiReply = await this.openRouterProvider.chat(rawMsg, dto.history || []);
+      if (aiReply) {
+        return {
+          reply: aiReply,
+          suggestions: ['View Packages & Pricing', 'Explore 7.3m Wave Stage', 'Plan with AI Concierge', 'Connect on WhatsApp (+971 50 882 1900)'],
+          action: null,
+          inquiryCreated: null,
+        };
+      }
+    }
+
     let reply = `Welcome to **Four Seasons**. I am your AI Event Concierge.
 
 I can assist you with:
