@@ -340,14 +340,6 @@ export async function POST(req: NextRequest) {
               }
             }
           }
-
-          if (resultUrl === matchedItem.coverImage) {
-            // Return direct Pollinations URL immediately so Vercel never hits its 10s serverless timeout (500)
-            // and the browser fetches from the user's own IP (avoiding shared Vercel IP 402 limits).
-            const seed = Math.floor(Math.random() * 999999);
-            resultUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=824&nologo=true&seed=${seed}`;
-            provider = 'Pollinations AI (Free Flux Engine)';
-          }
         } catch (_) {
           resultUrl = fallbackUrl;
         }

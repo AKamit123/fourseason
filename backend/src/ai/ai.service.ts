@@ -190,18 +190,13 @@ export class AiService {
               }
 
               if (!providerResult) {
-                try {
-                  providerResult = await this.freeAiProvider.generateImage(payload);
-                } catch (freeErr: any) {
-                  this.logger.warn(`Free AI provider failed for ${generationId}, falling back to catalog compositor: ${freeErr.message}`);
-                  providerResult = await this.mockProvider.generateImage(payload).catch(() => ({
-                    resultUrl: items[0]?.coverImage || '/reference_assets/hero_mandap_red.jpg',
-                    thumbnailUrls: items.map(i => i.coverImage).filter(Boolean),
-                    provider: 'fallback_atelier_renderer',
-                    providerModel: 'catalog-harmonizer-v1',
-                    rawResponse: { fallback: true, reason: freeErr.message },
-                  }));
-                }
+                providerResult = await this.mockProvider.generateImage(payload).catch(() => ({
+                  resultUrl: items[0]?.coverImage || '/reference_assets/hero_mandap_red.jpg',
+                  thumbnailUrls: items.map(i => i.coverImage).filter(Boolean),
+                  provider: 'fallback_atelier_renderer',
+                  providerModel: 'catalog-harmonizer-v1',
+                  rawResponse: { fallback: true },
+                }));
               }
             } else {
               providerResult = await this.mockProvider.generateVideo(payload);

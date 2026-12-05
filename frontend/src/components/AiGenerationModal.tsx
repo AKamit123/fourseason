@@ -49,40 +49,6 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
     return () => clearInterval(timer);
   }, [taskId, taskStatus]);
 
-  useEffect(() => {
-    if (
-      taskStatus === 'COMPLETED' &&
-      resultData?.resultUrl &&
-      !resultData._cleaned &&
-      String(resultData.provider || '').toLowerCase().includes('pollinations')
-    ) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        try {
-          const cleanHeight = Math.floor(img.height * 0.93);
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = cleanHeight;
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            ctx.drawImage(img, 0, 0, img.width, cleanHeight, 0, 0, img.width, cleanHeight);
-            const cleanUrl = canvas.toDataURL('image/jpeg', 0.92);
-            setResultData((prev: any) => (prev ? { ...prev, resultUrl: cleanUrl, _cleaned: true } : prev));
-          }
-        } catch (_) {
-          // Keep original if canvas tainted
-        }
-      };
-      img.onerror = () => {
-        if (resultData.fallbackUrl && resultData.resultUrl !== resultData.fallbackUrl) {
-          setResultData((prev: any) => (prev ? { ...prev, resultUrl: resultData.fallbackUrl, _cleaned: true } : prev));
-        }
-      };
-      img.src = resultData.resultUrl;
-    }
-  }, [taskStatus, resultData]);
-
   if (!isOpen) return null;
 
   const handleStartGeneration = async () => {
