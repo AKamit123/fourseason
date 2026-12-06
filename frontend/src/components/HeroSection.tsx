@@ -152,72 +152,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
             </p>
 
             {/* Primary CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
               <button
-                onClick={onOpenPlanner}
+                onClick={onExploreStudio}
                 className="gold-gradient-btn px-7 py-4 rounded-2xl text-sm font-bold flex items-center justify-center gap-2.5 group shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all text-white"
               >
-                <Sparkles className="w-4 h-4 text-white transition-transform group-hover:rotate-12" />
-                <span>{t('ctaPlan')}</span>
+                <Compass className="w-4 h-4 text-white" />
+                <span>{t('ctaExplore')}</span>
                 <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
               </button>
 
               <button
-                onClick={onExploreStudio}
+                onClick={onOpenPlanner}
                 className="px-6 py-4 rounded-2xl border border-[#DDD5C7] hover:border-[#B38E36] text-[#1E1A16] bg-white/90 hover:bg-[#F6EED8]/60 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                <Compass className="w-4 h-4 text-[#B38E36]" />
-                <span>{t('ctaExplore')}</span>
-                <ChevronRight className="w-4 h-4 text-[#786F62]" />
+                <Sparkles className="w-4 h-4 text-[#B38E36]" />
+                <span>{t('ctaPlan')}</span>
               </button>
-            </div>
-
-            {/* Refined Trust Pillars */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#E8E0D2] text-[11px] text-[#474036]">
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">{t('trustYears')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">{t('trustGalas')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">{t('trustInventory')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#B38E36] shrink-0" />
-                <span className="font-semibold">{t('trustFire')}</span>
-              </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive 4-Ceremony Editorial Showcase */}
+          {/* Right Column: Clean Ceremony Preview */}
           <div className="lg:col-span-6">
-            <div className="p-1.5 rounded-[36px] bg-gradient-to-br from-[#E9D9B8] via-[#FAF6EE] to-[#DFC89A] shadow-2xl shadow-stone-300/50">
-            <div className="rounded-[30px] overflow-hidden border border-[#E2D8C6] bg-white">
+            <div className="rounded-[28px] overflow-hidden border border-[#E2D8C6] bg-white shadow-xl">
               {/* Ceremony Selector Pills */}
-              <div className="px-4 py-3 bg-[#FAF8F5] border-b border-[#E8E0D2] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-                <div className="flex items-center gap-1.5">
-                  {CEREMONY_SHOWCASE.map((item, idx) => (
-                    <button
-                      key={item.id}
-                      onClick={() => setActiveIdx(idx)}
-                      className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all ${
-                        activeIdx === idx
-                          ? 'bg-[#B38E36] text-white shadow-sm'
-                          : 'bg-white border border-[#E8E0D2] text-[#474036] hover:bg-[#F3EDE2]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
+              <div className="px-4 py-3 bg-[#FAF8F5] border-b border-[#E8E0D2] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                {CEREMONY_SHOWCASE.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-all ${
+                      activeIdx === idx
+                        ? 'bg-[#B38E36] text-white shadow-sm'
+                        : 'bg-white border border-[#E8E0D2] text-[#474036] hover:bg-[#F3EDE2]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
 
               {/* Main Visual */}
-              <div className="relative h-72 sm:h-96 overflow-hidden group">
+              <div className="relative h-72 sm:h-[400px] overflow-hidden group cursor-pointer" onClick={onExploreStudio}>
                 <img
                   src={current.image}
                   alt={current.title}
@@ -230,57 +206,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
                   <span>{current.venue}</span>
                 </div>
 
-                <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#F6EED8] font-bold block">
-                      {current.specs}
-                    </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug">
-                      {current.title}
-                    </h3>
-                  </div>
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#F6EED8] font-bold block">
+                    {current.specs}
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug mt-0.5">
+                    {current.title}
+                  </h3>
                 </div>
               </div>
-
-              {/* Curated Inclusions Footer */}
-              <div className="p-5 bg-white space-y-4">
-                <div className="grid grid-cols-2 gap-2 text-xs text-[#474036]">
-                  {current.highlights.map((h, i) => (
-                    <div key={i} className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#B38E36] shrink-0" />
-                      <span className="truncate font-medium">{h}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <button
-                  onClick={onExploreStudio}
-                  className="w-full py-3 rounded-xl border border-[#E2D4B7] bg-[#FAF8F5] hover:bg-[#F6EED8] text-[#785E1A] font-bold text-xs flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[#B38E36]" />
-                  <span>{t('customizeCeremony')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
             </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Prestigious Dubai Venues Strip */}
-        <div className="mt-14 pt-8 border-t border-[#E8E0D2] text-center">
-          <span className="text-[10px] font-bold tracking-[0.25em] text-[#785E1A] uppercase block mb-4">
-            {t('venuesHeading')}
-          </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5">
-            {DUBAI_VENUES.map((v, i) => (
-              <span
-                key={i}
-                className="font-serif text-xs sm:text-sm text-[#474036] hover:text-[#B38E36] transition-colors font-medium"
-              >
-                {v}
-              </span>
-            ))}
           </div>
         </div>
       </div>
