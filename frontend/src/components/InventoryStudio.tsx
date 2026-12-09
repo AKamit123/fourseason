@@ -19,6 +19,8 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   const isAr = lang === 'ar';
   const [categories, setCategories] = useState<any[]>([]);
   const [items, setItems] = useState<any[]>([]);
+  const [allCatalogItems, setAllCatalogItems] = useState<any[]>(DEMO_ITEMS);
+  const [searchFocused, setSearchFocused] = useState(false);
   const [loading, setLoading] = useState(true);
 
   // Filters
@@ -78,6 +80,9 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
         } else {
           setItems(itemsRes.items);
         }
+        if (!normalizedSearch && selectedCategory === 'All' && selectedTheme === 'All' && itemsRes.items.length > 0) {
+          setAllCatalogItems(itemsRes.items);
+        }
       } else {
         setItems(DEMO_ITEMS);
       }
@@ -89,6 +94,19 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
       setLoading(false);
     }
   };
+
+  const searchSuggestions = React.useMemo(() => {
+    const q = normalizeSearch(searchQuery).toLowerCase();
+    if (!q) return [];
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const source = allCatalogItems.length > 0 ? allCatalogItems : DEMO_ITEMS;
+    return source
+      .filter((it) => {
+        const hay = `${it.name || ''} ${it.description || ''} ${it.theme || ''} ${it.category?.name || ''}`.toLowerCase();
+        return tokens.every((tok) => hay.includes(tok));
+      })
+      .slice(0, 6);
+  }, [searchQuery, allCatalogItems]);
 
   // Cart operations: enforce 1 selected item per category (selecting another in same category replaces it)
   const addToCart = (item: any) => {
@@ -251,16 +269,74 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
         <div className="bg-white rounded-2xl p-4 sm:p-5 mb-8 border border-[#E8E0D2] shadow-sm space-y-4">
           {/* Top Bar: Search & Theme Chips */}
           <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
-            {/* Search Input */}
+            {/* Search Input + Live Suggestions */}
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C8375]" />
               <input
                 type="text"
                 placeholder={isAr ? 'ابحث عن منداب، مسرح ٧.٣م، بار، أرجوحة...' : 'Search mandap, 7.3m stage, bar, photobooth, swing...'}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#FAF8F5] border border-[#DDD5C7] text-[#1E1A16] placeholder-[#8C8375] text-xs sm:text-sm focus:outline-none focus:border-[#B38E36]"
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setTimeout(() => setSearchFocused(false), 150)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchFocused(true);
+                }}
+                className="w-full pl-10 pr-8 py-2 rounded-xl bg-[#FAF8F5] border border-[#DDD5C7] text-[#1E1A16] placeholder-[#8C8375] text-xs sm:text-sm focus:outline-none focus:border-[#B38E36]"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8C8375] hover:text-[#1E1A16]"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              {searchFocused && searchQuery.trim().length > 0 && (
+                <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-[#E2D4B7] rounded-2xl shadow-xl overflow-hidden">
+                  {searchSuggestions.length > 0 ? (
+                    <div className="divide-y divide-[#F3EDE2] max-h-72 overflow-y-auto">
+                      <div className="px-3 py-1.5 bg-[#FAF8F5] text-[10px] font-bold uppercase tracking-wider text-[#785E1A]">
+                        {isAr ? 'اقتراحات البحث' : `Suggestions (${searchSuggestions.length})`}
+                      </div>
+                      {searchSuggestions.map((sug) => (
+                        <button
+                          key={sug.id}
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            setSearchQuery(sug.name);
+                            setSearchFocused(false);
+                          }}
+                          className="w-full px-3 py-2.5 flex items-center gap-3 hover:bg-[#FAF6EC] text-left transition-colors"
+                        >
+                          <img
+                            src={sug.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                            alt={sug.name}
+                            className="w-9 h-9 rounded-lg object-cover shrink-0 border border-[#E8E0D2]"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-bold text-[#1E1A16] truncate">{sug.name}</p>
+                            <p className="text-[10px] text-[#786F62] truncate">
+                              {sug.category?.name || 'Atelier'} · {sug.theme || 'Signature'}
+                            </p>
+                          </div>
+                          <span className="text-[11px] font-bold text-[#8F6E22] shrink-0">
+                            AED {Number(sug.clientPriceAed || 0).toLocaleString()}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="p-3 text-xs text-[#5C5346]">
+                      {isAr ? 'لا توجد نتائج مطابقة.' : `No direct match for "${searchQuery}". Try "Mandap", "Stage", "Floral", or "Bar".`}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Themes Filter */}
