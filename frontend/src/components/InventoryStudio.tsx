@@ -40,20 +40,47 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
     loadData();
   }, [selectedCategory, selectedTheme, searchQuery]);
 
+  const normalizeSearch = (q: string) =>
+    q
+      .trim()
+      .split(/\s+/)
+      .map((w) => {
+        const lw = w.toLowerCase();
+        if (lw === 'mantap' || lw === 'mandapam') return 'mandap';
+        if (lw === 'mehndi') return 'mehendi';
+        if (lw === 'jhula') return 'jhoola';
+        return w;
+      })
+      .join(' ');
+
   const loadData = async () => {
     try {
       setLoading(true);
+      const normalizedSearch = searchQuery.trim() ? normalizeSearch(searchQuery) : undefined;
       const [catsRes, itemsRes] = await Promise.all([
         api.getCategories().catch(() => DEMO_CATEGORIES),
         api.getItems({
           category: selectedCategory !== 'All' ? selectedCategory : undefined,
           theme: selectedTheme !== 'All' ? selectedTheme : undefined,
-          search: searchQuery || undefined,
+          search: normalizedSearch,
           limit: 100,
         }).catch(() => ({ items: DEMO_ITEMS })),
       ]);
       setCategories(catsRes?.length ? catsRes : DEMO_CATEGORIES);
-      setItems(itemsRes?.items?.length ? itemsRes.items : DEMO_ITEMS);
+      if (Array.isArray(itemsRes?.items)) {
+        if (
+          itemsRes.items.length === 0 &&
+          !normalizedSearch &&
+          selectedCategory === 'All' &&
+          selectedTheme === 'All'
+        ) {
+          setItems(DEMO_ITEMS);
+        } else {
+          setItems(itemsRes.items);
+        }
+      } else {
+        setItems(DEMO_ITEMS);
+      }
     } catch (err) {
       console.error('Failed to load inventory:', err);
       setCategories(DEMO_CATEGORIES);

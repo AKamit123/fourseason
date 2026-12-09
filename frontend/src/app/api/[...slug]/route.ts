@@ -78,10 +78,53 @@ export async function GET(req: NextRequest) {
         filtered = filtered.filter((i) => i.theme.toLowerCase() === themeParam.toLowerCase());
       }
       if (searchParam) {
-        const q = searchParam.toLowerCase();
-        filtered = filtered.filter(
-          (i) => i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
-        );
+        const typoMap: Record<string, string> = {
+          mantap: 'mandap',
+          mandapam: 'mandap',
+          mehndi: 'mehendi',
+          sangeeth: 'sangeet',
+          jhula: 'jhoola',
+          centerpiece: 'centrepiece',
+          centerpieces: 'centrepieces',
+          flwrs: 'floral',
+        };
+        const tokens = searchParam
+          .toLowerCase()
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((t) => typoMap[t] || t);
+
+        const editDist1 = (a: string, b: string) => {
+          if (Math.abs(a.length - b.length) > 1) return false;
+          let diffs = 0;
+          let i = 0;
+          let j = 0;
+          while (i < a.length && j < b.length) {
+            if (a[i] === b[j]) {
+              i++;
+              j++;
+            } else {
+              diffs++;
+              if (diffs > 1) return false;
+              if (a.length > b.length) i++;
+              else if (b.length > a.length) j++;
+              else {
+                i++;
+                j++;
+              }
+            }
+          }
+          return diffs + (a.length - i) + (b.length - j) <= 1;
+        };
+
+        filtered = filtered.filter((i) => {
+          const hay = `${i.name} ${i.description} ${i.theme} ${i.category?.name || ''}`.toLowerCase();
+          const hayWords = hay.split(/[^a-z0-9]+/).filter(Boolean);
+          return tokens.every(
+            (tok) => hay.includes(tok) || (tok.length >= 4 && hayWords.some((hw) => editDist1(tok, hw)))
+          );
+        });
       }
 
       return NextResponse.json({
