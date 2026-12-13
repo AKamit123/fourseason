@@ -339,8 +339,8 @@ export async function POST(req: NextRequest) {
         try {
           const openRouterKey = (process.env.OPENROUTER_API_KEY || '').trim();
           if (openRouterKey) {
-            const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-2.5-flash-image').trim();
-            const orResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-nano-banana-3').trim();
+            const orResp = await fetch('https://openrouter.ai/api/v1/images', {
               method: 'POST',
               headers: {
                 Authorization: `Bearer ${openRouterKey}`,
@@ -348,14 +348,16 @@ export async function POST(req: NextRequest) {
               },
               body: JSON.stringify({
                 model: orModel,
-                messages: [{ role: 'user', content: prompt }],
-                modalities: ['image', 'text'],
+                prompt,
+                response_format: 'url',
               }),
-              signal: AbortSignal.timeout(7500),
+              signal: AbortSignal.timeout(8500),
             });
             if (orResp.ok) {
               const orJson: any = await orResp.json();
-              const imgUrl = orJson?.choices?.[0]?.message?.images?.[0]?.image_url?.url;
+              const imgUrl =
+                orJson?.data?.[0]?.url ||
+                (orJson?.data?.[0]?.b64_json ? `data:image/png;base64,${orJson.data[0].b64_json}` : undefined);
               if (typeof imgUrl === 'string' && imgUrl.length > 20) {
                 resultUrl = imgUrl;
                 provider = `OpenRouter (${orModel})`;

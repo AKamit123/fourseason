@@ -38,7 +38,7 @@ export class OpenRouterProvider {
       throw new Error('OPENROUTER_API_KEY is not configured');
     }
 
-    const model = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-2.5-flash-image').trim();
+    const model = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-nano-banana-3').trim();
     const itemsDesc = (payload.itemDetails || [])
       .map((i) => `- ${i.name}${i.category ? ` (${i.category})` : ''}`)
       .join('\n');
@@ -53,26 +53,11 @@ export class OpenRouterProvider {
       .filter(Boolean)
       .join('\n');
 
-    const contentParts: any[] = [{ type: 'text', text: fullPrompt }];
+    let imgUrl: string | undefined;
+    let referenceImagesAttached = 0;
 
-    const refItems = (payload.itemDetails || []).slice(0, 4);
-    for (const item of refItems) {
-      const localPath = this.resolveLocalAssetPath(item.coverImage);
-      if (!localPath) continue;
-      try {
-        const buf = fs.readFileSync(localPath);
-        const ext = path.extname(localPath).toLowerCase();
-        const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
-        contentParts.push({
-          type: 'image_url',
-          image_url: { url: `data:${mime};base64,${buf.toString('base64')}` },
-        });
-      } catch (e: any) {
-        this.logger.warn(`Could not read reference image ${localPath}: ${e.message}`);
-      }
-    }
-
-    const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    // Try OpenRouter /v1/images first (for models like google/gemini-nano-banana-3)
+    const imgEndpointResp = await fetch('https://openrouter.ai/api/v1/images', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -80,24 +65,67 @@ export class OpenRouterProvider {
       },
       body: JSON.stringify({
         model,
-        messages: [{ role: 'user', content: contentParts }],
-        modalities: ['image', 'text'],
+        prompt: fullPrompt,
+        response_format: 'url',
       }),
       signal: AbortSignal.timeout(45000),
     });
 
-    if (!resp.ok) {
-      const errText = await resp.text().catch(() => '');
-      throw new Error(`OpenRouter API ${resp.status}: ${errText.slice(0, 220)}`);
-    }
+    if (imgEndpointResp.ok) {
+      const imgJson: any = await imgEndpointResp.json();
+      imgUrl = imgJson?.data?.[0]?.url || (imgJson?.data?.[0]?.b64_json ? `data:image/png;base64,${imgJson.data[0].b64_json}` : undefined);
+    } else {
+      const errText = await imgEndpointResp.text().catch(() => '');
+      // If /v1/images failed with 402 (credits), throw immediately; otherwise try /v1/chat/completions with reference images
+      if (imgEndpointResp.status === 402) {
+        throw new Error(`OpenRouter API 402: ${errText.slice(0, 220)}`);
+      }
+      const contentParts: any[] = [{ type: 'text', text: fullPrompt }];
+      const refItems = (payload.itemDetails || []).slice(0, 4);
+      for (const item of refItems) {
+        const localPath = this.resolveLocalAssetPath(item.coverImage);
+        if (!localPath) continue;
+        try {
+          const buf = fs.readFileSync(localPath);
+          const ext = path.extname(localPath).toLowerCase();
+          const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+          contentParts.push({
+            type: 'image_url',
+            image_url: { url: `data:${mime};base64,${buf.toString('base64')}` },
+          });
+        } catch (e: any) {
+          this.logger.warn(`Could not read reference image ${localPath}: ${e.message}`);
+        }
+      }
+      referenceImagesAttached = contentParts.length - 1;
 
-    const json: any = await resp.json();
-    const msg = json?.choices?.[0]?.message;
-    const imgUrl: string | undefined =
-      msg?.images?.[0]?.image_url?.url ||
-      (Array.isArray(msg?.content)
-        ? msg.content.find((p: any) => p?.type === 'image_url' && p?.image_url?.url)?.image_url?.url
-        : undefined);
+      const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: contentParts }],
+          modalities: ['image', 'text'],
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+
+      if (!resp.ok) {
+        const chatErr = await resp.text().catch(() => '');
+        throw new Error(`OpenRouter API ${resp.status}: ${chatErr.slice(0, 220)}`);
+      }
+
+      const json: any = await resp.json();
+      const msg = json?.choices?.[0]?.message;
+      imgUrl =
+        msg?.images?.[0]?.image_url?.url ||
+        (Array.isArray(msg?.content)
+          ? msg.content.find((p: any) => p?.type === 'image_url' && p?.image_url?.url)?.image_url?.url
+          : undefined);
+    }
 
     if (!imgUrl) {
       throw new Error('OpenRouter response did not include generated image');
@@ -133,7 +161,7 @@ export class OpenRouterProvider {
       rawResponse: {
         engine: 'openrouter_image',
         synthesizedFromItems: (payload.itemDetails || []).map((i) => i.name),
-        referenceImagesAttached: contentParts.length - 1,
+        referenceImagesAttached,
       },
     };
   }
