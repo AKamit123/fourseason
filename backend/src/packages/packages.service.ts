@@ -218,4 +218,97 @@ export class PackagesService {
     await this.prisma.cartItem.deleteMany({ where });
     return { success: true };
   }
+
+  // Promo Code Management & Validation
+  private async ensureDefaultPromos() {
+    const count = await this.prisma.promoCode.count();
+    if (count === 0) {
+      await this.prisma.promoCode
+        .createMany({
+          data: [
+            {
+              code: 'ROYAL10',
+              discountType: 'PERCENT',
+              discountValue: 10,
+              expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+              isActive: true,
+            },
+            {
+              code: 'WEDIT5000',
+              discountType: 'FLAT',
+              discountValue: 5000,
+              expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+              isActive: true,
+            },
+          ],
+        })
+        .catch(() => {});
+    }
+  }
+
+  async getAllPromos() {
+    await this.ensureDefaultPromos();
+    return this.prisma.promoCode.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async createPromo(dto: {
+    code: string;
+    discountType?: string;
+    discountValue: number;
+    expiresAt?: string;
+  }) {
+    const normalized = String(dto.code || '')
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, '');
+    if (!normalized) throw new NotFoundException('Promo code is required');
+
+    return this.prisma.promoCode.create({
+      data: {
+        code: normalized,
+        discountType: dto.discountType === 'FLAT' ? 'FLAT' : 'PERCENT',
+        discountValue: Number(dto.discountValue) || 0,
+        expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : null,
+        isActive: true,
+      },
+    });
+  }
+
+  async deletePromo(id: string) {
+    await this.prisma.promoCode.delete({ where: { id } }).catch(() => {});
+    return { success: true };
+  }
+
+  async validatePromo(code: string, amount: number) {
+    await this.ensureDefaultPromos();
+    const normalized = String(code || '')
+      .trim()
+      .toUpperCase();
+    const promo = await this.prisma.promoCode.findUnique({ where: { code: normalized } });
+    if (!promo || !promo.isActive) {
+      return { valid: false, message: 'Invalid or inactive promo code' };
+    }
+    if (promo.expiresAt && new Date(promo.expiresAt).getTime() < Date.now()) {
+      return { valid: false, message: 'This promo code has expired' };
+    }
+    const base = Number(amount) || 0;
+    const rawDiscount =
+      promo.discountType === 'FLAT'
+        ? Number(promo.discountValue)
+        : Math.round((base * Number(promo.discountValue)) / 100);
+    const discountAmount = Math.min(base, Math.max(0, rawDiscount));
+    const finalTotal = Math.max(0, base - discountAmount);
+
+    return {
+      valid: true,
+      code: promo.code,
+      discountType: promo.discountType,
+      discountValue: promo.discountValue,
+      discountAmount,
+      finalTotal,
+      expiresAt: promo.expiresAt,
+    };
+  }
 }

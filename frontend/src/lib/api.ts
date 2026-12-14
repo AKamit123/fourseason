@@ -204,5 +204,12 @@ export const api = {
   addToCart: (data: any) => fetchApi('/cart', { method: 'POST', body: JSON.stringify(data) }),
   removeFromCart: (id: string) => fetchApi(`/cart/${id}`, { method: 'DELETE' }),
   clearCart: (sessionId?: string) => fetchApi(`/cart/clear${sessionId ? `?sessionId=${encodeURIComponent(sessionId)}` : ''}`, { method: 'DELETE' }),
+
+  // Promo Codes
+  getPromosAdmin: () => fetchApi('/promos'),
+  createPromo: (data: any) => fetchApi('/promos', { method: 'POST', body: JSON.stringify(data) }),
+  deletePromo: (id: string) => fetchApi(`/promos/${id}`, { method: 'DELETE' }),
+  validatePromoCode: (code: string, amount: number) =>
+    fetchApi('/promos/validate', { method: 'POST', body: JSON.stringify({ code, amount }) }),
 };
 

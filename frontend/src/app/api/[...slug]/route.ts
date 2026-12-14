@@ -38,6 +38,24 @@ export const maxDuration = 60;
 const recentAiGenerations = new Map<string, any>();
 const customPackagesStore: any[] = [...DEMO_PACKAGES];
 const demoCartStore: any[] = [];
+const demoPromosStore: any[] = [
+  {
+    id: 'promo-1',
+    code: 'ROYAL10',
+    discountType: 'PERCENT',
+    discountValue: 10,
+    expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+    isActive: true,
+  },
+  {
+    id: 'promo-2',
+    code: 'WEDIT5000',
+    discountType: 'FLAT',
+    discountValue: 5000,
+    expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+    isActive: true,
+  },
+];
 
 export async function GET(req: NextRequest) {
   try {
@@ -217,6 +235,9 @@ export async function GET(req: NextRequest) {
     if (pathname === 'cart') {
       const sid = searchParams.get('sessionId');
       return NextResponse.json(sid ? demoCartStore.filter((c) => c.sessionId === sid) : demoCartStore);
+    }
+    if (pathname === 'promos') {
+      return NextResponse.json(demoPromosStore);
     }
 
     // 9. Portfolio
@@ -572,6 +593,43 @@ export async function POST(req: NextRequest) {
       demoCartStore.unshift(item);
       return NextResponse.json(item);
     }
+    if (pathname === 'promos') {
+      const created = {
+        id: 'promo-' + Date.now(),
+        code: String(body?.code || '').trim().toUpperCase(),
+        discountType: body?.discountType === 'FLAT' ? 'FLAT' : 'PERCENT',
+        discountValue: Number(body?.discountValue) || 0,
+        expiresAt: body?.expiresAt || null,
+        isActive: true,
+      };
+      demoPromosStore.unshift(created);
+      return NextResponse.json(created);
+    }
+    if (pathname === 'promos/validate') {
+      const code = String(body?.code || '').trim().toUpperCase();
+      const amount = Number(body?.amount) || 0;
+      const found = demoPromosStore.find((p) => p.code === code && p.isActive !== false);
+      if (!found) {
+        return NextResponse.json({ valid: false, message: 'Invalid or inactive promo code' });
+      }
+      if (found.expiresAt && new Date(found.expiresAt).getTime() < Date.now()) {
+        return NextResponse.json({ valid: false, message: 'This promo code has expired' });
+      }
+      const rawDiscount =
+        found.discountType === 'FLAT'
+          ? Number(found.discountValue)
+          : Math.round((amount * Number(found.discountValue)) / 100);
+      const discountAmount = Math.min(amount, Math.max(0, rawDiscount));
+      return NextResponse.json({
+        valid: true,
+        code: found.code,
+        discountType: found.discountType,
+        discountValue: found.discountValue,
+        discountAmount,
+        finalTotal: Math.max(0, amount - discountAmount),
+        expiresAt: found.expiresAt,
+      });
+    }
 
     // 8. Settings & SEO update
     if (pathname === 'settings/seo' || pathname === 'settings/update') {
@@ -596,10 +654,19 @@ export async function PUT(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const pathname = req.nextUrl.pathname.replace(/^\/api\/?/, '');
   let body: any = {};
   try {
     body = await req.json();
   } catch (_) {}
+  if (pathname.startsWith('packages/')) {
+    const id = pathname.split('/').pop();
+    const idx = customPackagesStore.findIndex((p) => p.id === id);
+    if (idx !== -1) {
+      customPackagesStore[idx] = { ...customPackagesStore[idx], ...body, priceAed: Number(body?.priceAed ?? customPackagesStore[idx].priceAed) };
+      return NextResponse.json(customPackagesStore[idx]);
+    }
+  }
   return NextResponse.json({ success: true, ...body });
 }
 
@@ -609,6 +676,11 @@ export async function DELETE(req: NextRequest) {
     const id = pathname.split('/').pop();
     const idx = customPackagesStore.findIndex((p) => p.id === id);
     if (idx !== -1) customPackagesStore.splice(idx, 1);
+  }
+  if (pathname.startsWith('promos/')) {
+    const id = pathname.split('/').pop();
+    const idx = demoPromosStore.findIndex((p) => p.id === id);
+    if (idx !== -1) demoPromosStore.splice(idx, 1);
   }
   if (pathname.startsWith('cart/clear')) {
     demoCartStore.length = 0;

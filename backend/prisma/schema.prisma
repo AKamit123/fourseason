@@ -667,3 +667,16 @@ model CartItem {
   @@index([sessionId])
   @@map("cart_items")
 }
+
+model PromoCode {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  discountType  String    @default("PERCENT")
+  discountValue Float
+  expiresAt     DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("promo_codes")
+}

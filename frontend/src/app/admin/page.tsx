@@ -61,6 +61,7 @@ export default function AdminDashboardPage() {
   const [invitationTemplates, setInvitationTemplates] = useState<any[]>([]);
   const [servicesList, setServicesList] = useState<any[]>([]);
   const [packagesList, setPackagesList] = useState<any[]>([]);
+  const [promosList, setPromosList] = useState<any[]>([]);
   const [portfolioList, setPortfolioList] = useState<any[]>([]);
   const [zohoConfig, setZohoConfig] = useState<any | null>(null);
   const [whatsAppConfig, setWhatsAppConfig] = useState<any | null>(null);
@@ -102,7 +103,14 @@ export default function AdminDashboardPage() {
   });
 
   const [showPackageModal, setShowPackageModal] = useState(false);
+  const [editingPackage, setEditingPackage] = useState<any | null>(null);
   const [uploadingPkgImg, setUploadingPkgImg] = useState(false);
+  const [promoForm, setPromoForm] = useState({
+    code: '',
+    discountType: 'PERCENT',
+    discountValue: 10,
+    expiresAt: '',
+  });
   const [packageForm, setPackageForm] = useState({
     name: '',
     tag: 'Curated Collection',
@@ -239,7 +247,7 @@ export default function AdminDashboardPage() {
       setLoading(true);
       const [
         kpisRes, inqsRes, itemsRes, catsRes, bkgRes,
-        aiRes, tplRes, srvRes, pkgRes, portRes, zohoRes,
+        aiRes, tplRes, srvRes, pkgRes, promoRes, portRes, zohoRes,
         waRes, waLogsRes, setRes, seoRes, logsRes
       ] = await Promise.all([
         api.getDashboardKpis().catch(() => null),
@@ -251,6 +259,7 @@ export default function AdminDashboardPage() {
         api.getTemplates().catch(() => []),
         api.getAllServicesAdmin().catch(() => []),
         api.getAllPackagesAdmin().catch(() => []),
+        api.getPromosAdmin().catch(() => []),
         api.getAllPortfolioAdmin().catch(() => []),
         api.getZohoConfig().catch(() => null),
         api.getWhatsAppConfig().catch(() => null),
@@ -269,6 +278,7 @@ export default function AdminDashboardPage() {
       setInvitationTemplates(tplRes?.length ? tplRes : DEMO_TEMPLATES);
       setServicesList(srvRes?.length ? srvRes : DEMO_SERVICES);
       setPackagesList(pkgRes?.length ? pkgRes : DEMO_PACKAGES);
+      setPromosList(Array.isArray(promoRes) ? promoRes : []);
       setPortfolioList(portRes?.length ? portRes : DEMO_PORTFOLIO);
       setZohoConfig(zohoRes || { isEnabled: true, autoSyncLeads: true });
       setWhatsAppConfig(waRes || { isEnabled: true, autoReplyWelcome: true });
@@ -1363,7 +1373,21 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
               <button
-                onClick={() => setShowPackageModal(true)}
+                onClick={() => {
+                  setEditingPackage(null);
+                  setPackageForm({
+                    name: '',
+                    tag: 'Curated Collection',
+                    priceAed: 55000,
+                    savingsText: 'Save AED 10,000',
+                    blurb: '',
+                    coverImage: '/reference_assets/hero_mandap_red.jpg',
+                    includedItemsText: 'Royal Floral Mandap\nAstera Room Uplighting\nDedicated Coordinator',
+                    addOnServicesText: 'Live DJ & Sound System:8500\nSpecial Effects (Cold Sparks & Low Fog):4500\nLuxury Photography & Drone:12000',
+                    isPopular: false,
+                  });
+                  setShowPackageModal(true);
+                }}
                 className="gold-gradient-btn px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 self-start text-white"
               >
                 <Plus className="w-4 h-4" />
@@ -1400,24 +1424,146 @@ export default function AdminDashboardPage() {
                   </div>
                   <div className="px-5 py-3 border-t border-[#E8E0D2] flex items-center justify-between">
                     <span className="text-[10px] text-emerald-600 font-semibold">Active on /packages</span>
-                    <button
-                      onClick={async () => {
-                        if (!confirm(`Delete package "${pkg.name}"?`)) return;
-                        try {
-                          await api.deletePackage(pkg.id);
-                          setPackagesList((prev) => prev.filter((p) => p.id !== pkg.id));
-                        } catch (e: any) {
-                          alert(e.message || 'Failed to delete package');
-                        }
-                      }}
-                      className="p-1.5 rounded-lg bg-[#F8F5EE] text-red-500 hover:bg-red-50"
-                      title="Delete Package"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => {
+                          setEditingPackage(pkg);
+                          setPackageForm({
+                            name: pkg.name || '',
+                            tag: pkg.tag || 'Curated Collection',
+                            priceAed: Number(pkg.priceAed ?? pkg.price ?? 0),
+                            savingsText: pkg.savingsText || '',
+                            blurb: pkg.blurb || '',
+                            coverImage: pkg.coverImage || '/reference_assets/hero_mandap_red.jpg',
+                            includedItemsText: Array.isArray(pkg.includedItems) ? pkg.includedItems.join('\n') : '',
+                            addOnServicesText: Array.isArray(pkg.addOnServices)
+                              ? pkg.addOnServices.map((a: any) => `${a.name}:${a.priceAed}`).join('\n')
+                              : '',
+                            isPopular: Boolean(pkg.isPopular),
+                          });
+                          setShowPackageModal(true);
+                        }}
+                        className="p-1.5 rounded-lg bg-[#F8F5EE] text-[#B38E36] hover:bg-[#F6EED8]"
+                        title="Edit Package"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={async () => {
+                          if (!confirm(`Delete package "${pkg.name}"?`)) return;
+                          try {
+                            await api.deletePackage(pkg.id);
+                            setPackagesList((prev) => prev.filter((p) => p.id !== pkg.id));
+                          } catch (e: any) {
+                            alert(e.message || 'Failed to delete package');
+                          }
+                        }}
+                        className="p-1.5 rounded-lg bg-[#F8F5EE] text-red-500 hover:bg-red-50"
+                        title="Delete Package"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Promo Codes Manager */}
+            <div className="mt-8 bg-white rounded-2xl border border-[#E8E0D2] p-5 shadow-sm space-y-4">
+              <div>
+                <h2 className="font-serif text-xl font-bold text-[#1E1A16]">Promo Codes &amp; Expiry</h2>
+                <p className="text-xs text-[#5C5346]">Create discount promo codes with expiry dates that customers can apply on /packages</p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs items-end">
+                <div>
+                  <label className="font-bold text-[#785E1A] block mb-1">Promo Code</label>
+                  <input
+                    type="text"
+                    value={promoForm.code}
+                    onChange={(e) => setPromoForm({ ...promoForm, code: e.target.value.toUpperCase() })}
+                    placeholder="e.g. ROYAL15"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5] uppercase"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-[#785E1A] block mb-1">Type</label>
+                  <select
+                    value={promoForm.discountType}
+                    onChange={(e) => setPromoForm({ ...promoForm, discountType: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                  >
+                    <option value="PERCENT">Percentage (%)</option>
+                    <option value="FLAT">Flat AED</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-bold text-[#785E1A] block mb-1">Discount Value</label>
+                  <input
+                    type="number"
+                    value={promoForm.discountValue}
+                    onChange={(e) => setPromoForm({ ...promoForm, discountValue: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                  />
+                </div>
+                <div>
+                  <label className="font-bold text-[#785E1A] block mb-1">Expiry Date</label>
+                  <input
+                    type="date"
+                    value={promoForm.expiresAt}
+                    onChange={(e) => setPromoForm({ ...promoForm, expiresAt: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                  />
+                </div>
+                <button
+                  onClick={async () => {
+                    if (!promoForm.code.trim()) return alert('Enter promo code');
+                    try {
+                      const created = await api.createPromo(promoForm);
+                      setPromosList((prev) => [created, ...prev]);
+                      setPromoForm({ code: '', discountType: 'PERCENT', discountValue: 10, expiresAt: '' });
+                      setActionSuccessMsg(`Promo code "${created.code}" added!`);
+                    } catch (err: any) {
+                      alert(err.message || 'Failed to create promo code');
+                    }
+                  }}
+                  className="gold-gradient-btn py-2.5 px-4 rounded-xl text-xs font-bold text-white"
+                >
+                  + Add Promo
+                </button>
+              </div>
+
+              <div className="divide-y divide-[#F3EDE2] border-t border-[#E8E0D2] pt-2">
+                {promosList.map((pr) => {
+                  const expired = pr.expiresAt && new Date(pr.expiresAt).getTime() < Date.now();
+                  return (
+                    <div key={pr.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                      <div className="flex items-center gap-3">
+                        <span className="px-2.5 py-1 rounded-lg bg-[#F6EED8] border border-[#E2D4B7] font-bold text-[#785E1A]">
+                          {pr.code}
+                        </span>
+                        <span className="font-semibold text-[#1E1A16]">
+                          {pr.discountType === 'FLAT' ? `AED ${Number(pr.discountValue).toLocaleString()} OFF` : `${pr.discountValue}% OFF`}
+                        </span>
+                        <span className={`text-[11px] font-medium ${expired ? 'text-red-600' : 'text-emerald-600'}`}>
+                          {pr.expiresAt ? (expired ? `Expired (${new Date(pr.expiresAt).toLocaleDateString()})` : `Expires ${new Date(pr.expiresAt).toLocaleDateString()}`) : 'No Expiry'}
+                        </span>
+                      </div>
+                      <button
+                        onClick={async () => {
+                          await api.deletePromo(pr.id).catch(() => {});
+                          setPromosList((prev) => prev.filter((x) => x.id !== pr.id));
+                        }}
+                        className="p-1.5 rounded-lg text-red-500 hover:bg-red-50"
+                        title="Delete Promo"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         )}
@@ -2786,7 +2932,9 @@ export default function AdminDashboardPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="w-full max-w-xl bg-white rounded-3xl border border-[#E8E0D2] shadow-2xl p-6 max-h-[90vh] overflow-y-auto space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#E8E0D2]">
-              <h2 className="font-serif text-xl font-bold text-[#1E1A16]">Add Predefined Package</h2>
+              <h2 className="font-serif text-xl font-bold text-[#1E1A16]">
+                {editingPackage ? `Edit Package: ${editingPackage.name}` : 'Add Predefined Package'}
+              </h2>
               <button onClick={() => setShowPackageModal(false)} className="p-1.5 rounded-lg hover:bg-[#FAF8F5]">
                 <X className="w-5 h-5" />
               </button>
@@ -2928,7 +3076,7 @@ export default function AdminDashboardPage() {
                     })
                     .filter(Boolean);
                   try {
-                    const created = await api.createPackage({
+                    const payload = {
                       name: packageForm.name,
                       tag: packageForm.tag,
                       priceAed: Number(packageForm.priceAed) || 0,
@@ -2938,12 +3086,20 @@ export default function AdminDashboardPage() {
                       includedItems,
                       addOnServices,
                       isPopular: packageForm.isPopular,
-                    });
-                    setPackagesList((prev) => [created, ...prev]);
+                    };
+                    if (editingPackage) {
+                      const updated = await api.updatePackage(editingPackage.id, payload);
+                      setPackagesList((prev) => prev.map((p) => (p.id === editingPackage.id ? updated : p)));
+                      setActionSuccessMsg(`Package "${updated.name}" updated!`);
+                    } else {
+                      const created = await api.createPackage(payload);
+                      setPackagesList((prev) => [created, ...prev]);
+                      setActionSuccessMsg(`Package "${created.name}" created!`);
+                    }
+                    setEditingPackage(null);
                     setShowPackageModal(false);
-                    setActionSuccessMsg(`Package "${created.name}" created!`);
                   } catch (err: any) {
-                    alert(err.message || 'Failed to create package');
+                    alert(err.message || 'Failed to save package');
                   }
                 }}
                 className="gold-gradient-btn px-5 py-2 rounded-xl text-xs font-bold text-white"

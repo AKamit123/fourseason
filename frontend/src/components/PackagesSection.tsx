@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Check, Sparkles, ArrowRight, Star, ShoppingBag, Trash2, Plus, Music, Zap } from 'lucide-react';
+import { Check, Sparkles, ArrowRight, Star, ShoppingBag, Trash2, Zap, Tag, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { api } from '@/lib/api';
 import { DEMO_PACKAGES } from '@/lib/demoData';
@@ -39,6 +39,10 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
   const [cart, setCart] = useState<CartEntry[]>([]);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [addedFeedback, setAddedFeedback] = useState<string | null>(null);
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discountType: string; discountValue: number } | null>(null);
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [checkingPromo, setCheckingPromo] = useState(false);
 
   const getOrCreateSessionId = () => {
     if (typeof window === 'undefined') return 'guest-session';
@@ -121,6 +125,39 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
     return base + addOnsSum;
   };
 
+  const applyPromoToAmount = (amount: number): number => {
+    if (!appliedPromo) return amount;
+    const disc =
+      appliedPromo.discountType === 'FLAT'
+        ? Number(appliedPromo.discountValue)
+        : Math.round((amount * Number(appliedPromo.discountValue)) / 100);
+    return Math.max(0, amount - Math.min(amount, Math.max(0, disc)));
+  };
+
+  const handleApplyPromo = async () => {
+    const code = promoInput.trim().toUpperCase();
+    if (!code) return;
+    setCheckingPromo(true);
+    setPromoError(null);
+    try {
+      const res = await api.validatePromoCode(code, 100000);
+      if (res?.valid) {
+        setAppliedPromo({
+          code: res.code,
+          discountType: res.discountType,
+          discountValue: Number(res.discountValue),
+        });
+      } else {
+        setAppliedPromo(null);
+        setPromoError(res?.message || 'Invalid or expired promo code');
+      }
+    } catch {
+      setPromoError('Could not validate promo code');
+    } finally {
+      setCheckingPromo(false);
+    }
+  };
+
   const handleAddToCart = async (pkg: any) => {
     const chosenAddOns = getPkgSelectedAddOns(pkg);
     const basePrice = Number(pkg.priceAed ?? pkg.price ?? 0);
@@ -158,7 +195,9 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
     }
   };
 
-  const cartTotal = cart.reduce((sum, item) => sum + Number(item.totalPriceAed || 0), 0);
+  const cartSubtotal = cart.reduce((sum, item) => sum + Number(item.totalPriceAed || 0), 0);
+  const cartTotal = applyPromoToAmount(cartSubtotal);
+  const cartDiscount = Math.max(0, cartSubtotal - cartTotal);
 
   const handleCheckoutQuote = () => {
     if (cart.length === 0) return;
@@ -170,7 +209,8 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
         return `${c.packageName}${addOnNames} (AED ${Number(c.totalPriceAed).toLocaleString()})`;
       })
       .join(' | ');
-    onOpenRfq(`${summary} — Total: AED ${cartTotal.toLocaleString()}`);
+    const promoNote = appliedPromo ? ` | Promo Applied: ${appliedPromo.code} (-AED ${cartDiscount.toLocaleString()})` : '';
+    onOpenRfq(`${summary}${promoNote} — Final Total: AED ${cartTotal.toLocaleString()}`);
   };
 
   return (
@@ -190,6 +230,51 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
               ? 'اختر الباقة وأضف خدمات مثل الدي جي والمؤثرات الخاصة، ثم أضفها للسلة.'
               : 'Choose a package, customize with DJ, Special Effects & Photography add-ons, and add directly to your cart.'}
           </p>
+
+          {/* Promo Code Bar */}
+          <div className="mt-6 max-w-md mx-auto">
+            <div className="flex items-center gap-2 bg-white border border-[#E2D4B7] rounded-2xl p-1.5 shadow-sm">
+              <Tag className="w-4 h-4 text-[#B38E36] ml-2 shrink-0" />
+              <input
+                type="text"
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                placeholder="Have a promo code? (e.g. ROYAL10)"
+                className="flex-1 bg-transparent text-xs px-2 py-1.5 text-[#1E1A16] placeholder-[#8C8375] focus:outline-none uppercase"
+              />
+              {appliedPromo ? (
+                <button
+                  onClick={() => {
+                    setAppliedPromo(null);
+                    setPromoInput('');
+                    setPromoError(null);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 text-xs font-bold flex items-center gap-1"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  Remove
+                </button>
+              ) : (
+                <button
+                  onClick={handleApplyPromo}
+                  disabled={checkingPromo}
+                  className="px-4 py-1.5 rounded-xl bg-[#1E1A16] hover:bg-[#B38E36] text-white text-xs font-bold transition-colors"
+                >
+                  {checkingPromo ? 'Checking...' : 'Apply'}
+                </button>
+              )}
+            </div>
+            {appliedPromo && (
+              <p className="text-[11px] text-emerald-700 font-semibold mt-1.5">
+                Promo <strong>{appliedPromo.code}</strong> applied —{' '}
+                {appliedPromo.discountType === 'FLAT'
+                  ? `AED ${appliedPromo.discountValue.toLocaleString()} OFF`
+                  : `${appliedPromo.discountValue}% OFF`}{' '}
+                reflected on all package prices!
+              </p>
+            )}
+            {promoError && <p className="text-[11px] text-red-600 font-semibold mt-1.5">{promoError}</p>}
+          </div>
         </div>
 
         {/* Packages Grid */}
@@ -197,6 +282,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
           {packages.map((pkg) => {
             const basePrice = Number(pkg.priceAed ?? pkg.price ?? 0);
             const finalPrice = getPkgFinalPrice(pkg);
+            const discountedPrice = applyPromoToAmount(finalPrice);
             const selectedAddOns = getPkgSelectedAddOns(pkg);
             const addOns: AddOnService[] = Array.isArray(pkg.addOnServices) ? pkg.addOnServices : [];
             const included: string[] = Array.isArray(pkg.includedItems)
@@ -244,11 +330,22 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
                       <div className="mt-4 flex items-baseline justify-between gap-2">
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-[#785E1A] font-bold block">
-                            {selectedAddOns.length > 0 ? 'Final Package Total' : 'Base Package Price'}
+                            {appliedPromo
+                              ? `Discounted Price (${appliedPromo.code})`
+                              : selectedAddOns.length > 0
+                              ? 'Final Package Total'
+                              : 'Base Package Price'}
                           </span>
-                          <span className="text-2xl font-bold text-[#B38E36] font-serif">
-                            AED {finalPrice.toLocaleString()}
-                          </span>
+                          <div className="flex items-baseline gap-2">
+                            {appliedPromo && (
+                              <span className="text-sm text-[#8C8375] line-through font-serif">
+                                AED {finalPrice.toLocaleString()}
+                              </span>
+                            )}
+                            <span className="text-2xl font-bold text-[#B38E36] font-serif">
+                              AED {discountedPrice.toLocaleString()}
+                            </span>
+                          </div>
                         </div>
                         {(pkg.savingsText || pkg.savings) && (
                           <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
@@ -333,7 +430,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
                     <span>
                       {addedFeedback === pkg.id
                         ? 'Added to Cart!'
-                        : `Add to Cart · AED ${finalPrice.toLocaleString()}`}
+                        : `Add to Cart · AED ${discountedPrice.toLocaleString()}`}
                     </span>
                   </button>
                 </div>
@@ -365,11 +462,18 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <span className="text-[10px] uppercase tracking-wider text-[#785E1A] font-bold block">
-                    Cart Total
+                    {appliedPromo ? `Discounted Total (${appliedPromo.code})` : 'Cart Total'}
                   </span>
-                  <span className="font-serif text-2xl font-bold text-[#B38E36]">
-                    AED {cartTotal.toLocaleString()}
-                  </span>
+                  <div className="flex items-baseline justify-end gap-2">
+                    {appliedPromo && (
+                      <span className="text-sm text-[#8C8375] line-through font-serif">
+                        AED {cartSubtotal.toLocaleString()}
+                      </span>
+                    )}
+                    <span className="font-serif text-2xl font-bold text-[#B38E36]">
+                      AED {cartTotal.toLocaleString()}
+                    </span>
+                  </div>
                 </div>
                 <button
                   onClick={handleCheckoutQuote}
