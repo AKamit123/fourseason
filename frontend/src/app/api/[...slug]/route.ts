@@ -10,6 +10,7 @@ import {
   DEMO_BOOKINGS,
   DEMO_SERVICES,
   DEMO_PORTFOLIO,
+  DEMO_PACKAGES,
 } from '@/lib/demoData';
 
 const DEMO_SETTINGS = {
@@ -35,6 +36,8 @@ const DEMO_SETTINGS = {
 // In-memory store for recent AI generations so /ai/status/:id also returns the generated image
 export const maxDuration = 60;
 const recentAiGenerations = new Map<string, any>();
+const customPackagesStore: any[] = [...DEMO_PACKAGES];
+const demoCartStore: any[] = [];
 
 export async function GET(req: NextRequest) {
   try {
@@ -201,9 +204,19 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // 8. Services
+    // 8. Services & Packages & Cart
     if (pathname === 'services' || pathname === 'services/all') {
       return NextResponse.json(DEMO_SERVICES);
+    }
+    if (pathname === 'packages') {
+      return NextResponse.json(customPackagesStore.filter((p) => p.isActive !== false));
+    }
+    if (pathname === 'packages/all') {
+      return NextResponse.json(customPackagesStore);
+    }
+    if (pathname === 'cart') {
+      const sid = searchParams.get('sessionId');
+      return NextResponse.json(sid ? demoCartStore.filter((c) => c.sessionId === sid) : demoCartStore);
     }
 
     // 9. Portfolio
@@ -538,6 +551,28 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // 7b. Packages & Cart Create
+    if (pathname === 'packages') {
+      const created = {
+        id: 'pkg-' + Date.now(),
+        slug: `${(body?.name || 'package').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-4)}`,
+        isActive: true,
+        ...body,
+        priceAed: Number(body?.priceAed) || 0,
+      };
+      customPackagesStore.unshift(created);
+      return NextResponse.json(created);
+    }
+    if (pathname === 'cart') {
+      const item = {
+        id: 'cart-' + Date.now(),
+        createdAt: new Date().toISOString(),
+        ...body,
+      };
+      demoCartStore.unshift(item);
+      return NextResponse.json(item);
+    }
+
     // 8. Settings & SEO update
     if (pathname === 'settings/seo' || pathname === 'settings/update') {
       return NextResponse.json({
@@ -568,6 +603,19 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json({ success: true, ...body });
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
+  const pathname = req.nextUrl.pathname.replace(/^\/api\/?/, '');
+  if (pathname.startsWith('packages/')) {
+    const id = pathname.split('/').pop();
+    const idx = customPackagesStore.findIndex((p) => p.id === id);
+    if (idx !== -1) customPackagesStore.splice(idx, 1);
+  }
+  if (pathname.startsWith('cart/clear')) {
+    demoCartStore.length = 0;
+  } else if (pathname.startsWith('cart/')) {
+    const id = pathname.split('/').pop();
+    const idx = demoCartStore.findIndex((c) => c.id === id);
+    if (idx !== -1) demoCartStore.splice(idx, 1);
+  }
   return NextResponse.json({ success: true });
 }

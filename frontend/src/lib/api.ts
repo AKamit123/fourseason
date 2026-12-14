@@ -193,5 +193,16 @@ export const api = {
   },
   sendWhatsAppMessage: (data: any) => fetchApi('/whatsapp/send-message', { method: 'POST', body: JSON.stringify(data) }),
   getWhatsAppLogs: () => fetchApi('/whatsapp/logs'),
+
+  // Packages & Cart
+  getPackages: () => fetchApi('/packages'),
+  getAllPackagesAdmin: () => fetchApi('/packages/all'),
+  createPackage: (data: any) => fetchApi('/packages', { method: 'POST', body: JSON.stringify(data) }),
+  updatePackage: (id: string, data: any) => fetchApi(`/packages/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
+  deletePackage: (id: string) => fetchApi(`/packages/${id}`, { method: 'DELETE' }),
+  getCart: (sessionId?: string) => fetchApi(`/cart${sessionId ? `?sessionId=${encodeURIComponent(sessionId)}` : ''}`),
+  addToCart: (data: any) => fetchApi('/cart', { method: 'POST', body: JSON.stringify(data) }),
+  removeFromCart: (id: string) => fetchApi(`/cart/${id}`, { method: 'DELETE' }),
+  clearCart: (sessionId?: string) => fetchApi(`/cart/clear${sessionId ? `?sessionId=${encodeURIComponent(sessionId)}` : ''}`, { method: 'DELETE' }),
 };
 

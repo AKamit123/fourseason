@@ -8,7 +8,7 @@ import {
   Workflow, MessageCircle, BarChart3, UserCheck, Globe, Settings,
   History, LogOut, Search, Plus, Filter, RefreshCw, CheckCircle2,
   AlertCircle, ChevronRight, Edit3, Trash2, ArrowUpRight, Send, Download,
-  X, Eye, Share2, Tag, Save
+  X, Eye, Share2, Tag, Save, Package
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { BrandedPlanPdfModal } from '@/components/BrandedPlanPdfModal';
@@ -21,6 +21,7 @@ import {
   DEMO_BOOKINGS,
   DEMO_SERVICES,
   DEMO_PORTFOLIO,
+  DEMO_PACKAGES,
 } from '@/lib/demoData';
 
 export default function AdminDashboardPage() {
@@ -59,6 +60,7 @@ export default function AdminDashboardPage() {
   const [aiGenerations, setAiGenerations] = useState<any[]>([]);
   const [invitationTemplates, setInvitationTemplates] = useState<any[]>([]);
   const [servicesList, setServicesList] = useState<any[]>([]);
+  const [packagesList, setPackagesList] = useState<any[]>([]);
   const [portfolioList, setPortfolioList] = useState<any[]>([]);
   const [zohoConfig, setZohoConfig] = useState<any | null>(null);
   const [whatsAppConfig, setWhatsAppConfig] = useState<any | null>(null);
@@ -97,6 +99,20 @@ export default function AdminDashboardPage() {
     pricingUnit: 'event',
     features: 'Turnkey Design, 3D Renders, Event Concierge',
     image: '/reference_assets/hero_mandap_red.jpg',
+  });
+
+  const [showPackageModal, setShowPackageModal] = useState(false);
+  const [uploadingPkgImg, setUploadingPkgImg] = useState(false);
+  const [packageForm, setPackageForm] = useState({
+    name: '',
+    tag: 'Curated Collection',
+    priceAed: 55000,
+    savingsText: 'Save AED 10,000',
+    blurb: '',
+    coverImage: '/reference_assets/hero_mandap_red.jpg',
+    includedItemsText: 'Royal Floral Mandap\nAstera Room Uplighting\nDedicated Coordinator',
+    addOnServicesText: 'Live DJ & Sound System:8500\nSpecial Effects (Cold Sparks & Low Fog):4500\nLuxury Photography & Drone:12000',
+    isPopular: false,
   });
 
   const [showPortfolioModal, setShowPortfolioModal] = useState(false);
@@ -223,7 +239,7 @@ export default function AdminDashboardPage() {
       setLoading(true);
       const [
         kpisRes, inqsRes, itemsRes, catsRes, bkgRes,
-        aiRes, tplRes, srvRes, portRes, zohoRes,
+        aiRes, tplRes, srvRes, pkgRes, portRes, zohoRes,
         waRes, waLogsRes, setRes, seoRes, logsRes
       ] = await Promise.all([
         api.getDashboardKpis().catch(() => null),
@@ -234,6 +250,7 @@ export default function AdminDashboardPage() {
         api.getAiHistory({ limit: 50 }).catch(() => []),
         api.getTemplates().catch(() => []),
         api.getAllServicesAdmin().catch(() => []),
+        api.getAllPackagesAdmin().catch(() => []),
         api.getAllPortfolioAdmin().catch(() => []),
         api.getZohoConfig().catch(() => null),
         api.getWhatsAppConfig().catch(() => null),
@@ -251,6 +268,7 @@ export default function AdminDashboardPage() {
       setAiGenerations(aiRes || []);
       setInvitationTemplates(tplRes?.length ? tplRes : DEMO_TEMPLATES);
       setServicesList(srvRes?.length ? srvRes : DEMO_SERVICES);
+      setPackagesList(pkgRes?.length ? pkgRes : DEMO_PACKAGES);
       setPortfolioList(portRes?.length ? portRes : DEMO_PORTFOLIO);
       setZohoConfig(zohoRes || { isEnabled: true, autoSyncLeads: true });
       setWhatsAppConfig(waRes || { isEnabled: true, autoReplyWelcome: true });
@@ -677,6 +695,7 @@ export default function AdminDashboardPage() {
     { id: 'templates', label: '10. Invitation Templates', icon: Mail, badge: invitationTemplates.length },
     { id: 'portfolio', label: '11. Portfolio Projects', icon: Camera, badge: portfolioList.length },
     { id: 'services', label: '12. Turnkey Services', icon: HeartHandshake, badge: servicesList.length },
+    { id: 'packages', label: '12b. Curated Packages', icon: Package, badge: packagesList.length },
     { id: 'seo', label: '13. SEO & Meta Tags Manager', icon: Globe },
     { id: 'zoho', label: '14. Zoho CRM Integration', icon: Workflow },
     { id: 'whatsapp', label: '15. WhatsApp Business API', icon: MessageCircle },
@@ -1326,6 +1345,76 @@ export default function AdminDashboardPage() {
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 12b. CURATED PACKAGES */}
+        {activeTab === 'packages' && (
+          <div className="space-y-6 animate-fade-in">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 className="font-serif text-3xl font-bold text-[#1E1A16]">Curated Event Packages</h1>
+                <p className="text-xs text-[#5C5346]">
+                  Create predefined packages with photos and selectable add-on services (DJ, Special Effects, Photography)
+                </p>
+              </div>
+              <button
+                onClick={() => setShowPackageModal(true)}
+                className="gold-gradient-btn px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 self-start text-white"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Package</span>
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {packagesList.map((pkg) => (
+                <div key={pkg.id} className="bg-white rounded-2xl border border-[#E8E0D2] shadow-sm overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div className="h-44 bg-[#EAE3D6] relative overflow-hidden">
+                      <img
+                        src={pkg.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                        alt={pkg.name}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#785E1A]">
+                        {pkg.tag || 'Package'}
+                      </span>
+                    </div>
+                    <div className="p-5 space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-serif font-bold text-base text-[#1E1A16]">{pkg.name}</h3>
+                        <span className="text-xs font-bold text-[#B38E36] shrink-0">
+                          AED {Number(pkg.priceAed || 0).toLocaleString()}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#5C5346] line-clamp-2">{pkg.blurb}</p>
+                      <p className="text-[11px] text-[#785E1A] font-semibold">
+                        {(pkg.addOnServices || []).length} selectable add-on service(s) (DJ, Special Effects, etc.)
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-5 py-3 border-t border-[#E8E0D2] flex items-center justify-between">
+                    <span className="text-[10px] text-emerald-600 font-semibold">Active on /packages</span>
+                    <button
+                      onClick={async () => {
+                        if (!confirm(`Delete package "${pkg.name}"?`)) return;
+                        try {
+                          await api.deletePackage(pkg.id);
+                          setPackagesList((prev) => prev.filter((p) => p.id !== pkg.id));
+                        } catch (e: any) {
+                          alert(e.message || 'Failed to delete package');
+                        }
+                      }}
+                      className="p-1.5 rounded-lg bg-[#F8F5EE] text-red-500 hover:bg-red-50"
+                      title="Delete Package"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 </div>
               ))}
@@ -2692,6 +2781,179 @@ export default function AdminDashboardPage() {
             : null
         }
       />
+
+      {showPackageModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+          <div className="w-full max-w-xl bg-white rounded-3xl border border-[#E8E0D2] shadow-2xl p-6 max-h-[90vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E8E0D2]">
+              <h2 className="font-serif text-xl font-bold text-[#1E1A16]">Add Predefined Package</h2>
+              <button onClick={() => setShowPackageModal(false)} className="p-1.5 rounded-lg hover:bg-[#FAF8F5]">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label className="font-bold text-[#785E1A] block mb-1">Package Name</label>
+                <input
+                  type="text"
+                  value={packageForm.name}
+                  onChange={(e) => setPackageForm({ ...packageForm, name: e.target.value })}
+                  placeholder="e.g. Royal Sangeet & DJ Gala"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                />
+              </div>
+              <div>
+                <label className="font-bold text-[#785E1A] block mb-1">Tag / Subtitle</label>
+                <input
+                  type="text"
+                  value={packageForm.tag}
+                  onChange={(e) => setPackageForm({ ...packageForm, tag: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                />
+              </div>
+              <div>
+                <label className="font-bold text-[#785E1A] block mb-1">Base Price (AED)</label>
+                <input
+                  type="number"
+                  value={packageForm.priceAed}
+                  onChange={(e) => setPackageForm({ ...packageForm, priceAed: Number(e.target.value) })}
+                  className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                />
+              </div>
+              <div>
+                <label className="font-bold text-[#785E1A] block mb-1">Savings Badge</label>
+                <input
+                  type="text"
+                  value={packageForm.savingsText}
+                  onChange={(e) => setPackageForm({ ...packageForm, savingsText: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+                />
+              </div>
+            </div>
+
+            <div className="text-xs">
+              <label className="font-bold text-[#785E1A] block mb-1">Package Photo (Choose Image File)</label>
+              <div className="flex items-center gap-3">
+                <img
+                  src={packageForm.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                  alt="Preview"
+                  className="w-16 h-12 rounded-lg object-cover border border-[#DDD5C7]"
+                />
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    setUploadingPkgImg(true);
+                    try {
+                      const res = await api.uploadImage(file);
+                      if (res?.url) setPackageForm((p) => ({ ...p, coverImage: res.url }));
+                    } catch (err: any) {
+                      alert(err.message || 'Image upload failed');
+                    } finally {
+                      setUploadingPkgImg(false);
+                    }
+                  }}
+                  className="text-xs"
+                />
+                {uploadingPkgImg && <span className="text-[11px] text-[#B38E36] font-semibold">Uploading...</span>}
+              </div>
+            </div>
+
+            <div className="text-xs">
+              <label className="font-bold text-[#785E1A] block mb-1">Description</label>
+              <textarea
+                rows={2}
+                value={packageForm.blurb}
+                onChange={(e) => setPackageForm({ ...packageForm, blurb: e.target.value })}
+                placeholder="Short summary of what makes this package special..."
+                className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+              />
+            </div>
+
+            <div className="text-xs">
+              <label className="font-bold text-[#785E1A] block mb-1">Included Items (one per line)</label>
+              <textarea
+                rows={3}
+                value={packageForm.includedItemsText}
+                onChange={(e) => setPackageForm({ ...packageForm, includedItemsText: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+              />
+            </div>
+
+            <div className="text-xs">
+              <label className="font-bold text-[#785E1A] block mb-1">
+                Selectable Add-on Services (Format: Service Name:Price AED, one per line)
+              </label>
+              <textarea
+                rows={3}
+                value={packageForm.addOnServicesText}
+                onChange={(e) => setPackageForm({ ...packageForm, addOnServicesText: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5]"
+              />
+            </div>
+
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#1E1A16]">
+              <input
+                type="checkbox"
+                checked={packageForm.isPopular}
+                onChange={(e) => setPackageForm({ ...packageForm, isPopular: e.target.checked })}
+              />
+              Mark as Popular Package
+            </label>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                onClick={() => setShowPackageModal(false)}
+                className="px-4 py-2 rounded-xl border border-[#DDD5C7] text-xs font-bold"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={async () => {
+                  if (!packageForm.name.trim()) return alert('Package name is required');
+                  const includedItems = packageForm.includedItemsText
+                    .split('\n')
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  const addOnServices = packageForm.addOnServicesText
+                    .split('\n')
+                    .map((line, idx) => {
+                      const [n, p] = line.split(':');
+                      return n?.trim()
+                        ? { id: `addon-${Date.now()}-${idx}`, name: n.trim(), priceAed: Number(p) || 0 }
+                        : null;
+                    })
+                    .filter(Boolean);
+                  try {
+                    const created = await api.createPackage({
+                      name: packageForm.name,
+                      tag: packageForm.tag,
+                      priceAed: Number(packageForm.priceAed) || 0,
+                      savingsText: packageForm.savingsText,
+                      blurb: packageForm.blurb,
+                      coverImage: packageForm.coverImage,
+                      includedItems,
+                      addOnServices,
+                      isPopular: packageForm.isPopular,
+                    });
+                    setPackagesList((prev) => [created, ...prev]);
+                    setShowPackageModal(false);
+                    setActionSuccessMsg(`Package "${created.name}" created!`);
+                  } catch (err: any) {
+                    alert(err.message || 'Failed to create package');
+                  }
+                }}
+                className="gold-gradient-btn px-5 py-2 rounded-xl text-xs font-bold text-white"
+              >
+                Save Package
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

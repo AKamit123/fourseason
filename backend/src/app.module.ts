@@ -14,6 +14,7 @@ import { SettingsModule } from './settings/settings.module';
 import { ServicesModule } from './services/services.module';
 import { PortfolioModule } from './portfolio/portfolio.module';
 import { UploadsModule } from './uploads/uploads.module';
+import { PackagesModule } from './packages/packages.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { UploadsModule } from './uploads/uploads.module';
     ServicesModule,
     PortfolioModule,
     UploadsModule,
+    PackagesModule,
   ],
 })
 export class AppModule {}

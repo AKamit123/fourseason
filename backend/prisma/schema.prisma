@@ -629,3 +629,41 @@ model SystemSetting {
 
   @@map("system_settings")
 }
+
+model Package {
+  id            String   @id @default(uuid())
+  name          String
+  slug          String   @unique
+  tag           String?  @default("Curated Collection")
+  blurb         String?  @db.Text
+  priceAed      Float
+  savingsText   String?
+  coverImage    String?
+  includedItems Json?
+  addOnServices Json?
+  isPopular     Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("packages")
+}
+
+model CartItem {
+  id             String   @id @default(uuid())
+  userId         String?
+  sessionId      String?
+  packageId      String
+  packageName    String
+  packageImage   String?
+  basePriceAed   Float
+  selectedAddOns Json?
+  totalPriceAed  Float
+  quantity       Int      @default(1)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+  @@index([sessionId])
+  @@map("cart_items")
+}
