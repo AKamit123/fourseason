@@ -38,7 +38,7 @@ export class OpenRouterProvider {
       throw new Error('OPENROUTER_API_KEY is not configured');
     }
 
-    const model = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-nano-banana-3').trim();
+    const model = (process.env.OPENROUTER_IMAGE_MODEL || 'black-forest-labs/flux-3-1-image').trim();
     const itemsDesc = (payload.itemDetails || [])
       .map((i) => `- ${i.name}${i.category ? ` (${i.category})` : ''}`)
       .join('\n');

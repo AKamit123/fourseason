@@ -376,77 +376,28 @@ export async function POST(req: NextRequest) {
         try {
           const openRouterKey = (process.env.OPENROUTER_API_KEY || '').trim();
           if (openRouterKey) {
-            // Attach up to 4 selected reference photos from public/ so AI merges the actual chosen items
-            const refParts: any[] = [];
-            for (const item of selectedItems.slice(0, 4)) {
-              if (!item.coverImage || item.coverImage.startsWith('http')) continue;
-              const rel = item.coverImage.replace(/^\/+/, '').replace(/\//g, path.sep);
-              const filePath = path.join(process.cwd(), 'public', rel);
-              if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-                try {
-                  const buf = fs.readFileSync(filePath);
-                  const ext = path.extname(filePath).toLowerCase();
-                  const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
-                  refParts.push({ type: 'image_url', image_url: { url: `data:${mime};base64,${buf.toString('base64')}` } });
-                } catch {}
-              }
-            }
-
-            if (refParts.length > 0) {
-              const mergeModel = 'google/gemini-2.5-flash-image';
-              const mergePrompt = `Combine ALL of these selected luxury wedding decor items into ONE cohesive, photorealistic Dubai ballroom wedding photograph:\n${selectedItems.map((i) => `- ${i.name}`).join('\n')}\nTheme: ${body.visualTheme || 'Red Bloom'}. ${body.instructions || ''} Preserve the design of the reference items with warm architectural lighting and crystal chandeliers.`;
-              const mergeResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${openRouterKey}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  model: mergeModel,
-                  messages: [{ role: 'user', content: [{ type: 'text', text: mergePrompt }, ...refParts] }],
-                  modalities: ['image', 'text'],
-                }),
-                signal: AbortSignal.timeout(45000),
-              });
-              if (mergeResp.ok) {
-                const mergeJson: any = await mergeResp.json();
-                const msg = mergeJson?.choices?.[0]?.message;
-                const imgUrl =
-                  msg?.images?.[0]?.image_url?.url ||
-                  (Array.isArray(msg?.content)
-                    ? msg.content.find((p: any) => p?.type === 'image_url' && p?.image_url?.url)?.image_url?.url
-                    : undefined);
-                if (typeof imgUrl === 'string' && imgUrl.length > 20) {
-                  resultUrl = imgUrl;
-                  provider = `OpenRouter (${mergeModel})`;
-                }
-              }
-            }
-
-            if (resultUrl === matchedItem.coverImage) {
-              const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'google/gemini-nano-banana-3').trim();
-              const orResp = await fetch('https://openrouter.ai/api/v1/images', {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${openRouterKey}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  model: orModel,
-                  prompt,
-                  response_format: 'url',
-                }),
-                signal: AbortSignal.timeout(45000),
-              });
-              if (orResp.ok) {
-                const orJson: any = await orResp.json();
-                const imgUrl =
-                  orJson?.data?.[0]?.url ||
-                  (orJson?.data?.[0]?.b64_json ? `data:image/png;base64,${orJson.data[0].b64_json}` : undefined);
-                if (typeof imgUrl === 'string' && imgUrl.length > 20) {
-                  resultUrl = imgUrl;
-                  provider = `OpenRouter (${orModel})`;
-                }
+            const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'black-forest-labs/flux-3-1-image').trim();
+            const orResp = await fetch('https://openrouter.ai/api/v1/images', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${openRouterKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: orModel,
+                prompt,
+                response_format: 'url',
+              }),
+              signal: AbortSignal.timeout(45000),
+            });
+            if (orResp.ok) {
+              const orJson: any = await orResp.json();
+              const imgUrl =
+                orJson?.data?.[0]?.url ||
+                (orJson?.data?.[0]?.b64_json ? `data:image/png;base64,${orJson.data[0].b64_json}` : undefined);
+              if (typeof imgUrl === 'string' && imgUrl.length > 20) {
+                resultUrl = imgUrl;
+                provider = `OpenRouter (${orModel})`;
               }
             }
           }
