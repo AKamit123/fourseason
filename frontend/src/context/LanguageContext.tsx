@@ -13,7 +13,7 @@ const TRANSLATIONS: Record<LangCode, Record<string, string>> = {
     navInvitations: 'Invitations',
     navPortfolio: 'Portfolio',
     navServices: 'Services',
-    planWithAi: 'Plan with AI',
+    planWithAi: 'Plan with Event',
     getQuote: 'Get Quote',
     myPlans: 'My Plans',
     heroBadgeRight: 'Indian Weddings in Dubai',
