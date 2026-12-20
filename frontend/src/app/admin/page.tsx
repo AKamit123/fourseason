@@ -231,12 +231,6 @@ export default function AdminDashboardPage() {
     if (uStr) {
       setUser(JSON.parse(uStr));
     }
-    if (isLocal) {
-      api.getProfile().catch(() => {
-        localStorage.removeItem('fs_auth_token');
-        router.push('/admin/login');
-      });
-    }
     loadAllAdminData();
   }, [activeTab]);
 
