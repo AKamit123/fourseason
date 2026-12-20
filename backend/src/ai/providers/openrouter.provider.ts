@@ -56,48 +56,36 @@ export class OpenRouterProvider {
     let imgUrl: string | undefined;
     let referenceImagesAttached = 0;
 
-    // Try OpenRouter /v1/images first (for models like google/gemini-nano-banana-3)
-    const imgEndpointResp = await fetch('https://openrouter.ai/api/v1/images', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        prompt: fullPrompt,
-        response_format: 'url',
-      }),
-      signal: AbortSignal.timeout(45000),
-    });
+    // 1. Collect up to 4 selected reference photos first so we preserve EXACT inventory items
+    const contentParts: any[] = [];
+    const refItems = (payload.itemDetails || []).slice(0, 4);
+    for (const item of refItems) {
+      const localPath = this.resolveLocalAssetPath(item.coverImage);
+      if (!localPath) continue;
+      try {
+        const buf = fs.readFileSync(localPath);
+        const ext = path.extname(localPath).toLowerCase();
+        const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+        contentParts.push({
+          type: 'image_url',
+          image_url: { url: `data:${mime};base64,${buf.toString('base64')}` },
+        });
+      } catch (e: any) {
+        this.logger.warn(`Could not read reference image ${localPath}: ${e.message}`);
+      }
+    }
+    referenceImagesAttached = contentParts.length;
 
-    if (imgEndpointResp.ok) {
-      const imgJson: any = await imgEndpointResp.json();
-      imgUrl = imgJson?.data?.[0]?.url || (imgJson?.data?.[0]?.b64_json ? `data:image/png;base64,${imgJson.data[0].b64_json}` : undefined);
-    } else {
-      const errText = await imgEndpointResp.text().catch(() => '');
-      // If /v1/images failed with 402 (credits), throw immediately; otherwise try /v1/chat/completions with reference images
-      if (imgEndpointResp.status === 402) {
-        throw new Error(`OpenRouter API 402: ${errText.slice(0, 220)}`);
-      }
-      const contentParts: any[] = [{ type: 'text', text: fullPrompt }];
-      const refItems = (payload.itemDetails || []).slice(0, 4);
-      for (const item of refItems) {
-        const localPath = this.resolveLocalAssetPath(item.coverImage);
-        if (!localPath) continue;
-        try {
-          const buf = fs.readFileSync(localPath);
-          const ext = path.extname(localPath).toLowerCase();
-          const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
-          contentParts.push({
-            type: 'image_url',
-            image_url: { url: `data:${mime};base64,${buf.toString('base64')}` },
-          });
-        } catch (e: any) {
-          this.logger.warn(`Could not read reference image ${localPath}: ${e.message}`);
-        }
-      }
-      referenceImagesAttached = contentParts.length - 1;
+    if (referenceImagesAttached > 0) {
+      const mergePrompt = [
+        'STRICT INVENTORY PRESERVATION: Combine and merge the EXACT physical decor items, colors, arches, stages, signage, centerpieces, and furniture shown in the attached reference photos into ONE cohesive photorealistic event venue photograph.',
+        itemsDesc || payload.prompt,
+        `Visual Theme: ${payload.visualTheme || 'Luxury Event'}.`,
+        payload.instructions ? `Special Styling Instructions: ${payload.instructions}` : '',
+        'Do NOT replace the attached items with unrelated generic props. Preserve their exact design, structure, and color palette.',
+      ]
+        .filter(Boolean)
+        .join('\n');
 
       const resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
@@ -106,25 +94,46 @@ export class OpenRouterProvider {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model,
-          messages: [{ role: 'user', content: contentParts }],
+          model: 'google/gemini-2.5-flash-image',
+          messages: [{ role: 'user', content: [{ type: 'text', text: mergePrompt }, ...contentParts] }],
           modalities: ['image', 'text'],
         }),
         signal: AbortSignal.timeout(45000),
       });
-
-      if (!resp.ok) {
-        const chatErr = await resp.text().catch(() => '');
-        throw new Error(`OpenRouter API ${resp.status}: ${chatErr.slice(0, 220)}`);
+      if (resp.ok) {
+        const json: any = await resp.json();
+        const msg = json?.choices?.[0]?.message;
+        imgUrl =
+          msg?.images?.[0]?.image_url?.url ||
+          (Array.isArray(msg?.content)
+            ? msg.content.find((p: any) => p?.type === 'image_url' && p?.image_url?.url)?.image_url?.url
+            : undefined);
       }
+    }
 
-      const json: any = await resp.json();
-      const msg = json?.choices?.[0]?.message;
-      imgUrl =
-        msg?.images?.[0]?.image_url?.url ||
-        (Array.isArray(msg?.content)
-          ? msg.content.find((p: any) => p?.type === 'image_url' && p?.image_url?.url)?.image_url?.url
-          : undefined);
+    // 2. Fallback to /v1/images if no reference images were attached or merge didn't return an image
+    if (!imgUrl) {
+      const imgEndpointResp = await fetch('https://openrouter.ai/api/v1/images', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model,
+          prompt: fullPrompt,
+          response_format: 'url',
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+
+      if (imgEndpointResp.ok) {
+        const imgJson: any = await imgEndpointResp.json();
+        imgUrl = imgJson?.data?.[0]?.url || (imgJson?.data?.[0]?.b64_json ? `data:image/png;base64,${imgJson.data[0].b64_json}` : undefined);
+      } else {
+        const errText = await imgEndpointResp.text().catch(() => '');
+        throw new Error(`OpenRouter API ${imgEndpointResp.status}: ${errText.slice(0, 220)}`);
+      }
     }
 
     if (!imgUrl) {
