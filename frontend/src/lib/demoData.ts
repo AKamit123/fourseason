@@ -16,420 +16,855 @@ export const DEMO_CATEGORIES = [
 
 export const DEMO_ITEMS = [
   {
-    id: 'item-01',
-    sku: 'FS-MAN-001',
-    name: 'Royal Red Floral Mandap',
-    slug: 'royal-red-floral-mandap',
-    category: { name: 'Mandap', slug: 'mandap' },
-    categoryId: 'cat-mandap',
-    theme: 'Red Bloom',
-    coverImage: '/reference_assets/hero_mandap_red.jpg',
-    price: 35000,
-    tradePrice: 15000,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'A 6-pillar grand ceremonial mandap crowned with 10,000 deep crimson Naomi roses and cascading gilded chandeliers.',
-    tags: ['mandap', 'wedding', 'red bloom', 'luxury']
+    "id": "item-01",
+    "sku": "FS-ENG-001",
+    "name": "Engagement Backdrop",
+    "slug": "engagement-backdrop",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Engagement",
+    "coverImage": "/inventory_v2/engagement-backdrop.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Engagement Backdrop designed for luxury Engagement celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "engagement",
+      "stage-backdrop",
+      "engagement-backdrop"
+    ]
   },
   {
-    id: 'item-02',
-    sku: 'FS-MAN-002',
-    name: 'Pastel Blossom Floral Mandap',
-    slug: 'pastel-blossom-floral-mandap',
-    category: { name: 'Mandap', slug: 'mandap' },
-    categoryId: 'cat-mandap',
-    theme: 'Floral Majesty',
-    coverImage: '/reference_assets/hero_pastel.jpg',
-    price: 28000,
-    tradePrice: 12000,
-    totalQuantity: 3,
-    availableQuantity: 3,
-    description: 'Enchanting pastel blush and ivory floral dome draped in soft georgette sheer drapes.',
-    tags: ['mandap', 'pastel', 'blossom', 'garden']
+    "id": "item-02",
+    "sku": "FS-ENG-002",
+    "name": "Engagement Centerpiece",
+    "slug": "engagement-centerpiece",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Engagement",
+    "coverImage": "/inventory_v2/engagement-centerpiece.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Engagement Centerpiece designed for luxury Engagement celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "engagement",
+      "floral-decor",
+      "engagement-centerpiece"
+    ]
   },
   {
-    id: 'item-03',
-    sku: 'FS-MAN-003',
-    name: 'Beachfront Drape Pavilion Mandap',
-    slug: 'beachfront-drape-mandap',
-    category: { name: 'Mandap', slug: 'mandap' },
-    categoryId: 'cat-mandap',
-    theme: 'Boho',
-    coverImage: '/reference_assets/slide_boho.jpg',
-    price: 22000,
-    tradePrice: 9500,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'Four-pole bamboo and bleached drift-timber pavilion with floating voile drapes, dried pampas plumes, and cream protea.',
-    tags: ['mandap', 'beach', 'boho', 'ocean']
+    "id": "item-03",
+    "sku": "FS-ENG-003",
+    "name": "Engagement Entrance arch",
+    "slug": "engagement-entrance-arch",
+    "category": {
+      "name": "Entrance & Walkway",
+      "slug": "entrance-walkway"
+    },
+    "categoryId": "cat-entrance",
+    "theme": "Engagement",
+    "coverImage": "/inventory_v2/engagement-entrance-arch.jpg",
+    "price": 14000,
+    "tradePrice": 6000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Engagement Entrance arch designed for luxury Engagement celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "engagement",
+      "entrance-walkway",
+      "engagement-entrance-arch"
+    ]
   },
   {
-    id: 'item-04',
-    sku: 'FS-STG-005',
-    name: 'Stepped Organic Curved Wave Screen Stage (7.3m)',
-    slug: 'stepped-organic-wave-screen-stage',
-    category: { name: 'Stage & Backdrop', slug: 'stage-backdrop' },
-    categoryId: 'cat-stage',
-    theme: 'Bling',
-    coverImage: '/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg',
-    price: 45000,
-    tradePrice: 18000,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'Architectural 7.3-metre stepped wave screen backdrop featuring curved timber fins, warm indirect cove LED illumination, and gold mirror risers.',
-    tags: ['stage', 'wave screen', 'bling', 'gold mirror']
+    "id": "item-04",
+    "sku": "FS-ENG-004",
+    "name": "Engagement Entrance signage",
+    "slug": "engagement-entrance-signage",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Engagement",
+    "coverImage": "/inventory_v2/engagement-entrance-signage.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Engagement Entrance signage designed for luxury Engagement celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "engagement",
+      "welcome-boards-signage",
+      "engagement-entrance-signage"
+    ]
   },
   {
-    id: 'item-05',
-    sku: 'FS-STG-006',
-    name: 'Moorish Arched Candlelight Band Stage (11m)',
-    slug: 'moorish-arched-candlelight-stage',
-    category: { name: 'Stage & Backdrop', slug: 'stage-backdrop' },
-    categoryId: 'cat-stage',
-    theme: 'Sufi Traditional',
-    coverImage: '/catalog/fs_catalog_02_stage_candlelight_band_arch_11m.jpg',
-    price: 52000,
-    tradePrice: 22000,
-    totalQuantity: 1,
-    availableQuantity: 1,
-    description: 'Grand 11-metre concert stage framed by intricate Moorish keyhole arches and recessed candelabra niches holding 300 safe LED amber pillar candles.',
-    tags: ['stage', 'moorish', 'candlelight', 'band']
+    "id": "item-05",
+    "sku": "FS-HAL-005",
+    "name": "Haldi Backdrop",
+    "slug": "haldi-backdrop",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Haldi",
+    "coverImage": "/inventory_v2/haldi-backdrop.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Haldi Backdrop designed for luxury Haldi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "haldi",
+      "stage-backdrop",
+      "haldi-backdrop"
+    ]
   },
   {
-    id: 'item-06',
-    sku: 'FS-STG-007',
-    name: 'Haldi Vibrant Pink Arched Panel Stage (4.88m)',
-    slug: 'haldi-vibrant-pink-arched-stage',
-    category: { name: 'Stage & Backdrop', slug: 'stage-backdrop' },
-    categoryId: 'cat-stage',
-    theme: 'Colourful Bliss',
-    coverImage: '/catalog/fs_catalog_11_stage_haldi_pink_arches_modern_slat.jpg',
-    price: 18500,
-    tradePrice: 7500,
-    totalQuantity: 4,
-    availableQuantity: 4,
-    description: 'Playful Haldi and Sangeet backdrop comprising fluted timber slats, concentric ombre pink arches, and hanging marigold spheres.',
-    tags: ['stage', 'haldi', 'pink', 'arches']
+    "id": "item-06",
+    "sku": "FS-HAL-006",
+    "name": "Haldi Centerpiece",
+    "slug": "haldi-centerpiece",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Haldi",
+    "coverImage": "/inventory_v2/haldi-centerpiece.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Haldi Centerpiece designed for luxury Haldi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "haldi",
+      "floral-decor",
+      "haldi-centerpiece"
+    ]
   },
   {
-    id: 'item-07',
-    sku: 'FS-STG-008',
-    name: 'Moroccan Royal Jali Fretwork Gold Arch Stage',
-    slug: 'moroccan-royal-jali-gold-arch-stage',
-    category: { name: 'Stage & Backdrop', slug: 'stage-backdrop' },
-    categoryId: 'cat-stage',
-    theme: 'Red Bloom',
-    coverImage: '/catalog/fs_catalog_07_stage_jali_arch_gold_moroccan.jpg',
-    price: 38000,
-    tradePrice: 16000,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'CNC-routed Moroccan lattice screens with antique brass gilding, illuminated from behind by warm wash LEDs.',
-    tags: ['stage', 'moroccan', 'jali', 'gold']
+    "id": "item-07",
+    "sku": "FS-HAL-007",
+    "name": "Haldi Guest seating 2",
+    "slug": "haldi-guest-seating-2",
+    "category": {
+      "name": "Lounge & Furniture",
+      "slug": "lounge-furniture"
+    },
+    "categoryId": "cat-furniture",
+    "theme": "Haldi",
+    "coverImage": "/inventory_v2/haldi-guest-seating-2.jpg",
+    "price": 9500,
+    "tradePrice": 4000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Haldi Guest seating 2 designed for luxury Haldi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "haldi",
+      "lounge-furniture",
+      "haldi-guest-seating-2"
+    ]
   },
   {
-    id: 'item-08',
-    sku: 'FS-STG-009',
-    name: 'Triple Arched French Window Floral Stage (7.0m)',
-    slug: 'triple-arched-french-window-floral-stage',
-    category: { name: 'Stage & Backdrop', slug: 'stage-backdrop' },
-    categoryId: 'cat-stage',
-    theme: 'Red Bloom',
-    coverImage: '/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg',
-    price: 42000,
-    tradePrice: 17500,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'French Renaissance triple arch window stage with distressed ivory mouldings and trailing red Naomi rose cascades.',
-    tags: ['stage', 'french window', 'red bloom', 'luxury']
+    "id": "item-08",
+    "sku": "FS-HAL-008",
+    "name": "Haldi Guest seating furniture",
+    "slug": "haldi-guest-seating-furniture",
+    "category": {
+      "name": "Lounge & Furniture",
+      "slug": "lounge-furniture"
+    },
+    "categoryId": "cat-furniture",
+    "theme": "Haldi",
+    "coverImage": "/inventory_v2/haldi-guest-seating-furniture.jpg",
+    "price": 9500,
+    "tradePrice": 4000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Haldi Guest seating furniture designed for luxury Haldi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "haldi",
+      "lounge-furniture",
+      "haldi-guest-seating-furniture"
+    ]
   },
   {
-    id: 'item-09',
-    sku: 'FS-SWG-001',
-    name: 'Royal Floral Mehendi Swing (Jhoola)',
-    slug: 'royal-floral-mehendi-swing-jhoola',
-    category: { name: 'Ceremonial Swings (Jhoola)', slug: 'ceremonial-swings-jhoola' },
-    categoryId: 'cat-swing',
-    theme: 'Colourful Mehendi',
-    coverImage: '/catalog/fs_catalog_13_swing_jhoola_floral_magenta_royal.jpg',
-    price: 9500,
-    tradePrice: 4000,
-    totalQuantity: 3,
-    availableQuantity: 3,
-    description: 'Solid teakwood carved swing upholstered in royal magenta raw silk with thick flower-roped chains and marigold tassels.',
-    tags: ['swing', 'jhoola', 'mehendi', 'teakwood']
+    "id": "item-09",
+    "sku": "FS-HAL-009",
+    "name": "Haldi Props",
+    "slug": "haldi-props",
+    "category": {
+      "name": "Special Effects",
+      "slug": "special-effects"
+    },
+    "categoryId": "cat-sfx",
+    "theme": "Haldi",
+    "coverImage": "/inventory_v2/haldi-props.jpg",
+    "price": 8500,
+    "tradePrice": 3500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Haldi Props designed for luxury Haldi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "haldi",
+      "special-effects",
+      "haldi-props"
+    ]
   },
   {
-    id: 'item-10',
-    sku: 'FS-BAR-001',
-    name: 'Mediterranean Blue Azulejo Tile Bar Counter (4.2m)',
-    slug: 'mediterranean-blue-azulejo-bar',
-    category: { name: 'Bar & Beverage Stations', slug: 'bar-beverage-stations' },
-    categoryId: 'cat-bar',
-    theme: 'Grecian Haldi',
-    coverImage: '/catalog/fs_catalog_14_bar_tile_blue_mediterranean.jpg',
-    price: 14000,
-    tradePrice: 6000,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'Hand-painted Portuguese and Greek blue-and-white patterned ceramic tile bar with Carrera marble countertop.',
-    tags: ['bar', 'azulejo', 'mediterranean', 'grecian']
+    "id": "item-10",
+    "sku": "FS-HAL-010",
+    "name": "Haldi Welcome signage",
+    "slug": "haldi-welcome-signage",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Haldi",
+    "coverImage": "/inventory_v2/haldi-welcome-signage.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Haldi Welcome signage designed for luxury Haldi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "haldi",
+      "welcome-boards-signage",
+      "haldi-welcome-signage"
+    ]
   },
   {
-    id: 'item-11',
-    sku: 'FS-BAR-002',
-    name: 'Art Deco Black & Gold Geometric Bar (6m)',
-    slug: 'art-deco-black-gold-bar',
-    category: { name: 'Bar & Beverage Stations', slug: 'bar-beverage-stations' },
-    categoryId: 'cat-bar',
-    theme: 'Bling',
-    coverImage: '/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg',
-    price: 19500,
-    tradePrice: 8500,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'Bold 1920s Great Gatsby inspired bar counter with brushed brass diamond lattice and tempered black mirror surface.',
-    tags: ['bar', 'art deco', 'gold', 'black']
+    "id": "item-11",
+    "sku": "FS-HIN-011",
+    "name": "Hindu Wedding Artist stage",
+    "slug": "hindu-wedding-artist-stage",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-artist-stage.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Artist stage designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "stage-backdrop",
+      "hindu-wedding-artist-stage"
+    ]
   },
   {
-    id: 'item-12',
-    sku: 'FS-BAR-003',
-    name: 'Versace Imperial Gold Medallion Bar (5.9m)',
-    slug: 'versace-imperial-gold-medallion-bar',
-    category: { name: 'Bar & Beverage Stations', slug: 'bar-beverage-stations' },
-    categoryId: 'cat-bar',
-    theme: 'Bling',
-    coverImage: '/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg',
-    price: 24000,
-    tradePrice: 10500,
-    totalQuantity: 1,
-    availableQuantity: 1,
-    description: 'Statement banquet bar showcasing high-relief gold leaf Medusa and Greek key borders with frosted back-lit onyx bar face.',
-    tags: ['bar', 'versace', 'medallion', 'gold leaf']
+    "id": "item-12",
+    "sku": "FS-HIN-012",
+    "name": "Hindu Wedding Mandap",
+    "slug": "hindu-wedding-mandap",
+    "category": {
+      "name": "Mandap",
+      "slug": "mandap"
+    },
+    "categoryId": "cat-mandap",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-mandap.jpg",
+    "price": 35000,
+    "tradePrice": 15000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Mandap designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "mandap",
+      "hindu-wedding-mandap"
+    ]
   },
   {
-    id: 'item-13',
-    sku: 'FS-BAR-004',
-    name: 'Royal Lotus Red & Gold Brocade Banquet Bar',
-    slug: 'royal-lotus-red-gold-bar',
-    category: { name: 'Bar & Beverage Stations', slug: 'bar-beverage-stations' },
-    categoryId: 'cat-bar',
-    theme: 'Red Bloom',
-    coverImage: '/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg',
-    price: 16500,
-    tradePrice: 7000,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'Crimson velvet padded bar counter finished with gold zari thread lotus motifs and polished brass foot-rail.',
-    tags: ['bar', 'royal lotus', 'red bloom', 'brocade']
+    "id": "item-13",
+    "sku": "FS-HIN-013",
+    "name": "Hindu Wedding Photobooth",
+    "slug": "hindu-wedding-photobooth",
+    "category": {
+      "name": "Photobooths & Backdrops",
+      "slug": "photobooths-backdrops"
+    },
+    "categoryId": "cat-photobooth",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-photobooth.jpg",
+    "price": 14500,
+    "tradePrice": 6500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Photobooth designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "photobooths-backdrops",
+      "hindu-wedding-photobooth"
+    ]
   },
   {
-    id: 'item-14',
-    sku: 'FS-PB-001',
-    name: 'Arabic Heritage Persian Carpet & Pampas Photobooth',
-    slug: 'arabic-heritage-carpet-photobooth',
-    category: { name: 'Photobooths & Backdrops', slug: 'photobooths-backdrops' },
-    categoryId: 'cat-photobooth',
-    theme: 'Sufi Traditional',
-    coverImage: '/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg',
-    price: 11000,
-    tradePrice: 4800,
-    totalQuantity: 3,
-    availableQuantity: 3,
-    description: 'Layered antique tribal kilims, hand-beaten copper urns, dried fluffy pampas grass, and leather pouffes.',
-    tags: ['photobooth', 'arabic', 'carpet', 'heritage']
+    "id": "item-14",
+    "sku": "FS-HIN-014",
+    "name": "Hindu Wedding Seating arrangement",
+    "slug": "hindu-wedding-seating-arrangement",
+    "category": {
+      "name": "Lounge & Furniture",
+      "slug": "lounge-furniture"
+    },
+    "categoryId": "cat-furniture",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-seating-arrangement.jpg",
+    "price": 9500,
+    "tradePrice": 4000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Seating arrangement designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "lounge-furniture",
+      "hindu-wedding-seating-arrangement"
+    ]
   },
   {
-    id: 'item-15',
-    sku: 'FS-PB-002',
-    name: 'Arabic Calligraphy Arched Panel Photobooth',
-    slug: 'arabic-calligraphy-arched-photobooth',
-    category: { name: 'Photobooths & Backdrops', slug: 'photobooths-backdrops' },
-    categoryId: 'cat-photobooth',
-    theme: 'Arabic Luxury',
-    coverImage: '/catalog/fs_catalog_04_photobooth_arched_arabic_calligraphy.jpg',
-    price: 13500,
-    tradePrice: 5800,
-    totalQuantity: 2,
-    availableQuantity: 2,
-    description: 'Layered laser-cut arched screens with poetic wedding blessings inscribed in metallic gold Thuluth Arabic script.',
-    tags: ['photobooth', 'calligraphy', 'arabic', 'arched']
+    "id": "item-15",
+    "sku": "FS-HIN-015",
+    "name": "Hindu Wedding Table arrangement 1",
+    "slug": "hindu-wedding-table-arrangement-1",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-table-arrangement-1.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Table arrangement 1 designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "floral-decor",
+      "hindu-wedding-table-arrangement-1"
+    ]
   },
   {
-    id: 'item-16',
-    sku: 'FS-PB-003',
-    name: 'Tropical Neon Glow Foliage Photobooth',
-    slug: 'tropical-neon-foliage-photobooth',
-    category: { name: 'Photobooths & Backdrops', slug: 'photobooths-backdrops' },
-    categoryId: 'cat-photobooth',
-    theme: 'Neon',
-    coverImage: '/catalog/fs_catalog_05_photobooth_tropical_foliage_neon.jpg',
-    price: 9000,
-    tradePrice: 3800,
-    totalQuantity: 4,
-    availableQuantity: 4,
-    description: 'Dense monstera and emerald palm leaf botanical wall with custom hot-pink LED script neon phrase.',
-    tags: ['photobooth', 'tropical', 'neon', 'foliage']
+    "id": "item-16",
+    "sku": "FS-HIN-016",
+    "name": "Hindu Wedding Welcome signage",
+    "slug": "hindu-wedding-welcome-signage",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-welcome-signage.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Welcome signage designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "welcome-boards-signage",
+      "hindu-wedding-welcome-signage"
+    ]
   },
   {
-    id: 'item-17',
-    sku: 'FS-PB-004',
-    name: 'Rustic Monogram Wood Wall & Memory Gallery',
-    slug: 'rustic-wood-monogram-photo-wall',
-    category: { name: 'Photobooths & Backdrops', slug: 'photobooths-backdrops' },
-    categoryId: 'cat-photobooth',
-    theme: 'Boho',
-    coverImage: '/catalog/fs_catalog_12_photobooth_rustic_wood_monogram.jpg',
-    price: 8500,
-    tradePrice: 3500,
-    totalQuantity: 3,
-    availableQuantity: 3,
-    description: 'Reclaimed cedar wood slatted wall embellished with glowing Edison filament bulb garlands and couple monogram.',
-    tags: ['photobooth', 'rustic', 'wood', 'monogram']
+    "id": "item-17",
+    "sku": "FS-HIN-017",
+    "name": "Hindu Wedding Ceremonial Setup",
+    "slug": "hindu-wedding-ceremonial-setup",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Hindu Wedding",
+    "coverImage": "/inventory_v2/hindu-wedding-ceremonial-setup.jpg",
+    "price": 22000,
+    "tradePrice": 9500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Hindu Wedding Ceremonial Setup designed for luxury Hindu Wedding celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "hindu-wedding",
+      "stage-backdrop",
+      "hindu-wedding-ceremonial-setup"
+    ]
   },
   {
-    id: 'item-18',
-    sku: 'FS-WB-001',
-    name: 'Ornate Gold Baroque Mirror Welcome Board (1.65m)',
-    slug: 'ornate-gold-baroque-mirror-welcome-board',
-    category: { name: 'Welcome Boards & Signage', slug: 'welcome-boards-signage' },
-    categoryId: 'cat-welcome',
-    theme: 'Bling',
-    coverImage: '/catalog/fs_catalog_06_welcome_board_gold_mirror_pedestal.jpg',
-    price: 3200,
-    tradePrice: 1200,
-    totalQuantity: 6,
-    availableQuantity: 6,
-    description: 'Rococo gilded gold crest mirror on adjustable ornate easel with personalized calligraphy lettering and floral base.',
-    tags: ['welcome board', 'baroque', 'mirror', 'gold']
+    "id": "item-18",
+    "sku": "FS-MEH-018",
+    "name": "Mehendi Activity",
+    "slug": "mehendi-activity",
+    "category": {
+      "name": "Special Effects",
+      "slug": "special-effects"
+    },
+    "categoryId": "cat-sfx",
+    "theme": "Mehendi",
+    "coverImage": "/inventory_v2/mehendi-activity.jpg",
+    "price": 8500,
+    "tradePrice": 3500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Mehendi Activity designed for luxury Mehendi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "mehendi",
+      "special-effects",
+      "mehendi-activity"
+    ]
   },
   {
-    id: 'item-19',
-    sku: 'FS-WB-002',
-    name: 'Brushed Brass Metal Stand Welcome Board',
-    slug: 'brushed-brass-stand-welcome-board',
-    category: { name: 'Welcome Boards & Signage', slug: 'welcome-boards-signage' },
-    categoryId: 'cat-welcome',
-    theme: 'Floral Majesty',
-    coverImage: '/catalog/fs_catalog_09_welcome_board_brass_stand_lawn.jpg',
-    price: 2500,
-    tradePrice: 900,
-    totalQuantity: 8,
-    availableQuantity: 8,
-    description: 'Minimalist contemporary brushed brass standing frame holding crystal-clear acrylic sign with white serif calligraphy.',
-    tags: ['welcome board', 'brass', 'acrylic', 'sign']
+    "id": "item-19",
+    "sku": "FS-MEH-019",
+    "name": "Mehendi Bar",
+    "slug": "mehendi-bar",
+    "category": {
+      "name": "Bar & Beverage Stations",
+      "slug": "bar-beverage-stations"
+    },
+    "categoryId": "cat-bar",
+    "theme": "Mehendi",
+    "coverImage": "/inventory_v2/mehendi-bar.jpg",
+    "price": 18500,
+    "tradePrice": 8000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Mehendi Bar designed for luxury Mehendi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "mehendi",
+      "bar-beverage-stations",
+      "mehendi-bar"
+    ]
   },
   {
-    id: 'item-20',
-    sku: 'FS-WB-003',
-    name: 'Antique Grand Floor-Standing Mirror Sign (1.72m)',
-    slug: 'antique-grand-floor-mirror-sign',
-    category: { name: 'Welcome Boards & Signage', slug: 'welcome-boards-signage' },
-    categoryId: 'cat-welcome',
-    theme: 'Red Bloom',
-    coverImage: '/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg',
-    price: 3800,
-    tradePrice: 1400,
-    totalQuantity: 4,
-    availableQuantity: 4,
-    description: 'Substantial vintage floor mirror with antiqued mercury glass border, surrounded by burgundy florals and floating candles.',
-    tags: ['welcome board', 'antique', 'floor mirror', 'red bloom']
+    "id": "item-20",
+    "sku": "FS-MEH-020",
+    "name": "Mehendi Couple backdrop",
+    "slug": "mehendi-couple-backdrop",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Mehendi",
+    "coverImage": "/inventory_v2/mehendi-couple-backdrop.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Mehendi Couple backdrop designed for luxury Mehendi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "mehendi",
+      "stage-backdrop",
+      "mehendi-couple-backdrop"
+    ]
   },
   {
-    id: 'item-21',
-    sku: 'FS-SIGN-001',
-    name: 'Festive Painted Wooden Crate Direction Signpost',
-    slug: 'festive-wooden-crate-direction-signpost',
-    category: { name: 'Welcome Boards & Signage', slug: 'welcome-boards-signage' },
-    categoryId: 'cat-welcome',
-    theme: 'Colourful Mehendi',
-    coverImage: '/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg',
-    price: 1800,
-    tradePrice: 650,
-    totalQuantity: 6,
-    availableQuantity: 6,
-    description: 'Multi-directional signpost pointing toward Mandap, Food Bazar, Sangeet Stage, and Photobooth with hand-painted arrows.',
-    tags: ['signpost', 'crate', 'direction', 'mehendi']
+    "id": "item-21",
+    "sku": "FS-MEH-021",
+    "name": "Mehendi Entrance arch",
+    "slug": "mehendi-entrance-arch",
+    "category": {
+      "name": "Entrance & Walkway",
+      "slug": "entrance-walkway"
+    },
+    "categoryId": "cat-entrance",
+    "theme": "Mehendi",
+    "coverImage": "/inventory_v2/mehendi-entrance-arch.jpg",
+    "price": 14000,
+    "tradePrice": 6000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Mehendi Entrance arch designed for luxury Mehendi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "mehendi",
+      "entrance-walkway",
+      "mehendi-entrance-arch"
+    ]
   },
   {
-    id: 'item-22',
-    sku: 'FS-STG-001',
-    name: 'Bling Mirror Reflection Stage',
-    slug: 'bling-mirror-stage',
-    category: { name: 'Stage & Backdrop', slug: 'stage-backdrop' },
-    categoryId: 'cat-stage',
-    theme: 'Bling',
-    coverImage: '/reference_assets/hero_bling.jpg',
-    price: 25000,
-    tradePrice: 11000,
-    totalQuantity: 3,
-    availableQuantity: 3,
-    description: 'Ultra-luxurious high-gloss gold acrylic mirror stage reflecting ambient floral ceiling installations and pinspots.',
-    tags: ['stage', 'mirror', 'bling', 'reflection']
+    "id": "item-22",
+    "sku": "FS-MEH-022",
+    "name": "Mehendi Entrance signage with props",
+    "slug": "mehendi-entrance-signage-with-props",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Mehendi",
+    "coverImage": "/inventory_v2/mehendi-entrance-signage-with-props.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Mehendi Entrance signage with props designed for luxury Mehendi celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "mehendi",
+      "welcome-boards-signage",
+      "mehendi-entrance-signage-with-props"
+    ]
   },
   {
-    id: 'item-23',
-    sku: 'FS-FLO-001',
-    name: 'Red Rose Grand Centrepieces',
-    slug: 'red-rose-grand-centrepieces',
-    category: { name: 'Floral Décor', slug: 'floral-decor' },
-    categoryId: 'cat-floral',
-    theme: 'Red Bloom',
-    coverImage: '/reference_assets/hero_floral_majesty.jpg',
-    price: 750,
-    tradePrice: 320,
-    totalQuantity: 60,
-    availableQuantity: 60,
-    description: 'Lavish elevated crimson rose floral arrangements set atop 90cm fluted crystal and gold candle pedestals.',
-    tags: ['centrepieces', 'red rose', 'tables', 'crystal']
+    "id": "item-23",
+    "sku": "FS-NIK-023",
+    "name": "Nikah Aisle and dancefloor",
+    "slug": "nikah-aisle-and-dancefloor",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Nikah",
+    "coverImage": "/inventory_v2/nikah-aisle-and-dancefloor.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Nikah Aisle and dancefloor designed for luxury Nikah celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "nikah",
+      "stage-backdrop",
+      "nikah-aisle-and-dancefloor"
+    ]
   },
   {
-    id: 'item-24',
-    sku: 'FS-LGT-001',
-    name: 'Architectural Uplighting & Pin-Spot Package',
-    slug: 'architectural-uplighting-package',
-    category: { name: 'Lighting & Ambience', slug: 'lighting-ambience' },
-    categoryId: 'cat-lighting',
-    theme: 'Bling',
-    coverImage: '/reference_assets/slide_neon.jpg',
-    price: 8000,
-    tradePrice: 3200,
-    totalQuantity: 5,
-    availableQuantity: 5,
-    description: 'Wireless Astera Titan LED tube arrays and magnetic warm pinspots choreographed for cake cutting and dining ambience.',
-    tags: ['lighting', 'astera', 'pinspot', 'ambience']
+    "id": "item-24",
+    "sku": "FS-NIK-024",
+    "name": "Nikah Entrance arch",
+    "slug": "nikah-entrance-arch",
+    "category": {
+      "name": "Entrance & Walkway",
+      "slug": "entrance-walkway"
+    },
+    "categoryId": "cat-entrance",
+    "theme": "Nikah",
+    "coverImage": "/inventory_v2/nikah-entrance-arch.jpg",
+    "price": 14000,
+    "tradePrice": 6000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Nikah Entrance arch designed for luxury Nikah celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "nikah",
+      "entrance-walkway",
+      "nikah-entrance-arch"
+    ]
   },
   {
-    id: 'item-25',
-    sku: 'FS-SFX-001',
-    name: 'Cold Sparkular Indoor Pyro Machines',
-    slug: 'cold-sparkular-fountains',
-    category: { name: 'Special Effects', slug: 'special-effects' },
-    categoryId: 'cat-sfx',
-    theme: 'Bling',
-    coverImage: '/reference_assets/slide_sufi.jpg',
-    price: 4500,
-    tradePrice: 1800,
-    totalQuantity: 12,
-    availableQuantity: 12,
-    description: 'Non-hazardous, smell-free cold spark fountain machines safe for indoor ballrooms. Ideal for grand entries and stage reveals.',
-    tags: ['cold sparks', 'pyro', 'effects', 'entry']
+    "id": "item-25",
+    "sku": "FS-NIK-025",
+    "name": "Nikah Nikah Stage",
+    "slug": "nikah-nikah-stage",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Nikah",
+    "coverImage": "/inventory_v2/nikah-nikah-stage.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Nikah Nikah Stage designed for luxury Nikah celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "nikah",
+      "stage-backdrop",
+      "nikah-nikah-stage"
+    ]
   },
   {
-    id: 'item-26',
-    sku: 'FS-FURN-001',
-    name: 'Gold Phoenix & Chiavari Chairs Set',
-    slug: 'gold-chiavari-chairs-set',
-    category: { name: 'Lounge & Furniture', slug: 'lounge-furniture' },
-    categoryId: 'cat-furniture',
-    theme: 'Bling',
-    coverImage: '/reference_assets/hero_pastel.jpg',
-    price: 25,
-    tradePrice: 10,
-    totalQuantity: 500,
-    availableQuantity: 500,
-    description: 'High-gloss gold metallic chiavari banquet chairs equipped with ivory velvet padded cushions.',
-    tags: ['chairs', 'chiavari', 'gold', 'furniture']
+    "id": "item-26",
+    "sku": "FS-NIK-026",
+    "name": "Nikah Table centerpiece",
+    "slug": "nikah-table-centerpiece",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Nikah",
+    "coverImage": "/inventory_v2/nikah-table-centerpiece.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Nikah Table centerpiece designed for luxury Nikah celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "nikah",
+      "floral-decor",
+      "nikah-table-centerpiece"
+    ]
+  },
+  {
+    "id": "item-27",
+    "sku": "FS-NIK-027",
+    "name": "Nikah Welcome signage",
+    "slug": "nikah-welcome-signage",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Nikah",
+    "coverImage": "/inventory_v2/nikah-welcome-signage.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Nikah Welcome signage designed for luxury Nikah celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "nikah",
+      "welcome-boards-signage",
+      "nikah-welcome-signage"
+    ]
+  },
+  {
+    "id": "item-28",
+    "sku": "FS-REC-028",
+    "name": "Reception Centerpiece",
+    "slug": "reception-centerpiece",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Reception",
+    "coverImage": "/inventory_v2/reception-centerpiece.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Reception Centerpiece designed for luxury Reception celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "reception",
+      "floral-decor",
+      "reception-centerpiece"
+    ]
+  },
+  {
+    "id": "item-29",
+    "sku": "FS-REC-029",
+    "name": "Reception Couple stage closeup",
+    "slug": "reception-couple-stage-closeup",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Reception",
+    "coverImage": "/inventory_v2/reception-couple-stage-closeup.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Reception Couple stage closeup designed for luxury Reception celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "reception",
+      "stage-backdrop",
+      "reception-couple-stage-closeup"
+    ]
+  },
+  {
+    "id": "item-30",
+    "sku": "FS-REC-030",
+    "name": "Reception Couple stage",
+    "slug": "reception-couple-stage",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Reception",
+    "coverImage": "/inventory_v2/reception-couple-stage.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Reception Couple stage designed for luxury Reception celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "reception",
+      "stage-backdrop",
+      "reception-couple-stage"
+    ]
+  },
+  {
+    "id": "item-31",
+    "sku": "FS-REC-031",
+    "name": "Reception Welcome signage",
+    "slug": "reception-welcome-signage",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Reception",
+    "coverImage": "/inventory_v2/reception-welcome-signage.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Reception Welcome signage designed for luxury Reception celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "reception",
+      "welcome-boards-signage",
+      "reception-welcome-signage"
+    ]
+  },
+  {
+    "id": "item-32",
+    "sku": "FS-SUF-032",
+    "name": "Sufi Night Centerpiece closeup",
+    "slug": "sufi-night-centerpiece-closeup",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Sufi Night",
+    "coverImage": "/inventory_v2/sufi-night-centerpiece-closeup.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Sufi Night Centerpiece closeup designed for luxury Sufi Night celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "sufi-night",
+      "floral-decor",
+      "sufi-night-centerpiece-closeup"
+    ]
+  },
+  {
+    "id": "item-33",
+    "sku": "FS-SUF-033",
+    "name": "Sufi Night Centerpiece",
+    "slug": "sufi-night-centerpiece",
+    "category": {
+      "name": "Floral Décor",
+      "slug": "floral-decor"
+    },
+    "categoryId": "cat-floral",
+    "theme": "Sufi Night",
+    "coverImage": "/inventory_v2/sufi-night-centerpiece.jpg",
+    "price": 1200,
+    "tradePrice": 500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Sufi Night Centerpiece designed for luxury Sufi Night celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "sufi-night",
+      "floral-decor",
+      "sufi-night-centerpiece"
+    ]
+  },
+  {
+    "id": "item-34",
+    "sku": "FS-SUF-034",
+    "name": "Sufi Night Couple stage closeup",
+    "slug": "sufi-night-couple-stage-closeup",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Sufi Night",
+    "coverImage": "/inventory_v2/sufi-night-couple-stage-closeup.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Sufi Night Couple stage closeup designed for luxury Sufi Night celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "sufi-night",
+      "stage-backdrop",
+      "sufi-night-couple-stage-closeup"
+    ]
+  },
+  {
+    "id": "item-35",
+    "sku": "FS-SUF-035",
+    "name": "Sufi Night Couple stage",
+    "slug": "sufi-night-couple-stage",
+    "category": {
+      "name": "Stage & Backdrop",
+      "slug": "stage-backdrop"
+    },
+    "categoryId": "cat-stage",
+    "theme": "Sufi Night",
+    "coverImage": "/inventory_v2/sufi-night-couple-stage.jpg",
+    "price": 28000,
+    "tradePrice": 12000,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Sufi Night Couple stage designed for luxury Sufi Night celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "sufi-night",
+      "stage-backdrop",
+      "sufi-night-couple-stage"
+    ]
+  },
+  {
+    "id": "item-36",
+    "sku": "FS-SUF-036",
+    "name": "Sufi Night Photobooth",
+    "slug": "sufi-night-photobooth",
+    "category": {
+      "name": "Photobooths & Backdrops",
+      "slug": "photobooths-backdrops"
+    },
+    "categoryId": "cat-photobooth",
+    "theme": "Sufi Night",
+    "coverImage": "/inventory_v2/sufi-night-photobooth.jpg",
+    "price": 14500,
+    "tradePrice": 6500,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Sufi Night Photobooth designed for luxury Sufi Night celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "sufi-night",
+      "photobooths-backdrops",
+      "sufi-night-photobooth"
+    ]
+  },
+  {
+    "id": "item-37",
+    "sku": "FS-SUF-037",
+    "name": "Sufi Night Welcome signage",
+    "slug": "sufi-night-welcome-signage",
+    "category": {
+      "name": "Welcome Boards & Signage",
+      "slug": "welcome-boards-signage"
+    },
+    "categoryId": "cat-welcome",
+    "theme": "Sufi Night",
+    "coverImage": "/inventory_v2/sufi-night-welcome-signage.jpg",
+    "price": 4500,
+    "tradePrice": 1800,
+    "totalQuantity": 3,
+    "availableQuantity": 3,
+    "description": "Bespoke Sufi Night Welcome signage designed for luxury Sufi Night celebrations in Dubai, crafted with premium in-house florals, architectural framing, and event lighting.",
+    "tags": [
+      "sufi-night",
+      "welcome-boards-signage",
+      "sufi-night-welcome-signage"
+    ]
   }
 ];
 

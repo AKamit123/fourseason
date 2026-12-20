@@ -35,8 +35,8 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   const [cartVariants, setCartVariants] = useState<Record<string, string>>({});
   const [activeItemDetail, setActiveItemDetail] = useState<any | null>(null);
 
-  // Themes
-  const themes = ['All', 'Red Bloom', 'Bling', 'Grecian Haldi', 'Floral Majesty', 'Colourful Mehendi', 'Boho', 'Sufi Traditional', 'Neon'];
+  // Themes (matching ceremony collections)
+  const themes = ['All', 'Engagement', 'Haldi', 'Hindu Wedding', 'Mehendi', 'Nikah', 'Reception', 'Sufi Night'];
 
   useEffect(() => {
     loadData();
