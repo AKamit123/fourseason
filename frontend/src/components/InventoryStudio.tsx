@@ -1,18 +1,20 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Plus, Check, Eye, Trash2, ArrowRight, Filter, Search, Layers, Info, X } from 'lucide-react';
+import { Sparkles, Plus, Check, Eye, Trash2, ArrowRight, Filter, Search, Layers, Info, X, FileText } from 'lucide-react';
 import { api } from '@/lib/api';
 import { DEMO_CATEGORIES, DEMO_ITEMS } from '@/lib/demoData';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface InventoryStudioProps {
   onTriggerAiGeneration: (selectedItems: any[]) => void;
+  onOpenProposalDeck?: (selectedItems: any[], pricingBreakdown?: any) => void;
   onOpenRfqWithCart: (cartItems: any[], pricingBreakdown?: any) => void;
 }
 
 export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   onTriggerAiGeneration,
+  onOpenProposalDeck,
   onOpenRfqWithCart,
 }) => {
   const { lang } = useLanguage();
@@ -420,6 +422,26 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
                     <span>Generate 4K AI Render</span>
                     <ArrowRight className="w-4 h-4 text-white" />
                   </button>
+
+                  {onOpenProposalDeck && (
+                    <button
+                      onClick={() =>
+                        onOpenProposalDeck(cartItems, {
+                          rentalSubtotal: cartTotal,
+                          transportCost: transportFee,
+                          installCost: installationFee,
+                          grandTotal: indicativeGrandTotal,
+                        })
+                      }
+                      disabled={cartItems.length === 0}
+                      className={`px-5 py-3.5 rounded-xl bg-[#4E1E14] hover:bg-[#6E2C1E] text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors shadow-sm ${
+                        cartItems.length === 0 ? 'opacity-40 cursor-not-allowed' : ''
+                      }`}
+                    >
+                      <FileText className="w-4 h-4 text-[#FFECE1]" />
+                      <span>Proposal PDF</span>
+                    </button>
+                  )}
 
                   <button
                     onClick={() => onOpenRfqWithCart(cartItems, {

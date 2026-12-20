@@ -1,19 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Sparkles, X, Download, Share2, RefreshCw, CheckCircle2, Clock, AlertCircle, Eye, Layers } from 'lucide-react';
+import { Sparkles, X, Download, Share2, RefreshCw, CheckCircle2, Clock, AlertCircle, Eye, Layers, FileText } from 'lucide-react';
 import { api } from '@/lib/api';
 
 interface AiGenerationModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedItems: any[];
+  onOpenProposalDeck?: (aiImageUrl: string) => void;
 }
 
 export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
   isOpen,
   onClose,
   selectedItems,
+  onOpenProposalDeck,
 }) => {
   const [generationType, setGenerationType] = useState<'IMAGE' | 'VIDEO'>('IMAGE');
   const [instructions, setInstructions] = useState('');
@@ -317,7 +319,7 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
               </div>
 
               {/* Actions: Download, WhatsApp Share, Regenerate */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <a
                   href={resultData.resultUrl}
                   download="FourSeasons_AI_Concept.jpg"
@@ -328,6 +330,16 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
                   <Download className="w-4 h-4 text-fs-navy" />
                   <span>Download High-Res</span>
                 </a>
+
+                {onOpenProposalDeck && (
+                  <button
+                    onClick={() => onOpenProposalDeck(resultData.resultUrl)}
+                    className="py-3 px-4 rounded-xl bg-[#4E1E14] hover:bg-[#6E2C1E] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-[#FFECE1]" />
+                    <span>Proposal PDF</span>
+                  </button>
+                )}
 
                 <button
                   onClick={handleWhatsAppShare}
