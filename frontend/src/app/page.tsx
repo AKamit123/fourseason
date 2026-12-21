@@ -101,7 +101,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FFFDF9] text-[#1E1A16]">
+    <main className="min-h-screen overflow-x-hidden bg-[#FFFDF9] text-[#1E1A16]">
       <Navbar
         onOpenPlanner={() => setPlannerOpen(true)}
         onOpenRfq={() => handleOpenRfq()}
@@ -114,9 +114,9 @@ export default function HomePage() {
       />
 
       {/* 2. Subtle Typographic Venues Line (No Cluttered Boxes) */}
-      <section className="py-7 bg-white border-y border-[#F0E8DA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-xs font-serif text-[#8C8375]">
-          <span className="text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#B38E36]">
+      <section className="py-5 sm:py-7 bg-white border-y border-[#F0E8DA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-8 gap-y-2 text-[11px] sm:text-xs font-serif text-[#8C8375] text-center">
+          <span className="w-full sm:w-auto text-[10px] font-sans font-bold uppercase tracking-[0.22em] text-[#B38E36]">
             Trusted At
           </span>
           <span>Atlantis The Royal</span>
@@ -127,42 +127,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Curated Collections (4 Clean Cards, Generous Spacing) */}
-      <section className="py-20 bg-[#FFFDF9]">
+      {/* 3. Curated Collections (Responsive 2-col Mobile / 4-col Desktop) */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#FFFDF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 sm:mb-10 gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#B38E36] block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.25em] text-[#B38E36] block">
                 {isAr ? 'استكشف' : 'EXPLORE'}
               </span>
-              <h2 className="font-serif text-3xl font-bold text-[#1E1A16] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1A16] mt-1">
                 {isAr ? 'كل ما تحتاجه لاحتفالك' : 'Curated For Your Celebration'}
               </h2>
             </div>
             <Link
               href="/studio"
-              className="text-xs font-bold text-[#8F6E22] hover:text-[#1E1A16] inline-flex items-center gap-1.5 transition-colors"
+              className="text-xs font-bold text-[#8F6E22] hover:text-[#1E1A16] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto"
             >
               <span>View Full Studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
             {curatedCollections.map((item) => (
               <Link key={item.title} href={item.href} className="group block">
-                <div className="rounded-3xl overflow-hidden bg-[#F5EFE4] aspect-[4/5] mb-3.5 shadow-sm group-hover:shadow-xl transition-shadow duration-300">
+                <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-[#F5EFE4] aspect-square sm:aspect-[4/5] mb-2.5 sm:mb-3.5 shadow-sm group-hover:shadow-xl transition-shadow duration-300">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
-                <div className="flex items-center justify-between px-1">
-                  <h3 className="font-serif text-base font-bold text-[#1E1A16] group-hover:text-[#B38E36] transition-colors">
+                <div className="flex items-center justify-between px-0.5 sm:px-1 gap-1">
+                  <h3 className="font-serif text-sm sm:text-base font-bold text-[#1E1A16] group-hover:text-[#B38E36] transition-colors truncate">
                     {item.title}
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-[#B38E36] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B38E36] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
               </Link>
             ))}
@@ -170,45 +170,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Signature Packages (Clean 3-Card Showcase) */}
-      <section className="py-20 bg-[#FAF5EC] border-t border-[#EFE5D5]">
+      {/* 4. Signature Packages (Responsive 1-col Mobile / 2-col Tablet / 3-col Desktop) */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#FAF5EC] border-t border-[#EFE5D5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 sm:mb-10 gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#B38E36] block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.25em] text-[#B38E36] block">
                 PACKAGES
               </span>
-              <h2 className="font-serif text-3xl font-bold text-[#1E1A16] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1A16] mt-1">
                 Signature Event Packages
               </h2>
             </div>
             <Link
               href="/packages"
-              className="text-xs font-bold text-[#8F6E22] hover:text-[#1E1A16] inline-flex items-center gap-1.5 transition-colors"
+              className="text-xs font-bold text-[#8F6E22] hover:text-[#1E1A16] inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto"
             >
               <span>All Packages</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {packages.slice(0, 3).map((pkg) => (
               <div
                 key={pkg.id}
-                className="rounded-3xl bg-white border border-[#EDE3D2] overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
+                className="rounded-2xl sm:rounded-3xl bg-white border border-[#EDE3D2] overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-56 overflow-hidden bg-[#F3ECE0]">
+                  <div className="h-48 sm:h-56 overflow-hidden bg-[#F3ECE0]">
                     <img
                       src={pkg.coverImage || '/ai_home/card_weddings.jpg'}
                       alt={pkg.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6 space-y-2">
+                  <div className="p-5 sm:p-6 space-y-2">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-serif font-bold text-lg text-[#1E1A16]">{pkg.name}</h3>
-                      <span className="text-sm font-bold text-[#B38E36] shrink-0">
+                      <h3 className="font-serif font-bold text-base sm:text-lg text-[#1E1A16]">{pkg.name}</h3>
+                      <span className="text-xs sm:text-sm font-bold text-[#B38E36] shrink-0">
                         AED {Number(pkg.priceAed ?? pkg.price ?? 0).toLocaleString()}
                       </span>
                     </div>
@@ -216,7 +216,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 flex items-center gap-2.5">
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => handleQuickAddToCart(pkg)}
@@ -248,15 +248,15 @@ export default function HomePage() {
       </section>
 
       {/* 5. Minimal Centered CTA */}
-      <section className="py-20 bg-white border-t border-[#EFE5D5] text-center">
-        <div className="max-w-2xl mx-auto px-4 space-y-5">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1A16]">
+      <section className="py-14 sm:py-20 bg-white border-t border-[#EFE5D5] text-center">
+        <div className="max-w-2xl mx-auto px-4 space-y-4 sm:space-y-5">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1E1A16]">
             Ready to design your celebration?
           </h2>
-          <p className="text-sm text-[#5C5346]">
+          <p className="text-xs sm:text-sm text-[#5C5346]">
             Start with our AI Decor Studio or speak directly with our Dubai event concierge.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center justify-center gap-3 pt-2">
             <button
               onClick={() => setPlannerOpen(true)}
               className="gold-gradient-btn px-7 py-3 rounded-full text-white text-xs sm:text-sm font-bold shadow-md"

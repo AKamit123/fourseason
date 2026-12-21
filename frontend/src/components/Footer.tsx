@@ -10,9 +10,9 @@ export const Footer: React.FC = () => {
   const isAr = lang === 'ar';
 
   return (
-    <footer className="bg-[#EDE6D9] border-t border-[#DDD5C7] text-[#474036] pt-16 pb-12">
+    <footer className="bg-[#EDE6D9] border-t border-[#DDD5C7] text-[#474036] pt-12 sm:pt-16 pb-10 sm:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
           {/* Col 1: Brand Heritage */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -100,16 +100,16 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-[#DDD5C7] flex flex-col sm:flex-row items-center justify-between text-xs text-[#786F62] gap-4">
+        <div className="pt-8 border-t border-[#DDD5C7] flex flex-col sm:flex-row items-center justify-between text-xs text-[#786F62] gap-4 text-center sm:text-left">
           <p>{isAr ? '© WED IT لتنظيم الفعاليات. جميع الحقوق محفوظة.' : '© WED IT Events Atelier. All Rights Reserved.'}</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link href="/admin" className="text-[#785E1A] font-semibold hover:underline flex items-center gap-1">
               <Shield className="w-3.5 h-3.5" />
               {isAr ? 'بوابة الإدارة' : 'Admin Portal'}
             </Link>
-            <span className="text-[#DDD5C7]">|</span>
+            <span className="text-[#DDD5C7] hidden sm:inline">|</span>
             <span>Enterprise AI Engine v2.4</span>
-            <span className="text-[#DDD5C7]">|</span>
+            <span className="text-[#DDD5C7] hidden sm:inline">|</span>
             <span>Zoho CRM & Meta Cloud API Integrated</span>
           </div>
         </div>
