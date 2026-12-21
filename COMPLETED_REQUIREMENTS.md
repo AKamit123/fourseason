@@ -49,3 +49,4 @@ The code for these integrations is structured/wired, but live operation requires
 ## 3. Related Project Documentation
 - [DOCUMENTATION.md](file:///c:/xampp/htdocs/fourseason/DOCUMENTATION.md) — Architecture, API endpoints, backup/restore, and Vercel rollback runbook.
 - [README.md](file:///c:/xampp/htdocs/fourseason/README.md) — Project overview and local setup.
+
