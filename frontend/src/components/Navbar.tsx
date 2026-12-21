@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Sparkles, ShoppingBag, Trash2, ArrowRight, User } from 'lucide-react';
+import { Sparkles, ShoppingBag, Trash2, ArrowRight, User, Menu, X } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface NavbarProps {
@@ -21,6 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [cartItems, setCartItems] = useState<any[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [clientName, setClientName] = useState<string | null>(null);
   const { lang, setLang, t } = useLanguage();
 
@@ -66,6 +67,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const navLinks = [
     { href: '/', label: t('navHome') },
@@ -191,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {cartOpen && (
-                <div className="fixed top-24 md:top-16 right-3 sm:right-4 w-80 max-w-[calc(100vw-1.5rem)] bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                <div className="fixed top-16 right-3 sm:right-4 w-80 max-w-[calc(100vw-1.5rem)] bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#E8E0D2]">
                     <span className="font-serif font-bold text-sm text-[#1E1A16]">
                       Your Cart ({cartItems.length})
@@ -257,41 +262,117 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               )}
             </div>
+
+            {/* Mobile Sidebar Menu Icon */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className="md:hidden p-2 rounded-xl border border-[#E2D8C6] bg-white hover:bg-[#FAF5E8] text-[#1E1A16] flex items-center justify-center transition-colors shadow-xs"
+            >
+              <Menu className="w-4 h-4 text-[#1E1A16]" />
+            </button>
           </div>
         </div>
+      </div>
 
-        {/* 4. Mobile Inline Menu Ribbon */}
-        <div className="md:hidden pt-2 pb-0.5">
-          <nav
-            aria-label="Mobile Navigation"
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-0.5 py-1 border-t border-[#E8E0D2]"
-          >
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all duration-200 flex-shrink-0 flex items-center gap-1 whitespace-nowrap border ${isActive
-                    ? 'bg-[#B38E36] text-white font-bold border-[#B38E36] shadow-sm shadow-[#B38E36]/30'
-                    : 'bg-white/90 text-[#474036] border-[#E8E0D2] hover:bg-[#F5EFE6] hover:text-[#1E1A16]'
-                    }`}
+      {/* Mobile Slide-Over Sidebar Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-[100] flex justify-end">
+          <div
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] h-full bg-[#FFFDF9] border-l border-[#E2D8C6] shadow-2xl flex flex-col justify-between p-5 overflow-y-auto">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[#EDE3D2]">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#DFBE6F] via-[#B38E36] to-[#8C6A1D] flex items-center justify-center text-white font-serif font-bold text-sm">
+                    WI
+                  </div>
+                  <span className="font-serif font-bold text-base text-[#1E1A16]">WED IT</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="p-1.5 rounded-lg border border-[#E2D8C6] bg-white text-[#1E1A16] hover:bg-[#FAF5E8]"
                 >
-                  <span>{link.label}</span>
-                  {link.badge && (
-                    <span
-                      className={`text-[8px] font-bold px-1 py-0.2 rounded-full uppercase ${isActive ? 'bg-white text-[#B38E36]' : 'bg-[#B38E36] text-white'
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <nav aria-label="Mobile Sidebar Navigation" className="flex flex-col gap-1.5">
+                {navLinks.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${isActive
+                        ? 'bg-[#B38E36] text-white font-bold shadow-sm'
+                        : 'text-[#474036] hover:bg-[#FAF5EC] hover:text-[#1E1A16]'
                         }`}
                     >
-                      {link.badge}
-                    </span>
-                  )}
+                      <span>{link.label}</span>
+                      {link.badge && (
+                        <span
+                          className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase ${isActive ? 'bg-white text-[#B38E36]' : 'bg-[#B38E36] text-white'
+                            }`}
+                        >
+                          {link.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div className="pt-2 border-t border-[#EDE3D2] space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenPlanner?.();
+                  }}
+                  className="gold-gradient-btn w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{t('planWithAi')}</span>
+                </button>
+
+                <Link
+                  href="/portal"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-2.5 px-4 rounded-xl border border-[#E2D8C6] bg-white text-xs font-bold text-[#1E1A16] flex items-center justify-center gap-2"
+                >
+                  <User className="w-3.5 h-3.5 text-[#B38E36]" />
+                  <span>{clientName ? `Account (${clientName})` : 'Login / My Plans'}</span>
                 </Link>
-              );
-            })}
-          </nav>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-[#EDE3D2] flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-[#786F62]">Language</span>
+              <div className="flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
+                {(['en', 'ar'] as const).map((code) => (
+                  <button
+                    key={code}
+                    onClick={() => handleLanguageChange(code)}
+                    className={`px-2.5 py-1 rounded-lg uppercase transition-all ${lang === code
+                      ? 'bg-[#B38E36] text-white shadow-xs'
+                      : 'text-[#474036] hover:text-[#1E1A16]'
+                      }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </aside>
         </div>
-      </div>
+      )}
     </header>
   );
 };

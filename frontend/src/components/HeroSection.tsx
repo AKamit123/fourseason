@@ -24,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
   return (
     <section
       id="home"
-      className="relative pt-32 sm:pt-36 lg:pt-32 pb-12 sm:pb-16 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#FFFDF9] to-[#FAF5EC] text-[#1E1A16]"
+      className="relative pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#FFFDF9] to-[#FAF5EC] text-[#1E1A16]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
