@@ -9,7 +9,6 @@ import {
   ShoppingBag,
   Check,
   ShieldCheck,
-  Award,
   Zap,
   Clock,
   BadgePercent,
@@ -89,14 +88,14 @@ export default function HomePage() {
   ];
 
   const exploreServices = [
-    { title: 'Mandaps', image: '/inventory_v2/hindu-wedding-mandap.jpg', href: '/studio' },
-    { title: 'Stages & LED', image: '/inventory_v2/reception-couple-stage.jpg', href: '/studio' },
-    { title: 'Floral Decor', image: '/inventory_v2/haldi-centerpiece.jpg', href: '/studio' },
-    { title: 'Designer Bars', image: '/inventory_v2/mehendi-bar.jpg', href: '/studio' },
-    { title: 'Photobooths', image: '/inventory_v2/sufi-night-photobooth.jpg', href: '/studio' },
-    { title: 'Entrance Arches', image: '/inventory_v2/nikah-entrance-arch.jpg', href: '/studio' },
-    { title: 'DJ & Special Effects', image: '/inventory_v2/sufi-night-couple-stage.jpg', href: '/packages' },
-    { title: 'Digital Invitations', image: '/reference_assets/luxury_royal_invite_box.jpg', href: '/invitations' },
+    { title: 'Mandaps', tag: 'Ceremony', image: '/inventory_v2/hindu-wedding-mandap.jpg', href: '/studio' },
+    { title: 'Stages & LED', tag: 'Production', image: '/inventory_v2/reception-couple-stage.jpg', href: '/studio' },
+    { title: 'Floral Decor', tag: 'Styling', image: '/inventory_v2/haldi-centerpiece.jpg', href: '/studio' },
+    { title: 'Designer Bars', tag: 'Hospitality', image: '/inventory_v2/mehendi-bar.jpg', href: '/studio' },
+    { title: 'Photobooths', tag: 'Experiences', image: '/inventory_v2/sufi-night-photobooth.jpg', href: '/studio' },
+    { title: 'Entrance Arches', tag: 'Arrivals', image: '/inventory_v2/nikah-entrance-arch.jpg', href: '/studio' },
+    { title: 'DJ & Special Effects', tag: 'Add-ons', image: '/inventory_v2/sufi-night-couple-stage.jpg', href: '/packages' },
+    { title: 'Digital Invitations', tag: 'Live RSVP', image: '/reference_assets/luxury_royal_invite_box.jpg', href: '/invitations' },
   ];
 
   const whyChoose = [
@@ -119,29 +118,29 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-[#1E1A16]">
+    <main className="min-h-screen bg-[#FFFDF9] text-[#1E1A16]">
       <Navbar
         onOpenPlanner={() => setPlannerOpen(true)}
         onOpenRfq={() => handleOpenRfq()}
       />
 
-      {/* 1. Hafla-Style Full-Bleed Hero with AI Visual */}
+      {/* 1. Light & Creative Hero */}
       <HeroSection
         onOpenPlanner={() => setPlannerOpen(true)}
         onExploreStudio={() => router.push('/studio')}
       />
 
-      {/* 2. Trusted By Top Venues & Brands Strip */}
-      <section className="py-10 bg-white border-b border-[#EFEAE1]">
+      {/* 2. Trusted Venues Strip */}
+      <section className="py-10 bg-white border-b border-[#F0E8DA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#8C8375] block mb-6">
+          <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#9A8F7E] block mb-5">
             {isAr ? 'شركاء القاعات والفنادق الفاخرة' : 'TRUSTED AT DUBAI’S PREMIER VENUES'}
           </span>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 items-center">
             {trustedVenues.map((v) => (
               <div
                 key={v}
-                className="py-2 px-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE1] font-serif text-xs font-semibold text-[#474036]"
+                className="py-2.5 px-3 rounded-2xl bg-[#FFFBF4] border border-[#EFE4D0] font-serif text-xs font-semibold text-[#5C5346] hover:border-[#D4B678] transition-colors"
               >
                 {v}
               </div>
@@ -150,63 +149,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. 2-Column Split Event Type Cards (Exact Hafla Corporate + Weddings Layout with AI Images) */}
-      <section className="py-12 bg-white">
+      {/* 3. Creative Dual-Framed Event Type Cards */}
+      <section className="py-14 bg-[#FFFDF9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             <div
               onClick={() => router.push('/studio')}
-              className="group cursor-pointer relative h-72 sm:h-80 rounded-3xl overflow-hidden shadow-lg"
+              className="group cursor-pointer p-2 rounded-[32px] bg-gradient-to-br from-[#F3E5CA] via-white to-[#EFE1C6] shadow-md hover:shadow-xl transition-all"
             >
-              <img
-                src="/ai_home/card_corporate.jpg"
-                alt="Corporate Events & Galas"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FFECE1]">
-                  CORPORATE EVENTS &amp; GALAS
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold">
-                  Effortless event production
-                </h3>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DFBE6F] pt-1">
-                  GET STARTED <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
+              <div className="relative h-72 sm:h-80 rounded-[26px] overflow-hidden">
+                <img
+                  src="/ai_home/card_corporate.jpg"
+                  alt="Corporate Events & Galas"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFF4E0]">
+                    CORPORATE EVENTS &amp; GALAS
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold">
+                    Effortless event production
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5D996] pt-1">
+                    GET STARTED <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
               </div>
             </div>
 
             <div
               onClick={() => router.push('/packages')}
-              className="group cursor-pointer relative h-72 sm:h-80 rounded-3xl overflow-hidden shadow-lg"
+              className="group cursor-pointer p-2 rounded-[32px] bg-gradient-to-br from-[#F6E2D8] via-white to-[#F2E4CC] shadow-md hover:shadow-xl transition-all"
             >
-              <img
-                src="/ai_home/card_weddings.jpg"
-                alt="Weddings & Engagement"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FFECE1]">
-                  WEDDINGS &amp; ENGAGEMENT
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold">
-                  Celebrate Love in Style
-                </h3>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DFBE6F] pt-1">
-                  GET STARTED <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
+              <div className="relative h-72 sm:h-80 rounded-[26px] overflow-hidden">
+                <img
+                  src="/ai_home/card_weddings.jpg"
+                  alt="Weddings & Engagement"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFF4E0]">
+                    WEDDINGS &amp; ENGAGEMENT
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold">
+                    Celebrate Love in Style
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5D996] pt-1">
+                    GET STARTED <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Explore Services (Hafla 8-Tile Visual Grid) */}
-      <section className="py-12 bg-[#FAF8F5] border-t border-[#EFEAE1]">
+      {/* 4. Explore Services (Light Pastel 8-Tile Visual Grid) */}
+      <section className="py-14 bg-gradient-to-b from-[#FAF5EC] to-[#FFFDF9] border-t border-[#EFE5D5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
+          <div className="text-center mb-9">
             <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#B38E36] block">
               EXPLORE SERVICES
             </span>
@@ -215,31 +218,37 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
             {exploreServices.map((srv) => (
               <Link
                 key={srv.title}
                 href={srv.href}
-                className="group relative h-44 rounded-2xl overflow-hidden border border-[#E5D7B8] shadow-sm hover:shadow-xl transition-all"
+                className="group rounded-3xl bg-white p-2 border border-[#ECE0CC] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
-                <img
-                  src={srv.image}
-                  alt={srv.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <span className="absolute bottom-3 left-3.5 right-3.5 font-serif text-sm sm:text-base font-bold text-white flex items-center justify-between">
-                  <span>{srv.title}</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-1 transition-transform" />
-                </span>
+                <div className="relative h-40 rounded-2xl overflow-hidden">
+                  <img
+                    src={srv.image}
+                    alt={srv.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-white/95 text-[9px] font-bold uppercase tracking-wider text-[#8F6E22]">
+                    {srv.tag}
+                  </span>
+                </div>
+                <div className="px-2 py-2.5 flex items-center justify-between">
+                  <span className="font-serif text-sm font-bold text-[#1E1A16] group-hover:text-[#B38E36] transition-colors">
+                    {srv.title}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#B38E36] group-hover:translate-x-0.5 transition-transform" />
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Trending Packages with Direct Add to Cart right on Home Page */}
-      <section className="py-14 bg-white border-t border-[#EFEAE1]">
+      {/* 5. Trending Packages with Quick Add to Cart */}
+      <section className="py-14 bg-white border-t border-[#F0E8DA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
             <div>
@@ -252,7 +261,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/packages"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#B38E36] text-xs font-bold text-[#785E1A] hover:bg-[#B38E36] hover:text-white transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#DFCCA8] bg-[#FFFBF4] text-xs font-bold text-[#8F6E22] hover:bg-[#B38E36] hover:text-white transition-colors self-start sm:self-auto"
             >
               <span>VIEW ALL PACKAGES</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -263,16 +272,16 @@ export default function HomePage() {
             {packages.slice(0, 3).map((pkg) => (
               <div
                 key={pkg.id}
-                className="rounded-3xl bg-[#FAF8F5] border border-[#E5D7B8] hover:border-[#B38E36] overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+                className="rounded-3xl bg-[#FFFDF9] border border-[#EAE0CE] hover:border-[#B38E36] overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative h-52 overflow-hidden bg-[#EAE3D6]">
+                  <div className="relative h-52 overflow-hidden bg-[#F3ECE0]">
                     <img
                       src={pkg.coverImage || '/ai_home/card_weddings.jpg'}
                       alt={pkg.name}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#785E1A]">
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#8F6E22] shadow-xs">
                       {pkg.tag || 'Package'}
                     </span>
                   </div>
@@ -291,7 +300,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => handleQuickAddToCart(pkg)}
-                    className="flex-1 py-2.5 px-4 rounded-xl bg-[#1E1A16] hover:bg-[#B38E36] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                    className="flex-1 py-2.5 px-4 rounded-xl gold-gradient-btn text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm"
                   >
                     {addedPkgId === pkg.id ? (
                       <>
@@ -307,7 +316,7 @@ export default function HomePage() {
                   </button>
                   <Link
                     href="/packages"
-                    className="py-2.5 px-3.5 rounded-xl border border-[#DDD5C7] bg-white hover:border-[#B38E36] text-xs font-bold text-[#785E1A]"
+                    className="py-2.5 px-3.5 rounded-xl border border-[#E5D7BE] bg-white hover:border-[#B38E36] text-xs font-bold text-[#8F6E22]"
                   >
                     Add-ons →
                   </Link>
@@ -318,8 +327,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Why Choose WED IT (Hafla 5-Pillar Strip) */}
-      <section className="py-12 bg-[#FAF8F5] border-t border-[#EFEAE1]">
+      {/* 6. Why Choose WED IT (5 Light Pillars) */}
+      <section className="py-12 bg-[#FAF5EC] border-t border-[#EFE5D5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#B38E36] block">
@@ -336,9 +345,9 @@ export default function HomePage() {
               return (
                 <div
                   key={item.title}
-                  className="p-4 rounded-2xl bg-white border border-[#E8E0D2] flex flex-col items-center gap-2 shadow-xs"
+                  className="p-4 rounded-2xl bg-white border border-[#ECE0CC] flex flex-col items-center gap-2 shadow-xs"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#F6EED8] text-[#B38E36] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-[#FAF1DF] text-[#B38E36] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <span className="text-[11px] font-bold tracking-wider text-[#1E1A16]">
@@ -351,29 +360,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Pre-Footer Dark CTA & Stats Band (Exact Hafla Structure) */}
-      <section className="py-14 bg-[#181411] text-white">
+      {/* 7. Light Champagne Pre-Footer CTA & Stats Band */}
+      <section className="py-14 bg-gradient-to-br from-[#FFF9F0] via-[#FAF1E4] to-[#F7ECE2] border-t border-[#EAE0CE] text-[#1E1A16]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#E6D6BC]">
             <div className="text-center md:text-left">
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+              <p className="font-script text-2xl text-[#B38E36]">Ready When You Are</p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1A16]">
                 Your Event Is Just A Click Away!
               </h2>
-              <p className="text-sm text-white/75 mt-1">
-                From AI ideas to execution, everything you need to celebrate — one platform.
+              <p className="text-sm text-[#5C5346] mt-1">
+                From AI ideas to execution, everything you need to celebrate — one light, seamless platform.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => setPlannerOpen(true)}
-                className="px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg transition-colors"
+                className="px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Plan with Event</span>
               </button>
               <button
                 onClick={() => handleOpenRfq()}
-                className="px-6 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white text-xs sm:text-sm font-bold transition-colors"
+                className="px-6 py-3 rounded-full border border-[#DFCCA8] bg-white hover:border-[#B38E36] text-[#1E1A16] text-xs sm:text-sm font-bold transition-colors shadow-xs"
               >
                 Request Custom Quote
               </button>
@@ -381,21 +391,21 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#DFBE6F]">4,800+</p>
-              <p className="text-xs text-white/75 mt-1">Events Delivered</p>
+            <div className="p-4 rounded-2xl bg-white/80 border border-[#ECE0CC]">
+              <p className="font-serif text-3xl font-bold text-[#B38E36]">4,800+</p>
+              <p className="text-xs text-[#5C5346] mt-1">Events Delivered</p>
             </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#DFBE6F]">4.9★</p>
-              <p className="text-xs text-white/75 mt-1">Average Rating</p>
+            <div className="p-4 rounded-2xl bg-white/80 border border-[#ECE0CC]">
+              <p className="font-serif text-3xl font-bold text-[#B38E36]">4.9★</p>
+              <p className="text-xs text-[#5C5346] mt-1">Average Rating</p>
             </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#DFBE6F]">100%</p>
-              <p className="text-xs text-white/75 mt-1">In-House Decor Stock</p>
+            <div className="p-4 rounded-2xl bg-white/80 border border-[#ECE0CC]">
+              <p className="font-serif text-3xl font-bold text-[#B38E36]">100%</p>
+              <p className="text-xs text-[#5C5346] mt-1">In-House Decor Stock</p>
             </div>
-            <div>
-              <p className="font-serif text-3xl font-bold text-[#DFBE6F]">99%</p>
-              <p className="text-xs text-white/75 mt-1">On-Time Execution</p>
+            <div className="p-4 rounded-2xl bg-white/80 border border-[#ECE0CC]">
+              <p className="font-serif text-3xl font-bold text-[#B38E36]">99%</p>
+              <p className="text-xs text-[#5C5346] mt-1">On-Time Execution</p>
             </div>
           </div>
         </div>
