@@ -190,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {cartOpen && (
-                <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                <div className="fixed top-14 right-4 w-80 max-w-[calc(100vw-2rem)] bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#E8E0D2]">
                     <span className="font-serif font-bold text-sm text-[#1E1A16]">
                       Your Cart ({cartItems.length})
