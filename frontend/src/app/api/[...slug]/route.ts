@@ -376,94 +376,28 @@ export async function POST(req: NextRequest) {
         try {
           const openRouterKey = (process.env.OPENROUTER_API_KEY || '').trim();
           if (openRouterKey) {
-            // 1. Attach up to 4 selected inventory reference photos so AI merges the EXACT chosen items
-            const refSources =
-              selectedItems.length > 0
-                ? selectedItems.slice(0, 4)
-                : Array.isArray(body.itemDetails)
-                ? body.itemDetails.slice(0, 4)
-                : [];
-
-            const refParts: any[] = [];
-            for (const item of refSources) {
-              if (!item?.coverImage || String(item.coverImage).startsWith('http')) continue;
-              const rel = String(item.coverImage).replace(/^\/+/, '').replace(/\//g, path.sep);
-              const filePath = path.join(process.cwd(), 'public', rel);
-              if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-                try {
-                  const buf = fs.readFileSync(filePath);
-                  const ext = path.extname(filePath).toLowerCase();
-                  const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
-                  refParts.push({ type: 'image_url', image_url: { url: `data:${mime};base64,${buf.toString('base64')}` } });
-                } catch {}
-              }
-            }
-
-            if (refParts.length > 0) {
-              const mergeModel = 'google/gemini-2.5-flash-image';
-              const mergePrompt = [
-                'STRICT INVENTORY PRESERVATION: Combine and merge the EXACT physical decor items, colors, arches, stages, signage, centerpieces, and furniture shown in the attached reference photos into ONE cohesive photorealistic event venue photograph.',
-                `Selected Items: ${refSources.map((i: any) => i.name).join(', ')}.`,
-                `Theme: ${body.visualTheme || refSources[0]?.theme || 'Luxury Event'}.`,
-                body.instructions ? `Additional Notes: ${body.instructions}.` : '',
-                'Do NOT replace the attached items with unrelated generic props. Keep their exact design, structure, and color palette.',
-              ]
-                .filter(Boolean)
-                .join('\n');
-
-              const mergeResp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${openRouterKey}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  model: mergeModel,
-                  messages: [{ role: 'user', content: [{ type: 'text', text: mergePrompt }, ...refParts] }],
-                  modalities: ['image', 'text'],
-                }),
-                signal: AbortSignal.timeout(45000),
-              });
-              if (mergeResp.ok) {
-                const mergeJson: any = await mergeResp.json();
-                const msg = mergeJson?.choices?.[0]?.message;
-                const imgUrl =
-                  msg?.images?.[0]?.image_url?.url ||
-                  (Array.isArray(msg?.content)
-                    ? msg.content.find((p: any) => p?.type === 'image_url' && p?.image_url?.url)?.image_url?.url
-                    : undefined);
-                if (typeof imgUrl === 'string' && imgUrl.length > 20) {
-                  resultUrl = imgUrl;
-                  provider = `OpenRouter (${mergeModel} · Exact Item Merge)`;
-                }
-              }
-            }
-
-            // 2. Fallback to /v1/images (black-forest-labs/flux.2-klein-4b) only if no reference images or merge failed
-            if (resultUrl === matchedItem.coverImage) {
-              const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'black-forest-labs/flux.2-klein-4b').trim();
-              const orResp = await fetch('https://openrouter.ai/api/v1/images', {
-                method: 'POST',
-                headers: {
-                  Authorization: `Bearer ${openRouterKey}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                  model: orModel,
-                  prompt,
-                  response_format: 'url',
-                }),
-                signal: AbortSignal.timeout(45000),
-              });
-              if (orResp.ok) {
-                const orJson: any = await orResp.json();
-                const imgUrl =
-                  orJson?.data?.[0]?.url ||
-                  (orJson?.data?.[0]?.b64_json ? `data:image/png;base64,${orJson.data[0].b64_json}` : undefined);
-                if (typeof imgUrl === 'string' && imgUrl.length > 20) {
-                  resultUrl = imgUrl;
-                  provider = `OpenRouter (${orModel})`;
-                }
+            const orModel = (process.env.OPENROUTER_IMAGE_MODEL || 'black-forest-labs/flux.2-klein-4b').trim();
+            const orResp = await fetch('https://openrouter.ai/api/v1/images', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${openRouterKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                model: orModel,
+                prompt,
+                response_format: 'url',
+              }),
+              signal: AbortSignal.timeout(45000),
+            });
+            if (orResp.ok) {
+              const orJson: any = await orResp.json();
+              const imgUrl =
+                orJson?.data?.[0]?.url ||
+                (orJson?.data?.[0]?.b64_json ? `data:image/png;base64,${orJson.data[0].b64_json}` : undefined);
+              if (typeof imgUrl === 'string' && imgUrl.length > 20) {
+                resultUrl = imgUrl;
+                provider = `OpenRouter (${orModel})`;
               }
             }
           }

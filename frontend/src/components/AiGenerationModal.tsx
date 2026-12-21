@@ -81,17 +81,11 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
       if (generationType === 'IMAGE') {
         const res = await api.generateImage({
           itemIds,
-          itemDetails: selectedItems.slice(0, 4).map((i) => ({
-            id: i.id,
-            name: i.name,
-            theme: i.theme,
-            coverImage: i.coverImage,
-          })),
           prompt: itemSummary ? `Luxury wedding setup featuring ${itemSummary}` : undefined,
           instructions,
           visualTheme,
           aspectRatio,
-        } as any);
+        });
         if (res.status === 'COMPLETED' && res.resultUrl) {
           setResultData(res);
           setTaskStatus('COMPLETED');
