@@ -192,22 +192,35 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
 
           {/* Builder / Studio Mode Switcher */}
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => setViewMode(viewMode === 'grid' ? 'builder' : 'grid')}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${
-                viewMode === 'builder'
-                  ? 'bg-[#B38E36] text-white shadow-md font-bold'
-                  : 'bg-white border border-[#E2D8C6] text-[#785E1A] hover:bg-[#FAF5E8] shadow-sm'
-              }`}
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>{viewMode === 'builder' ? (isAr ? 'العودة للكتالوج الكامل' : 'Back to Full Catalog') : (isAr ? 'فتح منشئ التشكيلات' : 'Open Combination Builder')}</span>
-              {cartItems.length > 0 && (
-                <span className="w-5 h-5 rounded-full bg-[#B38E36] text-white text-xs flex items-center justify-center font-bold">
-                  {cartItems.length}
-                </span>
-              )}
-            </button>
+            {viewMode === 'builder' ? (
+              <button
+                onClick={() => setViewMode('grid')}
+                className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-white border border-[#E2D8C6] text-[#785E1A] hover:bg-[#FAF5E8] shadow-sm transition-all"
+              >
+                <span>← {isAr ? 'العودة للكتالوج' : 'Back to Items'}</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => {
+                  setViewMode('builder');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                disabled={cartItems.length === 0}
+                className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
+                  cartItems.length > 0
+                    ? 'gold-gradient-btn text-white shadow-md'
+                    : 'bg-white border border-[#E2D8C6] text-[#785E1A] opacity-60 cursor-not-allowed'
+                }`}
+              >
+                <span>{isAr ? 'التالي: مراجعة التشكيلة' : 'Next: Review Combination'}</span>
+                {cartItems.length > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-white/25 text-white text-[11px] font-bold">
+                    {cartItems.length}
+                  </span>
+                )}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -419,7 +432,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
                     }`}
                   >
                     <Sparkles className="w-4 h-4 text-white" />
-                    <span>Generate 4K AI Render</span>
+                    <span>Next: Generate Final AI</span>
                     <ArrowRight className="w-4 h-4 text-white" />
                   </button>
 
@@ -766,6 +779,50 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+        {/* Sticky Bottom Next-Step Bar (Grid View when 1+ items selected) */}
+        {viewMode === 'grid' && cartItems.length > 0 && (
+          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-3xl bg-white/95 backdrop-blur-md border-2 border-[#B38E36] rounded-2xl p-3 sm:px-5 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex -space-x-2">
+                {cartItems.slice(0, 4).map((it) => (
+                  <img
+                    key={it.id}
+                    src={it.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                    alt={it.name}
+                    className="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm"
+                  />
+                ))}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1E1A16]">
+                  {cartItems.length} item{cartItems.length > 1 ? 's' : ''} selected · AED {cartTotal.toLocaleString()}
+                </p>
+                <p className="text-[10px] text-[#5C5346] truncate">
+                  {cartItems.map((i) => i.name).join(', ')}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+              <button
+                onClick={() => {
+                  setViewMode('builder');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-[#DDD5C7] bg-[#FAF8F5] hover:border-[#B38E36] text-xs font-bold text-[#1E1A16] flex items-center justify-center gap-1.5"
+              >
+                <span>Review</span>
+              </button>
+              <button
+                onClick={() => onTriggerAiGeneration(cartItems)}
+                className="flex-1 sm:flex-none gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5 shadow-md"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Next: Generate AI →</span>
+              </button>
             </div>
           </div>
         )}

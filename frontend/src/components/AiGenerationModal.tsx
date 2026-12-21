@@ -8,6 +8,7 @@ interface AiGenerationModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedItems: any[];
+  autoStart?: boolean;
   onOpenProposalDeck?: (aiImageUrl: string) => void;
 }
 
@@ -15,6 +16,7 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
   isOpen,
   onClose,
   selectedItems,
+  autoStart = true,
   onOpenProposalDeck,
 }) => {
   const [generationType, setGenerationType] = useState<'IMAGE' | 'VIDEO'>('IMAGE');
@@ -50,6 +52,18 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
     }
     return () => clearInterval(timer);
   }, [taskId, taskStatus]);
+
+  useEffect(() => {
+    if (isOpen && autoStart && selectedItems.length > 0 && taskStatus === 'IDLE') {
+      handleStartGeneration();
+    }
+    if (!isOpen) {
+      setTaskStatus('IDLE');
+      setResultData(null);
+      setPollingError(null);
+      setTaskId(null);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
