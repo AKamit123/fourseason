@@ -100,6 +100,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({ onOpenRfq }) =
       const json = JSON.stringify(nextCart);
       sessionStorage.setItem(CART_STORAGE_KEY, json);
       localStorage.setItem(CART_STORAGE_KEY, json);
+      window.dispatchEvent(new Event('fs-cart-updated'));
     }
   };
 

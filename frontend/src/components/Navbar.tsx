@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Sparkles, Shield, FileText } from 'lucide-react';
+import { Sparkles, Shield, FileText, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface NavbarProps {
@@ -19,7 +19,29 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [cartItems, setCartItems] = useState<any[]>([]);
+  const [cartOpen, setCartOpen] = useState(false);
   const { lang, setLang, t } = useLanguage();
+
+  const loadCart = () => {
+    try {
+      const raw = sessionStorage.getItem('fs_package_cart') || localStorage.getItem('fs_package_cart');
+      const parsed = raw ? JSON.parse(raw) : [];
+      setCartItems(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      setCartItems([]);
+    }
+  };
+
+  useEffect(() => {
+    loadCart();
+    window.addEventListener('fs-cart-updated', loadCart);
+    window.addEventListener('storage', loadCart);
+    return () => {
+      window.removeEventListener('fs-cart-updated', loadCart);
+      window.removeEventListener('storage', loadCart);
+    };
+  }, []);
 
   const handleLanguageChange = (nextLang: 'en' | 'ar') => {
     setLang(nextLang);
@@ -149,6 +171,91 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {t('myPlans')}
             </Link>
+
+            {/* Top Cart Button & Dropdown (Hafla-style) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setCartOpen((o) => !o)}
+                className="relative px-2.5 py-1.5 rounded-xl border border-[#E2D8C6] bg-white hover:bg-[#FAF5E8] text-[#1E1A16] flex items-center gap-1.5 text-[11px] font-bold transition-colors shadow-xs"
+                title="View Cart"
+              >
+                <ShoppingBag className="w-3.5 h-3.5 text-[#B38E36]" />
+                <span className="hidden sm:inline">Cart</span>
+                {cartItems.length > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full bg-[#B38E36] text-white text-[10px] font-bold">
+                    {cartItems.length}
+                  </span>
+                )}
+              </button>
+
+              {cartOpen && (
+                <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-[#E8E0D2]">
+                    <span className="font-serif font-bold text-sm text-[#1E1A16]">
+                      Your Cart ({cartItems.length})
+                    </span>
+                    <button
+                      onClick={() => setCartOpen(false)}
+                      className="text-[11px] text-[#786F62] hover:text-[#1E1A16]"
+                    >
+                      Close
+                    </button>
+                  </div>
+
+                  {cartItems.length === 0 ? (
+                    <p className="text-xs text-[#5C5346] py-3 text-center">
+                      Your cart is empty. Add a package below or in Packages!
+                    </p>
+                  ) : (
+                    <>
+                      <div className="space-y-2 max-h-56 overflow-y-auto">
+                        {cartItems.map((c) => (
+                          <div
+                            key={c.id}
+                            className="flex items-center gap-2.5 p-2 rounded-xl bg-[#FAF8F5] border border-[#E8E0D2]"
+                          >
+                            <img
+                              src={c.packageImage || '/ai_home/card_weddings.jpg'}
+                              alt={c.packageName}
+                              className="w-10 h-10 rounded-lg object-cover shrink-0"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-bold text-[#1E1A16] truncate">{c.packageName}</p>
+                              <p className="text-[10px] text-[#8F6E22] font-bold">
+                                AED {Number(c.totalPriceAed || 0).toLocaleString()}
+                              </p>
+                            </div>
+                            <button
+                              onClick={() => {
+                                const next = cartItems.filter((x) => x.id !== c.id);
+                                setCartItems(next);
+                                const json = JSON.stringify(next);
+                                sessionStorage.setItem('fs_package_cart', json);
+                                localStorage.setItem('fs_package_cart', json);
+                                window.dispatchEvent(new Event('fs-cart-updated'));
+                              }}
+                              className="p-1 text-red-500 hover:bg-red-50 rounded-lg"
+                              title="Remove"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                      <Link
+                        href="/packages"
+                        onClick={() => setCartOpen(false)}
+                        className="gold-gradient-btn w-full py-2.5 rounded-xl text-xs font-bold text-white flex items-center justify-center gap-1.5"
+                      >
+                        <span>View Cart &amp; Checkout</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
 
             <Link
               href="/admin"
