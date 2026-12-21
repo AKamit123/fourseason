@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Sparkles, Shield, ShoppingBag, Trash2, ArrowRight, User } from 'lucide-react';
+import { Sparkles, ShoppingBag, Trash2, ArrowRight, User } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface NavbarProps {
@@ -257,15 +257,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               )}
             </div>
-
-            <Link
-              href="/admin"
-              className="p-1.5 sm:p-2 rounded-xl text-[#786F62] hover:text-[#1E1A16] hover:bg-[#F5EFE6] transition-colors border border-[#E8E0D2]"
-              title="Admin Operations Suite"
-              aria-label="Admin Portal"
-            >
-              <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B38E36]" />
-            </Link>
           </div>
         </div>
 
