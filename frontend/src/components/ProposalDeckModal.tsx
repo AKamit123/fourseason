@@ -51,10 +51,17 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
         .join(', ');
       const res = await api.generateImage({
         itemIds: selectedItems.map((i) => i.id),
+        itemDetails: selectedItems.slice(0, 8).map((i) => ({
+          id: i.id,
+          name: i.name,
+          theme: i.theme,
+          category: i.category?.name || (typeof i.category === 'string' ? i.category : ''),
+          coverImage: i.coverImage,
+        })),
         prompt: `Luxury wedding & event setup featuring ${itemSummary}`,
         visualTheme: primaryTheme,
         aspectRatio: '16:9',
-      });
+      } as any);
       if (res?.resultUrl) {
         setAiImageUrl(res.resultUrl);
       }
@@ -64,6 +71,48 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
       setGeneratingAi(false);
     }
   };
+
+  const getPlacementLabel = (item: any) => {
+    const cat = String(item?.category?.name || item?.category || '').toLowerCase();
+    const nm = String(item?.name || '').toLowerCase();
+    if (cat.includes('entrance') || cat.includes('welcome') || nm.includes('arch') || nm.includes('entrance')) {
+      return 'Front Entrance & Central Aisle';
+    }
+    if (cat.includes('stage') || nm.includes('stage') || nm.includes('backdrop') || nm.includes('led')) {
+      return 'Back Center Main Stage';
+    }
+    if (cat.includes('mandap') || cat.includes('swing') || cat.includes('jhoola') || nm.includes('mandap')) {
+      return 'Center Ceremonial Platform';
+    }
+    if (cat.includes('bar') || cat.includes('photobooth') || nm.includes('bar') || nm.includes('photobooth')) {
+      return 'Side Perimeter Activation Zone';
+    }
+    if (cat.includes('lounge') || cat.includes('furniture') || cat.includes('seating')) {
+      return 'Symmetrical Mid-Ground Seating';
+    }
+    return 'Curated Venue Focal Zone';
+  };
+
+  const setupDateLabel = (() => {
+    try {
+      const d = new Date(eventDate);
+      if (!isNaN(d.getTime())) {
+        d.setDate(d.getDate() - 1);
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+    } catch {}
+    return 'Day Before Event';
+  })();
+
+  const eventDateLabel = (() => {
+    try {
+      const d = new Date(eventDate);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      }
+    } catch {}
+    return eventDate;
+  })();
 
   const handlePrintPdf = () => {
     window.print();
@@ -316,15 +365,17 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="rounded-2xl overflow-hidden border-2 border-[#DFC0AE] shadow-xl bg-[#4E1E14] relative">
-                    <img
-                      src={displayVisual}
-                      alt="AI Concept Render"
-                      className="w-full h-64 sm:h-80 object-cover"
-                    />
+                  <div className="rounded-2xl overflow-hidden border-2 border-[#DFC0AE] shadow-xl bg-[#1A0D09] relative">
+                    <div className="aspect-video w-full bg-[#1A0D09]">
+                      <img
+                        src={displayVisual}
+                        alt="AI Concept Render"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
                     <div className="px-4 py-2 bg-[#4E1E14] text-[#FFF7F1] text-[11px] flex items-center justify-between">
                       <span className="font-semibold">
-                        {aiImageUrl ? 'AI-Generated Concept Render' : 'Primary Concept Preview'}
+                        {aiImageUrl ? 'AI-Generated Full-Venue Render (16:9)' : 'Primary Concept Preview'}
                       </span>
                       <span className="text-[#E8C5B3]">{selectedItems.length} Selected Assets</span>
                     </div>
@@ -399,45 +450,154 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
             </div>
           </div>
 
-          {/* SLIDE 5: SELECTED ELEMENTS GALLERY (Ajman Page 10 style) */}
+          {/* SLIDES 5..N: INDIVIDUAL ELEMENT SPECIFICATION SLIDES (Ajman Page 18 style) */}
+          {selectedItems.map((it, idx) => {
+            const unitPrice = Number(it.price || it.clientPriceAed || 0);
+            const qty = Number(it.quantity || 1);
+            const slideNo = 5 + idx;
+            return (
+              <div
+                key={it.id}
+                className="proposal-slide relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-[#FFF7F1] text-[#4E1E14] flex flex-col justify-between"
+              >
+                <div className="h-2.5 w-full bg-[#B56F4F]" />
+
+                <div className="flex-1 px-10 sm:px-14 py-7 flex flex-col justify-between">
+                  <div>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4E1E14] mb-4">
+                      {it.name}
+                    </h2>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-4">
+                      {/* Left: Large Item Visual */}
+                      <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#DFC0AE] bg-[#1A0D09] h-56 sm:h-72">
+                        <img
+                          src={it.coverImage || '/reference_assets/hero_mandap_red.jpg'}
+                          alt={it.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+
+                      {/* Right: Technical Specification Card */}
+                      <div className="lg:col-span-5 rounded-xl border border-[#DFC0AE] bg-white p-4 flex flex-col justify-between">
+                        <div>
+                          <div className="text-xs font-bold uppercase tracking-wider text-[#7C3F28] pb-2 mb-3 border-b border-[#EEDBD0]">
+                            Technical Specification
+                          </div>
+                          <table className="w-full text-xs text-left border-collapse">
+                            <tbody>
+                              <tr className="border-b border-[#F3E6DD]">
+                                <td className="py-2 font-bold text-[#7C3F28]">Category</td>
+                                <td className="py-2 text-right font-medium">{it.category?.name || 'Atelier Decor'}</td>
+                              </tr>
+                              <tr className="border-b border-[#F3E6DD]">
+                                <td className="py-2 font-bold text-[#7C3F28]">Theme</td>
+                                <td className="py-2 text-right font-medium">{it.theme || primaryTheme}</td>
+                              </tr>
+                              <tr className="border-b border-[#F3E6DD]">
+                                <td className="py-2 font-bold text-[#7C3F28]">Placement Zone</td>
+                                <td className="py-2 text-right font-medium">{getPlacementLabel(it)}</td>
+                              </tr>
+                              <tr className="border-b border-[#F3E6DD]">
+                                <td className="py-2 font-bold text-[#7C3F28]">Quantity</td>
+                                <td className="py-2 text-right font-medium">{qty} No.</td>
+                              </tr>
+                              <tr className="border-b border-[#F3E6DD]">
+                                <td className="py-2 font-bold text-[#7C3F28]">Unit Rate</td>
+                                <td className="py-2 text-right font-medium">AED {unitPrice.toLocaleString()}</td>
+                              </tr>
+                              <tr>
+                                <td className="py-2 font-bold text-[#4E1E14]">Line Total</td>
+                                <td className="py-2 text-right font-bold text-[#B56F4F]">
+                                  AED {(unitPrice * qty).toLocaleString()}
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+                        <div className="mt-3 pt-2 border-t border-[#EEDBD0] text-[10px] text-[#7C3F28]">
+                          In-house inventory owned &amp; installed by Four Seasons Events Organizers
+                        </div>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-1 text-xs sm:text-sm text-[#4E1E14]">
+                      <li>• Positioned at: {getPlacementLabel(it)} for optimal guest flow and visual symmetry</li>
+                      <li>• Custom-finished to harmonize with the {primaryTheme} palette at {venueName}</li>
+                      <li>• Full rigging, transport, on-site installation, and post-event dismantling included</li>
+                    </ul>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] text-[#B56F4F] pt-3 border-t border-[#EEDBD0]">
+                    <span>Four Seasons Events Organizers &nbsp;|&nbsp; {eventTitle}</span>
+                    <span>{slideNo}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          {/* PROPOSED SCHEDULE SLIDE (Ajman Page 19 style) */}
           <div className="proposal-slide relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-[#FFF7F1] text-[#4E1E14] flex flex-col justify-between">
             <div className="h-2.5 w-full bg-[#B56F4F]" />
 
             <div className="flex-1 px-10 sm:px-14 py-8 flex flex-col justify-between">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4E1E14] mb-4">
-                  Selected decor &amp; visual showcase
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4E1E14] mb-6">
+                  Proposed schedule
                 </h2>
 
-                <div className="p-3 rounded-xl border border-[#DFC0AE] bg-white mb-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {selectedItems.slice(0, 3).map((it) => (
-                      <div key={it.id} className="rounded-lg overflow-hidden border border-[#EEDBD0] bg-[#FFF7F1]">
-                        <img
-                          src={it.coverImage || '/reference_assets/hero_mandap_red.jpg'}
-                          alt={it.name}
-                          className="w-full h-40 object-cover"
-                        />
-                        <div className="p-2.5">
-                          <p className="text-xs font-bold text-[#4E1E14] truncate">{it.name}</p>
-                          <p className="text-[10px] text-[#7C3F28]">{it.category?.name || 'Atelier'}</p>
-                        </div>
-                      </div>
-                    ))}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+                  <div className="rounded-xl bg-[#FFECE1] border border-[#DFC0AE] p-5 space-y-2 min-h-[210px]">
+                    <span className="text-sm font-bold text-[#7C3F28] block">Setup day</span>
+                    <span className="text-base font-bold text-[#B56F4F] block">{setupDateLabel}</span>
+                    <p className="text-xs sm:text-sm text-[#4E1E14]/90 leading-relaxed pt-1">
+                      All installation, rigging, screens, stage, seating, floral styling, and technical checks.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[#FFECE1] border border-[#DFC0AE] p-5 space-y-2 min-h-[210px]">
+                    <span className="text-sm font-bold text-[#7C3F28] block">Event day</span>
+                    <span className="text-base font-bold text-[#B56F4F] block">{eventDateLabel}</span>
+                    <p className="text-xs sm:text-sm text-[#4E1E14]/90 leading-relaxed pt-1">
+                      Ceremony, lighting cues, floral touch-ups, hospitality coordination, and full production support.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[#FFECE1] border border-[#DFC0AE] p-5 space-y-2 min-h-[210px]">
+                    <span className="text-sm font-bold text-[#7C3F28] block">Dismantling and handover</span>
+                    <span className="text-base font-bold text-[#B56F4F] block">After the event</span>
+                    <p className="text-xs sm:text-sm text-[#4E1E14]/90 leading-relaxed pt-1">
+                      Careful removal of all structures and equipment followed by clean venue handover.
+                    </p>
                   </div>
                 </div>
 
-                <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E1E14]">
-                  <li>• All featured installations are owned in-house by Four Seasons Events Organizers</li>
-                  <li>• Custom floral palette and lighting temperature tailored to {venueName}</li>
-                  <li>• Full technical rigging, cabling, and venue safety compliance included</li>
-                </ul>
+                <p className="text-xs sm:text-sm text-[#7C3F28]">
+                  Venue access for preparation is coordinated with {venueName} prior to event day.
+                </p>
               </div>
 
               <div className="flex items-center justify-between text-[11px] text-[#B56F4F] pt-3 border-t border-[#EEDBD0]">
                 <span>Four Seasons Events Organizers &nbsp;|&nbsp; {eventTitle}</span>
-                <span>5</span>
+                <span>{5 + selectedItems.length}</span>
               </div>
+            </div>
+          </div>
+
+          {/* FINAL SLIDE: THANK YOU (Ajman Page 20 style) */}
+          <div className="proposal-slide relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-[#4E1E14] text-white flex flex-col justify-center p-10 sm:p-16">
+            <div className="max-w-xl space-y-3">
+              <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white">
+                Thank you
+              </h2>
+              <p className="text-base sm:text-lg text-[#E8C5B3]">
+                Four Seasons Events Organizers &nbsp;|&nbsp; Dubai, UAE
+              </p>
+              <p className="text-xs sm:text-sm text-white/85 pt-1">
+                4seasonsent.com
+              </p>
             </div>
           </div>
         </div>
