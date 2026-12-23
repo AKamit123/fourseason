@@ -29,6 +29,8 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
   const [eventDate, setEventDate] = useState('2027-01-05');
   const [aiImageUrl, setAiImageUrl] = useState<string | null>(initialAiImageUrl || null);
   const [generatingAi, setGeneratingAi] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [pdfProgress, setPdfProgress] = useState('');
 
   useEffect(() => {
     if (initialAiImageUrl) setAiImageUrl(initialAiImageUrl);
@@ -114,8 +116,81 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
     return eventDate;
   })();
 
-  const handlePrintPdf = () => {
-    window.print();
+  const handleDownloadPdf = async () => {
+    const deckEl = document.getElementById('proposal-print-deck');
+    if (!deckEl || downloadingPdf) return;
+    setDownloadingPdf(true);
+    setPdfProgress('Preparing slides...');
+
+    try {
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
+
+      // Wait for all images inside the deck to finish loading
+      const imgs = Array.from(deckEl.querySelectorAll('img'));
+      await Promise.all(
+        imgs.map((img) => {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise<void>((resolve) => {
+            const done = () => resolve();
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+            setTimeout(done, 4000);
+          });
+        })
+      );
+
+      const slides = Array.from(deckEl.querySelectorAll<HTMLElement>('.proposal-slide'));
+      if (slides.length === 0) return;
+
+      // Exact 16:9 widescreen PDF (960pt x 540pt = 13.333in x 7.5in)
+      const pdf = new jsPDF({
+        orientation: 'landscape',
+        unit: 'pt',
+        format: [960, 540],
+        compress: true,
+      });
+
+      for (let i = 0; i < slides.length; i++) {
+        setPdfProgress(`Rendering ${i + 1}/${slides.length}...`);
+        const slide = slides[i];
+        const canvas = await html2canvas(slide, {
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: null,
+          logging: false,
+          windowWidth: 1280,
+          onclone: (clonedDoc) => {
+            const clonedSlides = clonedDoc.querySelectorAll<HTMLElement>('.proposal-slide');
+            const target = clonedSlides[i];
+            if (target) {
+              target.style.borderRadius = '0px';
+              target.style.width = '1280px';
+              target.style.height = '720px';
+              target.style.maxWidth = 'none';
+            }
+          },
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.94);
+        if (i > 0) pdf.addPage([960, 540], 'landscape');
+        pdf.addImage(imgData, 'JPEG', 0, 0, 960, 540, undefined, 'FAST');
+      }
+
+      const safeTitle = (eventTitle || 'Four-Seasons-Proposal')
+        .replace(/[^a-z0-9]+/gi, '-')
+        .replace(/^-+|-+$/g, '');
+      pdf.save(`${safeTitle || 'Four-Seasons-Proposal'}.pdf`);
+    } catch (err) {
+      console.error('Direct PDF generation failed, falling back to print:', err);
+      window.print();
+    } finally {
+      setDownloadingPdf(false);
+      setPdfProgress('');
+    }
   };
 
   const displayVisual =
@@ -221,11 +296,16 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
             </button>
 
             <button
-              onClick={handlePrintPdf}
-              className="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shadow-md"
+              onClick={handleDownloadPdf}
+              disabled={downloadingPdf}
+              className="gold-gradient-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shadow-md disabled:opacity-70"
             >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Download Proposal PDF</span>
+              {downloadingPdf ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Printer className="w-3.5 h-3.5" />
+              )}
+              <span>{downloadingPdf ? (pdfProgress || 'Generating PDF...') : 'Download Proposal PDF'}</span>
             </button>
 
             <button
@@ -370,6 +450,7 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
                       <img
                         src={displayVisual}
                         alt="AI Concept Render"
+                        crossOrigin={displayVisual.startsWith('http') ? 'anonymous' : undefined}
                         className="w-full h-full object-contain"
                       />
                     </div>
@@ -474,6 +555,7 @@ export const ProposalDeckModal: React.FC<ProposalDeckModalProps> = ({
                         <img
                           src={it.coverImage || '/reference_assets/hero_mandap_red.jpg'}
                           alt={it.name}
+                          crossOrigin={String(it.coverImage || '').startsWith('http') ? 'anonymous' : undefined}
                           className="w-full h-full object-cover"
                         />
                       </div>
