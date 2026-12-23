@@ -316,11 +316,11 @@ export const AiGenerationModal: React.FC<AiGenerationModalProps> = ({
           ) : taskStatus === 'COMPLETED' && resultData ? (
             /* Completed Result Preview */
             <div className="space-y-6 animate-fade-in">
-              <div className="relative h-72 sm:h-96 rounded-2xl overflow-hidden border border-fs-gold/40 shadow-2xl bg-black">
+              <div className="relative aspect-video rounded-2xl overflow-hidden border border-fs-gold/40 shadow-2xl bg-[#120F0D]">
                 <img
                   src={resultData.resultUrl || '/reference_assets/hero_mandap_red.jpg'}
                   alt="AI Generated Concept"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   onError={(e) => {
                     const fallback = resultData.fallbackUrl || '/reference_assets/hero_mandap_red.jpg';
                     if (e.currentTarget.src !== fallback) {

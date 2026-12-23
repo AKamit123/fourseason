@@ -430,12 +430,12 @@ export async function POST(req: NextRequest) {
               const mergeModel = 'google/gemini-2.5-flash-image';
               const mergePrompt = [
                 'ARCHITECTURAL FULL-VENUE LAYOUT & STRICT INVENTORY PRESERVATION:',
-                'Render ONE cohesive, photorealistic, elevated wide-angle 3/4 bird’s-eye overview photograph of the ENTIRE luxury event venue — showing the full layout from the front entrance all the way to the back main stage (NOT a tight close-up crop).',
-                'Place EVERY selected inventory item from the attached reference photos into its PROPER architectural zone:',
+                'Generate a 16:9 WIDE HORIZONTAL LANDSCAPE (width wider than height) elevated 3/4 bird’s-eye overview photograph of the ENTIRE luxury event venue — showing the full layout from the front entrance arch all the way to the back main stage AND both left and right side perimeter zones (NOT a portrait crop or close-up).',
+                'Place EVERY selected inventory item from the attached reference photos into its PROPER architectural zone and make sure ALL of them are clearly visible:',
                 ...mappedDescriptions,
                 `Visual Theme: ${body.visualTheme || refSources[0]?.theme || 'Luxury Event'}.`,
                 body.instructions ? `Additional Notes: ${body.instructions}.` : '',
-                'Keep the EXACT physical structure, design, floral style, and color palette of each attached reference item. Ensure balanced symmetrical spacing, clear central walkway, warm architectural lighting, and 8k editorial photography quality.',
+                'Keep the EXACT physical structure, design, floral style, and color palette of each attached reference item. Ensure balanced symmetrical spacing, clear central walkway, visible side booths/bars/photobooths, warm architectural lighting, and 8k editorial photography quality.',
               ]
                 .filter(Boolean)
                 .join('\n');
@@ -450,6 +450,7 @@ export async function POST(req: NextRequest) {
                   model: mergeModel,
                   messages: [{ role: 'user', content: [{ type: 'text', text: mergePrompt }, ...refParts] }],
                   modalities: ['image', 'text'],
+                  image_config: { aspect_ratio: body.aspectRatio || '16:9' },
                 }),
                 signal: AbortSignal.timeout(45000),
               });
