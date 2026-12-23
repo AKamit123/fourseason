@@ -56,12 +56,40 @@ export class OpenRouterProvider {
     let imgUrl: string | undefined;
     let referenceImagesAttached = 0;
 
-    // 1. Collect up to 4 selected reference photos first so we preserve EXACT inventory items
+    // 1. Collect up to 6 selected reference photos with explicit spatial venue placement zones
+    const getPlacementZone = (item: { name: string; category?: string }) => {
+      const cat = String(item.category || '').toLowerCase();
+      const nm = String(item.name || '').toLowerCase();
+      if (cat.includes('entrance') || cat.includes('welcome') || nm.includes('arch') || nm.includes('entrance') || nm.includes('welcome') || nm.includes('walkway')) {
+        return 'FRONT FOREGROUND ENTRANCE & CENTRAL AISLE leading into the venue';
+      }
+      if (cat.includes('stage') || nm.includes('stage') || nm.includes('backdrop') || nm.includes('led')) {
+        return 'FAR BACK CENTER MAIN STAGE elevated with architectural lighting';
+      }
+      if (cat.includes('mandap') || cat.includes('swing') || cat.includes('jhoola') || nm.includes('mandap') || nm.includes('jhoola') || nm.includes('swing')) {
+        return 'CENTER FOCAL PLATFORM along the main central aisle';
+      }
+      if (cat.includes('bar') || cat.includes('photobooth') || nm.includes('bar') || nm.includes('photobooth') || nm.includes('booth')) {
+        return 'LEFT OR RIGHT SIDE PERIMETER ZONE facing inward toward the central aisle';
+      }
+      if (cat.includes('lounge') || cat.includes('furniture') || cat.includes('seating') || cat.includes('table') || nm.includes('sofa') || nm.includes('chair') || nm.includes('table')) {
+        return 'SYMMETRICAL MID-GROUND SEATING & LOUNGE ZONES flanking the central aisle';
+      }
+      if (cat.includes('floral') || nm.includes('centerpiece') || nm.includes('floral')) {
+        return 'CENTERPIECE TABLES, AISLE BORDERS & FOCAL ACCENTS throughout the venue';
+      }
+      return 'PROPER ARCHITECTURAL EVENT ZONE integrated cleanly into the venue layout';
+    };
+
     const contentParts: any[] = [];
-    const refItems = (payload.itemDetails || []).slice(0, 4);
+    const mappedDescriptions: string[] = [];
+    const refItems = (payload.itemDetails || []).slice(0, 6);
     for (const item of refItems) {
       const localPath = this.resolveLocalAssetPath(item.coverImage);
-      if (!localPath) continue;
+      if (!localPath) {
+        mappedDescriptions.push(`- ${item.name}: place at ${getPlacementZone(item)}`);
+        continue;
+      }
       try {
         const buf = fs.readFileSync(localPath);
         const ext = path.extname(localPath).toLowerCase();
@@ -70,19 +98,23 @@ export class OpenRouterProvider {
           type: 'image_url',
           image_url: { url: `data:${mime};base64,${buf.toString('base64')}` },
         });
+        mappedDescriptions.push(`- [Reference Image ${contentParts.length}] ${item.name}: place at ${getPlacementZone(item)}`);
       } catch (e: any) {
         this.logger.warn(`Could not read reference image ${localPath}: ${e.message}`);
+        mappedDescriptions.push(`- ${item.name}: place at ${getPlacementZone(item)}`);
       }
     }
     referenceImagesAttached = contentParts.length;
 
     if (referenceImagesAttached > 0) {
       const mergePrompt = [
-        'STRICT INVENTORY PRESERVATION: Combine and merge the EXACT physical decor items, colors, arches, stages, signage, centerpieces, and furniture shown in the attached reference photos into ONE cohesive photorealistic event venue photograph.',
-        itemsDesc || payload.prompt,
+        'ARCHITECTURAL FULL-VENUE LAYOUT & STRICT INVENTORY PRESERVATION:',
+        'Render ONE cohesive, photorealistic, elevated wide-angle 3/4 bird’s-eye overview photograph of the ENTIRE luxury event venue — showing the full layout from the front entrance all the way to the back main stage (NOT a tight close-up crop).',
+        'Place EVERY selected inventory item from the attached reference photos into its PROPER architectural zone:',
+        ...mappedDescriptions,
         `Visual Theme: ${payload.visualTheme || 'Luxury Event'}.`,
         payload.instructions ? `Special Styling Instructions: ${payload.instructions}` : '',
-        'Do NOT replace the attached items with unrelated generic props. Preserve their exact design, structure, and color palette.',
+        'Keep the EXACT physical structure, design, floral style, and color palette of each attached reference item. Ensure balanced symmetrical spacing, clear central walkway, warm architectural lighting, and 8k editorial photography quality.',
       ]
         .filter(Boolean)
         .join('\n');

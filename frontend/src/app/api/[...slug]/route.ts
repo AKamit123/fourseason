@@ -376,17 +376,41 @@ export async function POST(req: NextRequest) {
         try {
           const openRouterKey = (process.env.OPENROUTER_API_KEY || '').trim();
           if (openRouterKey) {
-            // 1. Attach up to 4 selected inventory reference photos so AI merges the EXACT chosen items
-            const refSources =
-              selectedItems.length > 0
-                ? selectedItems.slice(0, 4)
-                : Array.isArray(body.itemDetails)
-                ? body.itemDetails.slice(0, 4)
-                : [];
+            // 1. Attach up to 6 selected inventory reference photos with explicit spatial placement zones
+            const detailList = Array.isArray(body.itemDetails) && body.itemDetails.length > 0 ? body.itemDetails : selectedItems;
+            const refSources = detailList.slice(0, 6);
+
+            const getPlacementZone = (item: any) => {
+              const cat = String(item?.category?.name || item?.category || '').toLowerCase();
+              const nm = String(item?.name || '').toLowerCase();
+              if (cat.includes('entrance') || cat.includes('welcome') || nm.includes('arch') || nm.includes('entrance') || nm.includes('welcome') || nm.includes('walkway')) {
+                return 'FRONT FOREGROUND ENTRANCE & CENTRAL AISLE leading into the venue';
+              }
+              if (cat.includes('stage') || nm.includes('stage') || nm.includes('backdrop') || nm.includes('led')) {
+                return 'FAR BACK CENTER MAIN STAGE elevated with architectural lighting';
+              }
+              if (cat.includes('mandap') || cat.includes('swing') || cat.includes('jhoola') || nm.includes('mandap') || nm.includes('jhoola') || nm.includes('swing')) {
+                return 'CENTER FOCAL PLATFORM along the main central aisle';
+              }
+              if (cat.includes('bar') || cat.includes('photobooth') || nm.includes('bar') || nm.includes('photobooth') || nm.includes('booth')) {
+                return 'LEFT OR RIGHT SIDE PERIMETER ZONE facing inward toward the central aisle';
+              }
+              if (cat.includes('lounge') || cat.includes('furniture') || cat.includes('seating') || cat.includes('table') || nm.includes('sofa') || nm.includes('chair') || nm.includes('table')) {
+                return 'SYMMETRICAL MID-GROUND SEATING & LOUNGE ZONES flanking the central aisle';
+              }
+              if (cat.includes('floral') || nm.includes('centerpiece') || nm.includes('floral')) {
+                return 'CENTERPIECE TABLES, AISLE BORDERS & FOCAL ACCENTS throughout the venue';
+              }
+              return 'PROPER ARCHITECTURAL EVENT ZONE integrated cleanly into the venue layout';
+            };
 
             const refParts: any[] = [];
+            const mappedDescriptions: string[] = [];
             for (const item of refSources) {
-              if (!item?.coverImage || String(item.coverImage).startsWith('http')) continue;
+              if (!item?.coverImage || String(item.coverImage).startsWith('http')) {
+                mappedDescriptions.push(`- ${item?.name || 'Decor Item'}: place at ${getPlacementZone(item)}`);
+                continue;
+              }
               const rel = String(item.coverImage).replace(/^\/+/, '').replace(/\//g, path.sep);
               const filePath = path.join(process.cwd(), 'public', rel);
               if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
@@ -395,18 +419,23 @@ export async function POST(req: NextRequest) {
                   const ext = path.extname(filePath).toLowerCase();
                   const mime = ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
                   refParts.push({ type: 'image_url', image_url: { url: `data:${mime};base64,${buf.toString('base64')}` } });
+                  mappedDescriptions.push(`- [Reference Image ${refParts.length}] ${item.name}: place at ${getPlacementZone(item)}`);
                 } catch {}
+              } else {
+                mappedDescriptions.push(`- ${item?.name || 'Decor Item'}: place at ${getPlacementZone(item)}`);
               }
             }
 
             if (refParts.length > 0) {
               const mergeModel = 'google/gemini-2.5-flash-image';
               const mergePrompt = [
-                'STRICT INVENTORY PRESERVATION: Combine and merge the EXACT physical decor items, colors, arches, stages, signage, centerpieces, and furniture shown in the attached reference photos into ONE cohesive photorealistic event venue photograph.',
-                `Selected Items: ${refSources.map((i: any) => i.name).join(', ')}.`,
-                `Theme: ${body.visualTheme || refSources[0]?.theme || 'Luxury Event'}.`,
+                'ARCHITECTURAL FULL-VENUE LAYOUT & STRICT INVENTORY PRESERVATION:',
+                'Render ONE cohesive, photorealistic, elevated wide-angle 3/4 bird’s-eye overview photograph of the ENTIRE luxury event venue — showing the full layout from the front entrance all the way to the back main stage (NOT a tight close-up crop).',
+                'Place EVERY selected inventory item from the attached reference photos into its PROPER architectural zone:',
+                ...mappedDescriptions,
+                `Visual Theme: ${body.visualTheme || refSources[0]?.theme || 'Luxury Event'}.`,
                 body.instructions ? `Additional Notes: ${body.instructions}.` : '',
-                'Do NOT replace the attached items with unrelated generic props. Keep their exact design, structure, and color palette.',
+                'Keep the EXACT physical structure, design, floral style, and color palette of each attached reference item. Ensure balanced symmetrical spacing, clear central walkway, warm architectural lighting, and 8k editorial photography quality.',
               ]
                 .filter(Boolean)
                 .join('\n');
