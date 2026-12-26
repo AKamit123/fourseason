@@ -1,4 +1,4 @@
-# Four Seasons — AI-Powered Luxury Inventory, Creative Generation & Invitation Management Platform
+# WedIT — AI-Powered Luxury Inventory, Creative Generation & Invitation Management Platform
 
 An enterprise-grade luxury celebration & wedding atelier web platform featuring an asynchronous AI concept generator, dynamic rental inventory studio, digital invitation builder with live WhatsApp dispatch, transactional zero-double-booking engine, and admin operations dashboard.
 
