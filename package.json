@@ -1,0 +1,15 @@
+{
+  "name": "fourseason-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "build": "node build-vercel.js",
+    "start": "npm run start --prefix frontend"
+  },
+  "dependencies": {
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

@@ -1,0 +1,957 @@
+-- MariaDB dump 10.19  Distrib 10.4.28-MariaDB, for Win64 (AMD64)
+--
+-- Host: localhost    Database: fourseasons_db
+-- ------------------------------------------------------
+-- Server version	10.4.28-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `activity_logs`
+--
+
+DROP TABLE IF EXISTS `activity_logs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `activity_logs` (
+  `id` varchar(191) NOT NULL,
+  `userId` varchar(191) DEFAULT NULL,
+  `action` varchar(191) NOT NULL,
+  `module` varchar(191) NOT NULL,
+  `entityId` varchar(191) DEFAULT NULL,
+  `ipAddress` varchar(191) DEFAULT NULL,
+  `userAgent` varchar(191) DEFAULT NULL,
+  `metadata` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`metadata`)),
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`),
+  KEY `activity_logs_userId_idx` (`userId`),
+  KEY `activity_logs_module_idx` (`module`),
+  CONSTRAINT `activity_logs_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `activity_logs`
+--
+
+LOCK TABLES `activity_logs` WRITE;
+/*!40000 ALTER TABLE `activity_logs` DISABLE KEYS */;
+INSERT INTO `activity_logs` VALUES ('6dec4c81-61a3-4306-843d-97710171f4bd','0611b457-39b4-4fa8-94b2-a4d48e6c65ec','USER_LOGIN','AUTH',NULL,NULL,NULL,'{\"email\":\"admin@fourseasons.ae\",\"role\":\"admin\"}','2026-11-23 17:23:48.770'),('93db4127-c707-4b9b-9c24-2b61fdd8b7d8','0611b457-39b4-4fa8-94b2-a4d48e6c65ec','USER_LOGIN','AUTH',NULL,NULL,NULL,'{\"email\":\"admin@fourseasons.ae\",\"role\":\"admin\"}','2026-11-24 17:57:03.789'),('aabbd06f-a199-45dd-9a2a-d62077ae6808','0611b457-39b4-4fa8-94b2-a4d48e6c65ec','USER_LOGIN','AUTH',NULL,NULL,NULL,'{\"email\":\"admin@fourseasons.ae\",\"role\":\"admin\"}','2026-11-23 18:08:35.795'),('b2293507-89aa-464f-9762-06b5c73406b7','0611b457-39b4-4fa8-94b2-a4d48e6c65ec','USER_LOGIN','AUTH',NULL,NULL,NULL,'{\"email\":\"admin@fourseasons.ae\",\"role\":\"admin\"}','2026-11-23 17:51:30.305'),('d62481f3-361f-4a70-bf2c-0d6df0d29a4a','0611b457-39b4-4fa8-94b2-a4d48e6c65ec','USER_LOGIN','AUTH',NULL,NULL,NULL,'{\"email\":\"admin@fourseasons.ae\",\"role\":\"admin\"}','2026-11-23 18:08:13.666'),('f60b4730-7110-4f10-b40c-d2bc2e6e1c2a','0611b457-39b4-4fa8-94b2-a4d48e6c65ec','USER_LOGIN','AUTH',NULL,NULL,NULL,'{\"email\":\"admin@fourseasons.ae\",\"role\":\"admin\"}','2026-11-23 17:21:42.757');
+/*!40000 ALTER TABLE `activity_logs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ai_generation_history`
+--
+
+DROP TABLE IF EXISTS `ai_generation_history`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `ai_generation_history` (
+  `id` varchar(191) NOT NULL,
+  `generationId` varchar(191) NOT NULL,
+  `variationIndex` int(11) NOT NULL DEFAULT 1,
+  `imageUrl` text DEFAULT NULL,
+  `videoUrl` text DEFAULT NULL,
+  `promptUsed` text DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`),
+  KEY `ai_generation_history_generationId_idx` (`generationId`),
+  CONSTRAINT `ai_generation_history_generationId_fkey` FOREIGN KEY (`generationId`) REFERENCES `ai_generations` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ai_generation_history`
+--
+
+LOCK TABLES `ai_generation_history` WRITE;
+/*!40000 ALTER TABLE `ai_generation_history` DISABLE KEYS */;
+INSERT INTO `ai_generation_history` VALUES ('46675053-51c1-4381-8e45-19eff96ca0c6','c06a5cbc-3acf-4db2-8c56-63ddc114039b',1,'/reference_assets/hero_pastel.jpg',NULL,'Grand Royal Dubai Ballroom with 7.3m wave stage and Versace gold bar','2026-11-23 17:23:48.635'),('5b374ba7-d7ed-4d5b-a3ac-3f4f442faf56','68b89e97-b68c-4ab4-b163-7932d50b789c',1,'/reference_assets/hero_pastel.jpg',NULL,'Grand Royal Dubai Ballroom with 7.3m wave stage and Versace gold bar','2026-11-23 17:21:42.569'),('a110405e-713a-4ec6-ba76-a15395887621','51a91b92-049a-464c-80eb-f990a05e17e8',1,'/reference_assets/slide_neon.jpg',NULL,'Luxury wedding celebration setup featuring Architectural Uplighting & Pin-Spot Package, Gold Phoenix & Chiavari Chairs Set, Red Rose Grand Centrepieces, Cold Sparkular Indoor Pyro Machines in Red Bloom theme, photorealistic 8k, architectural lighting, masterpiece','2026-11-24 18:13:04.190'),('bc9234da-15ba-4281-abe7-39a8a0587a8f','d48a34ac-a189-4a36-af4f-ca7faeb4d454',1,'/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg',NULL,'Luxury Dubai wedding celebration setup featuring Gold Phoenix & Chiavari Chairs Set, Triple Arched French Window Floral Stage (7.0m), Antique Grand Floor-Standing Mirror Sign (1.72m) in Red Bloom theme, photorealistic 8k, architectural lighting, masterpiece','2026-11-23 17:36:12.050'),('d4a460c7-2dce-441a-8dc9-c7de13e4532a','1106ca9e-c91d-40f0-8b96-fba074305b95',1,'/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg',NULL,'Cinematic 4K camera flythrough of luxury ballroom featuring Gold Phoenix & Chiavari Chairs Set, Triple Arched French Window Floral Stage (7.0m), Antique Grand Floor-Standing Mirror Sign (1.72m), atmospheric haze, moving lights','2026-11-23 17:37:03.188');
+/*!40000 ALTER TABLE `ai_generation_history` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ai_generation_items`
+--
+
+DROP TABLE IF EXISTS `ai_generation_items`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `ai_generation_items` (
+  `id` varchar(191) NOT NULL,
+  `generationId` varchar(191) NOT NULL,
+  `itemId` varchar(191) NOT NULL,
+  `role` enum('BACKGROUND','STAGE','MANDAP','FLORAL','LIGHTING','PROP','GENERAL') NOT NULL DEFAULT 'GENERAL',
+  `referenceImageUrl` varchar(191) DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`),
+  KEY `ai_generation_items_generationId_idx` (`generationId`),
+  KEY `ai_generation_items_itemId_idx` (`itemId`),
+  CONSTRAINT `ai_generation_items_generationId_fkey` FOREIGN KEY (`generationId`) REFERENCES `ai_generations` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `ai_generation_items_itemId_fkey` FOREIGN KEY (`itemId`) REFERENCES `inventory_items` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ai_generation_items`
+--
+
+LOCK TABLES `ai_generation_items` WRITE;
+/*!40000 ALTER TABLE `ai_generation_items` DISABLE KEYS */;
+INSERT INTO `ai_generation_items` VALUES ('15a090de-00df-4519-aad6-ce31c948501b','1106ca9e-c91d-40f0-8b96-fba074305b95','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','GENERAL','/reference_assets/hero_pastel.jpg','2026-11-23 17:37:00.076'),('22cb360c-2ed4-4c8b-88a1-0220569c33c2','d48a34ac-a189-4a36-af4f-ca7faeb4d454','5b3fbb51-6c99-4f38-9ee0-5b044ee864ed','STAGE','/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg','2026-11-23 17:36:08.960'),('4c230ccd-8bfc-440e-bc60-db6ce8491b58','68b89e97-b68c-4ab4-b163-7932d50b789c','f26462c2-394f-4b16-98b4-1622e1b17bbc','GENERAL','/reference_assets/slide_sufi.jpg','2026-11-23 17:21:39.530'),('4d16aef6-3835-43bc-80ee-ecd59b8d1b03','51a91b92-049a-464c-80eb-f990a05e17e8','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','GENERAL','/reference_assets/hero_pastel.jpg','2026-11-24 18:13:01.061'),('57bdb7a2-0588-49dd-b538-9293777be3c7','d48a34ac-a189-4a36-af4f-ca7faeb4d454','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','GENERAL','/reference_assets/hero_pastel.jpg','2026-11-23 17:36:08.953'),('61f3aa70-ac92-4c6b-8923-7e72d4330324','1106ca9e-c91d-40f0-8b96-fba074305b95','78478c6a-fa87-4d23-b919-273237e7067f','GENERAL','/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg','2026-11-23 17:37:00.104'),('78cd9be0-2fbf-4842-825d-e21bafc03135','51a91b92-049a-464c-80eb-f990a05e17e8','f26462c2-394f-4b16-98b4-1622e1b17bbc','GENERAL','/reference_assets/slide_sufi.jpg','2026-11-24 18:13:01.085'),('83bf8a68-1571-4b82-a3a3-c580fb1833d4','1106ca9e-c91d-40f0-8b96-fba074305b95','5b3fbb51-6c99-4f38-9ee0-5b044ee864ed','GENERAL','/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg','2026-11-23 17:37:00.088'),('844061a8-3a93-4501-9bcc-4ff77d18209e','68b89e97-b68c-4ab4-b163-7932d50b789c','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','GENERAL','/reference_assets/hero_pastel.jpg','2026-11-23 17:21:39.525'),('8bf93a2d-a02c-4ee7-aa31-04122139bcad','51a91b92-049a-464c-80eb-f990a05e17e8','0a86562d-88a9-44f4-9e53-10f899a24c7c','LIGHTING','/reference_assets/slide_neon.jpg','2026-11-24 18:13:01.038'),('8d267a76-70c2-47e0-8f20-f2b188a0c856','51a91b92-049a-464c-80eb-f990a05e17e8','8025e353-77a4-42ea-b7a8-2f5c017da7f3','FLORAL','/reference_assets/hero_mandap_red.jpg','2026-11-24 18:13:01.073'),('9d830c3b-fb60-479f-beb9-fca0a105bc8c','c06a5cbc-3acf-4db2-8c56-63ddc114039b','f26462c2-394f-4b16-98b4-1622e1b17bbc','GENERAL','/reference_assets/slide_sufi.jpg','2026-11-23 17:23:45.593'),('b3efa9fe-8fe0-4b05-869b-a8b93b6856ad','d48a34ac-a189-4a36-af4f-ca7faeb4d454','78478c6a-fa87-4d23-b919-273237e7067f','GENERAL','/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg','2026-11-23 17:36:08.977'),('badfb91e-33b0-4486-84a4-291897345d09','c06a5cbc-3acf-4db2-8c56-63ddc114039b','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','GENERAL','/reference_assets/hero_pastel.jpg','2026-11-23 17:23:45.590');
+/*!40000 ALTER TABLE `ai_generation_items` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ai_generations`
+--
+
+DROP TABLE IF EXISTS `ai_generations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `ai_generations` (
+  `id` varchar(191) NOT NULL,
+  `customerId` varchar(191) DEFAULT NULL,
+  `generationType` enum('IMAGE','VIDEO') NOT NULL DEFAULT 'IMAGE',
+  `status` enum('PENDING','PROCESSING','COMPLETED','FAILED') NOT NULL DEFAULT 'PENDING',
+  `prompt` text NOT NULL,
+  `negativePrompt` text DEFAULT NULL,
+  `instructions` text DEFAULT NULL,
+  `visualTheme` varchar(191) DEFAULT NULL,
+  `durationSeconds` int(11) DEFAULT 5,
+  `aspectRatio` varchar(191) DEFAULT '16:9',
+  `provider` varchar(191) NOT NULL DEFAULT 'modular_mock',
+  `providerModel` varchar(191) DEFAULT 'fs-luxury-v1',
+  `rawResponse` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`rawResponse`)),
+  `resultUrl` text DEFAULT NULL,
+  `thumbnailUrls` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`thumbnailUrls`)),
+  `errorReason` text DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  `completedAt` datetime(3) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ai_generations_customerId_idx` (`customerId`),
+  KEY `ai_generations_generationType_idx` (`generationType`),
+  KEY `ai_generations_status_idx` (`status`),
+  CONSTRAINT `ai_generations_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `customers` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ai_generations`
+--
+
+LOCK TABLES `ai_generations` WRITE;
+/*!40000 ALTER TABLE `ai_generations` DISABLE KEYS */;
+INSERT INTO `ai_generations` VALUES ('1106ca9e-c91d-40f0-8b96-fba074305b95',NULL,'VIDEO','COMPLETED','Cinematic 4K camera flythrough of luxury ballroom featuring Gold Phoenix & Chiavari Chairs Set, Triple Arched French Window Floral Stage (7.0m), Antique Grand Floor-Standing Mirror Sign (1.72m), atmospheric haze, moving lights',NULL,'','Red Bloom',5,'16:9','Four Seasons Modular Mock AI Engine (Smart Compositor v2.4)','fs-luxury-sdxl-hybrid','{\"engine\":\"smart_compositor\",\"status\":\"success\",\"prompt_analyzed\":\"Cinematic 4K camera flythrough of luxury ballroom featuring Gold Phoenix & Chiavari Chairs Set, Triple Arched French Window Floral Stage (7.0m), Antique Grand Floor-Standing Mirror Sign (1.72m), atmospheric haze, moving lights\",\"theme_matched\":\"Red Bloom\",\"preserved_inventory_references\":[\"Gold Phoenix & Chiavari Chairs Set\",\"Triple Arched French Window Floral Stage (7.0m)\",\"Antique Grand Floor-Standing Mirror Sign (1.72m)\"],\"estimated_resolution\":\"3840x2160 (4K UHD)\"}','/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg','[\"/reference_assets/hero_pastel.jpg\",\"/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg\",\"/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg\"]',NULL,'2026-11-23 17:37:00.067','2026-11-23 17:37:03.172','2026-11-23 17:37:03.171'),('51a91b92-049a-464c-80eb-f990a05e17e8',NULL,'IMAGE','COMPLETED','Luxury wedding celebration setup featuring Architectural Uplighting & Pin-Spot Package, Gold Phoenix & Chiavari Chairs Set, Red Rose Grand Centrepieces, Cold Sparkular Indoor Pyro Machines in Red Bloom theme, photorealistic 8k, architectural lighting, masterpiece',NULL,'','Red Bloom',5,'16:9','Four Seasons Modular Mock AI Engine (Smart Compositor v2.4)','fs-luxury-sdxl-hybrid','{\"engine\":\"smart_compositor\",\"status\":\"success\",\"prompt_analyzed\":\"Luxury wedding celebration setup featuring Architectural Uplighting & Pin-Spot Package, Gold Phoenix & Chiavari Chairs Set, Red Rose Grand Centrepieces, Cold Sparkular Indoor Pyro Machines in Red Bloom theme, photorealistic 8k, architectural lighting, masterpiece\",\"theme_matched\":\"Red Bloom\",\"preserved_inventory_references\":[\"Architectural Uplighting & Pin-Spot Package\",\"Gold Phoenix & Chiavari Chairs Set\",\"Red Rose Grand Centrepieces\",\"Cold Sparkular Indoor Pyro Machines\"],\"estimated_resolution\":\"3840x2160 (4K UHD)\"}','/reference_assets/slide_neon.jpg','[\"/reference_assets/slide_neon.jpg\",\"/reference_assets/hero_pastel.jpg\",\"/reference_assets/hero_mandap_red.jpg\",\"/reference_assets/slide_sufi.jpg\"]',NULL,'2026-11-24 18:13:01.012','2026-11-24 18:13:04.180','2026-11-24 18:13:04.172'),('68b89e97-b68c-4ab4-b163-7932d50b789c',NULL,'IMAGE','COMPLETED','Grand Royal Dubai Ballroom with 7.3m wave stage and Versace gold bar',NULL,'Warm amber pin-spot lighting, crimson florals, cinematic luxury atmosphere','royal_gold',5,'16:9','Four Seasons Modular Mock AI Engine (Smart Compositor v2.4)','fs-luxury-sdxl-hybrid','{\"engine\":\"smart_compositor\",\"status\":\"success\",\"prompt_analyzed\":\"Grand Royal Dubai Ballroom with 7.3m wave stage and Versace gold bar\",\"theme_matched\":\"royal_gold\",\"preserved_inventory_references\":[\"Gold Phoenix & Chiavari Chairs Set\",\"Cold Sparkular Indoor Pyro Machines\"],\"estimated_resolution\":\"3840x2160 (4K UHD)\"}','/reference_assets/hero_pastel.jpg','[\"/reference_assets/hero_pastel.jpg\",\"/reference_assets/slide_sufi.jpg\"]',NULL,'2026-11-23 17:21:39.517','2026-11-23 17:21:42.558','2026-11-23 17:21:42.556'),('c06a5cbc-3acf-4db2-8c56-63ddc114039b',NULL,'IMAGE','COMPLETED','Grand Royal Dubai Ballroom with 7.3m wave stage and Versace gold bar',NULL,'Warm amber pin-spot lighting, crimson florals, cinematic luxury atmosphere','royal_gold',5,'16:9','Four Seasons Modular Mock AI Engine (Smart Compositor v2.4)','fs-luxury-sdxl-hybrid','{\"engine\":\"smart_compositor\",\"status\":\"success\",\"prompt_analyzed\":\"Grand Royal Dubai Ballroom with 7.3m wave stage and Versace gold bar\",\"theme_matched\":\"royal_gold\",\"preserved_inventory_references\":[\"Gold Phoenix & Chiavari Chairs Set\",\"Cold Sparkular Indoor Pyro Machines\"],\"estimated_resolution\":\"3840x2160 (4K UHD)\"}','/reference_assets/hero_pastel.jpg','[\"/reference_assets/hero_pastel.jpg\",\"/reference_assets/slide_sufi.jpg\"]',NULL,'2026-11-23 17:23:45.587','2026-11-23 17:23:48.626','2026-11-23 17:23:48.624'),('d48a34ac-a189-4a36-af4f-ca7faeb4d454',NULL,'IMAGE','COMPLETED','Luxury Dubai wedding celebration setup featuring Gold Phoenix & Chiavari Chairs Set, Triple Arched French Window Floral Stage (7.0m), Antique Grand Floor-Standing Mirror Sign (1.72m) in Red Bloom theme, photorealistic 8k, architectural lighting, masterpiece',NULL,'','Red Bloom',5,'16:9','Four Seasons Modular Mock AI Engine (Smart Compositor v2.4)','fs-luxury-sdxl-hybrid','{\"engine\":\"smart_compositor\",\"status\":\"success\",\"prompt_analyzed\":\"Luxury Dubai wedding celebration setup featuring Gold Phoenix & Chiavari Chairs Set, Triple Arched French Window Floral Stage (7.0m), Antique Grand Floor-Standing Mirror Sign (1.72m) in Red Bloom theme, photorealistic 8k, architectural lighting, masterpiece\",\"theme_matched\":\"Red Bloom\",\"preserved_inventory_references\":[\"Gold Phoenix & Chiavari Chairs Set\",\"Triple Arched French Window Floral Stage (7.0m)\",\"Antique Grand Floor-Standing Mirror Sign (1.72m)\"],\"estimated_resolution\":\"3840x2160 (4K UHD)\"}','/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg','[\"/reference_assets/hero_pastel.jpg\",\"/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg\",\"/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg\"]',NULL,'2026-11-23 17:36:08.940','2026-11-23 17:36:12.030','2026-11-23 17:36:12.028'),('gen-sample-001','cust-priya-001','IMAGE','COMPLETED','Regal Dubai wedding ballroom setting with Royal Red Floral Mandap, surrounded by gold mirror reflection stage and cascading red rose centerpieces under warm pinspot lighting, photorealistic 8k, architectural digest quality',NULL,'Ensure red roses are rich crimson and mirror stage reflects the floral arches cleanly.','Red Bloom',5,'16:9','modular_mock','fs-luxury-v1',NULL,'/reference_assets/hero_mandap_red.jpg','[\"/reference_assets/hero_mandap_red.jpg\",\"/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg\"]',NULL,'2026-11-23 17:00:26.305','2026-11-23 17:00:26.305','2026-11-23 17:00:26.303');
+/*!40000 ALTER TABLE `ai_generations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `booking_items`
+--
+
+DROP TABLE IF EXISTS `booking_items`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `booking_items` (
+  `id` varchar(191) NOT NULL,
+  `bookingId` varchar(191) NOT NULL,
+  `itemId` varchar(191) NOT NULL,
+  `quantity` int(11) NOT NULL DEFAULT 1,
+  `unitPrice` double NOT NULL DEFAULT 0,
+  `tradePrice` double DEFAULT 0,
+  `totalPrice` double NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`),
+  KEY `booking_items_bookingId_idx` (`bookingId`),
+  KEY `booking_items_itemId_idx` (`itemId`),
+  CONSTRAINT `booking_items_bookingId_fkey` FOREIGN KEY (`bookingId`) REFERENCES `bookings` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `booking_items_itemId_fkey` FOREIGN KEY (`itemId`) REFERENCES `inventory_items` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `booking_items`
+--
+
+LOCK TABLES `booking_items` WRITE;
+/*!40000 ALTER TABLE `booking_items` DISABLE KEYS */;
+INSERT INTO `booking_items` VALUES ('3f292336-56db-4ac8-8c36-ce61e1472733','7bd3cf8c-0f46-45a0-b8ba-22b345b540df','1bbc6f9c-f8eb-40c4-9245-7f9314573e29',1,25,10,25,'2026-11-23 17:23:48.824');
+/*!40000 ALTER TABLE `booking_items` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `bookings`
+--
+
+DROP TABLE IF EXISTS `bookings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `bookings` (
+  `id` varchar(191) NOT NULL,
+  `bookingReference` varchar(191) NOT NULL,
+  `inquiryId` varchar(191) DEFAULT NULL,
+  `customerId` varchar(191) NOT NULL,
+  `eventName` varchar(191) NOT NULL,
+  `startDate` datetime(3) NOT NULL,
+  `endDate` datetime(3) NOT NULL,
+  `venue` varchar(191) DEFAULT NULL,
+  `totalAmount` double NOT NULL DEFAULT 0,
+  `discountAmount` double NOT NULL DEFAULT 0,
+  `taxAmount` double NOT NULL DEFAULT 0,
+  `finalAmount` double NOT NULL DEFAULT 0,
+  `status` enum('PENDING','CONFIRMED','IN_PROGRESS','COMPLETED','CANCELLED') NOT NULL DEFAULT 'PENDING',
+  `paymentStatus` enum('UNPAID','PARTIALLY_PAID','PAID','REFUNDED') NOT NULL DEFAULT 'UNPAID',
+  `notes` text DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `bookings_bookingReference_key` (`bookingReference`),
+  KEY `bookings_customerId_idx` (`customerId`),
+  KEY `bookings_startDate_endDate_idx` (`startDate`,`endDate`),
+  KEY `bookings_status_idx` (`status`),
+  KEY `bookings_inquiryId_fkey` (`inquiryId`),
+  CONSTRAINT `bookings_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `customers` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `bookings_inquiryId_fkey` FOREIGN KEY (`inquiryId`) REFERENCES `inquiries` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `bookings`
+--
+
+LOCK TABLES `bookings` WRITE;
+/*!40000 ALTER TABLE `bookings` DISABLE KEYS */;
+INSERT INTO `bookings` VALUES ('7bd3cf8c-0f46-45a0-b8ba-22b345b540df','FS-BKG-2026-1891',NULL,'d0f913f3-5d6b-4015-bc6d-bac5d281f453','ROYAL_WEDDING','2026-12-25 00:00:00.000','2026-12-26 23:59:59.000','Armani Hotel Ballroom, Burj Khalifa',25,0,1.25,26.25,'CONFIRMED','UNPAID','','2026-11-23 17:23:48.824','2026-11-23 17:23:48.824');
+/*!40000 ALTER TABLE `bookings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `communication_logs`
+--
+
+DROP TABLE IF EXISTS `communication_logs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `communication_logs` (
+  `id` varchar(191) NOT NULL,
+  `channel` enum('WHATSAPP','ZOHO','EMAIL') NOT NULL DEFAULT 'WHATSAPP',
+  `direction` enum('INBOUND','OUTBOUND') NOT NULL DEFAULT 'OUTBOUND',
+  `recipient` varchar(191) NOT NULL,
+  `referenceType` varchar(191) DEFAULT NULL,
+  `referenceId` varchar(191) DEFAULT NULL,
+  `inquiryId` varchar(191) DEFAULT NULL,
+  `templateName` varchar(191) DEFAULT NULL,
+  `messagePayload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`messagePayload`)),
+  `responsePayload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`responsePayload`)),
+  `status` enum('PENDING','SENT','DELIVERED','READ','FAILED') NOT NULL DEFAULT 'PENDING',
+  `errorMessage` text DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`),
+  KEY `communication_logs_inquiryId_idx` (`inquiryId`),
+  KEY `communication_logs_channel_idx` (`channel`),
+  KEY `communication_logs_status_idx` (`status`),
+  CONSTRAINT `communication_logs_inquiryId_fkey` FOREIGN KEY (`inquiryId`) REFERENCES `inquiries` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `communication_logs`
+--
+
+LOCK TABLES `communication_logs` WRITE;
+/*!40000 ALTER TABLE `communication_logs` DISABLE KEYS */;
+INSERT INTO `communication_logs` VALUES ('44cbb17f-b83d-4007-8f1f-aa03f16f843e','WHATSAPP','OUTBOUND','+971501234567',NULL,NULL,'954d397d-434e-4623-93eb-4f37915be6ef','fs_inquiry_received_v1','{\"referenceNo\":\"FS-REQ-2026-1393\",\"customerName\":\"Princess Noura Al-Falasi\"}',NULL,'SENT',NULL,'2026-11-23 17:21:39.471'),('b79ca9c0-ebc5-4f59-9fbf-d221487501a2','WHATSAPP','OUTBOUND','+971501234567',NULL,NULL,'c407b4e5-305d-4b33-9d80-94602ca95a13','fs_inquiry_received_v1','{\"referenceNo\":\"FS-REQ-2026-9129\",\"customerName\":\"Princess Noura Al-Falasi\"}',NULL,'SENT',NULL,'2026-11-23 17:20:59.551'),('d159b400-e7db-4964-a63b-855218ce7ae2','WHATSAPP','OUTBOUND','+971501234567',NULL,NULL,'b189f2da-7de9-4355-8c62-7cff3d2f1ac3','fs_inquiry_received_v1','{\"referenceNo\":\"FS-REQ-2026-3739\",\"customerName\":\"Princess Noura Al-Falasi\"}',NULL,'SENT',NULL,'2026-11-23 17:23:45.521');
+/*!40000 ALTER TABLE `communication_logs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `customers`
+--
+
+DROP TABLE IF EXISTS `customers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `customers` (
+  `id` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `phone` varchar(191) NOT NULL,
+  `company` varchar(191) DEFAULT NULL,
+  `address` varchar(191) DEFAULT NULL,
+  `city` varchar(191) DEFAULT 'Dubai',
+  `notes` text DEFAULT NULL,
+  `zohoContactId` varchar(191) DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `customers_email_idx` (`email`),
+  KEY `customers_phone_idx` (`phone`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `customers`
+--
+
+LOCK TABLES `customers` WRITE;
+/*!40000 ALTER TABLE `customers` DISABLE KEYS */;
+INSERT INTO `customers` VALUES ('cust-fatima-002','Fatima Al Hashimi','fatima.hashimi@example.ae','+971 55 901 2345','Al Hashimi Group',NULL,'Dubai','Arabic Nikah banquet at Jumeirah Al Naseem.',NULL,'2026-11-23 17:00:26.299','2026-11-23 17:00:26.299'),('cust-priya-001','Priya Nair','priya.nair@example.ae','+971 50 491 8292','Nair Family Celebrations','Emirates Hills, Villa 42','Dubai','Interested in Signature Red Bloom 3-day wedding package. Budget AED 250k.',NULL,'2026-11-23 17:00:26.268','2026-11-23 17:00:26.268'),('d0f913f3-5d6b-4015-bc6d-bac5d281f453','Princess Noura Al-Falasi','noura.alfalasi@dubairoyals.ae','+971501234567','Al-Falasi Events & Royal Protocol',NULL,'Dubai',NULL,NULL,'2026-11-23 17:20:59.500','2026-11-23 17:23:45.501');
+/*!40000 ALTER TABLE `customers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `inquiries`
+--
+
+DROP TABLE IF EXISTS `inquiries`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inquiries` (
+  `id` varchar(191) NOT NULL,
+  `referenceNo` varchar(191) NOT NULL,
+  `customerId` varchar(191) NOT NULL,
+  `eventType` varchar(191) DEFAULT NULL,
+  `eventStyle` varchar(191) DEFAULT 'Luxury',
+  `eventDate` datetime(3) DEFAULT NULL,
+  `eventLocation` varchar(191) DEFAULT 'Dubai',
+  `guestsCount` int(11) DEFAULT 200,
+  `budgetRange` varchar(191) DEFAULT NULL,
+  `status` enum('NEW','CONTACTED','PROPOSAL_SENT','UNDER_REVIEW','CONFIRMED','CANCELLED') NOT NULL DEFAULT 'NEW',
+  `priority` varchar(191) DEFAULT 'MEDIUM',
+  `zohoLeadId` varchar(191) DEFAULT NULL,
+  `assignedTo` varchar(191) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `inquiries_referenceNo_key` (`referenceNo`),
+  KEY `inquiries_customerId_idx` (`customerId`),
+  KEY `inquiries_status_idx` (`status`),
+  KEY `inquiries_referenceNo_idx` (`referenceNo`),
+  CONSTRAINT `inquiries_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `customers` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inquiries`
+--
+
+LOCK TABLES `inquiries` WRITE;
+/*!40000 ALTER TABLE `inquiries` DISABLE KEYS */;
+INSERT INTO `inquiries` VALUES ('1ffb69e8-7d3e-45c8-b63d-c8dacc5bc246','FS-REQ-2026-001','cust-priya-001','Indian Wedding & Reception','Indian Royal','2026-09-12 00:00:00.000','Dubai Ballroom',400,'AED 250,000+','NEW','HIGH',NULL,NULL,'Requires Mandap, Mirror Stage, Red Rose Table decor, and Cold Sparks.','2026-11-23 17:00:26.278','2026-11-23 17:00:26.278'),('954d397d-434e-4623-93eb-4f37915be6ef','FS-REQ-2026-1393','d0f913f3-5d6b-4015-bc6d-bac5d281f453','ROYAL_LUXE_WEDDING','Luxury Dubai Atelier','2026-12-25 18:00:00.000','Armani Hotel Ballroom, Burj Khalifa, Dubai',450,'AED 250,000+','NEW','HIGH',NULL,NULL,NULL,'2026-11-23 17:21:39.459','2026-11-23 17:21:39.459'),('9c3ff517-df52-4eae-84e8-bab72ecbbe0a','FS-REQ-2026-002','cust-fatima-002','Arabic Nikah & Banquet','Arabic Modern Luxury','2026-10-04 00:00:00.000','Jumeirah Al Naseem',250,'AED 150,000','PROPOSAL_SENT','HIGH',NULL,NULL,'Floral Majesty theme requested with hanging floral canopy.','2026-11-23 17:00:26.302','2026-11-23 17:00:26.302'),('b189f2da-7de9-4355-8c62-7cff3d2f1ac3','FS-REQ-2026-3739','d0f913f3-5d6b-4015-bc6d-bac5d281f453','ROYAL_LUXE_WEDDING','Luxury Dubai Atelier','2026-12-25 18:00:00.000','Armani Hotel Ballroom, Burj Khalifa, Dubai',450,'AED 250,000+','NEW','HIGH',NULL,NULL,NULL,'2026-11-23 17:23:45.508','2026-11-23 17:23:45.508'),('c407b4e5-305d-4b33-9d80-94602ca95a13','FS-REQ-2026-9129','d0f913f3-5d6b-4015-bc6d-bac5d281f453','Luxury Wedding','Luxury Dubai Atelier','2026-12-25 18:00:00.000','Dubai, UAE',200,'AED 150,000–250,000','NEW','HIGH',NULL,NULL,NULL,'2026-11-23 17:20:59.522','2026-11-23 17:20:59.522');
+/*!40000 ALTER TABLE `inquiries` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `inventory_availability`
+--
+
+DROP TABLE IF EXISTS `inventory_availability`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inventory_availability` (
+  `id` varchar(191) NOT NULL,
+  `itemId` varchar(191) NOT NULL,
+  `date` date NOT NULL,
+  `status` enum('AVAILABLE','LIMITED','RESERVED','MAINTENANCE','OUT_OF_STOCK') NOT NULL DEFAULT 'AVAILABLE',
+  `reservedQuantity` int(11) NOT NULL DEFAULT 0,
+  `notes` varchar(191) DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `inventory_availability_itemId_date_key` (`itemId`,`date`),
+  KEY `inventory_availability_itemId_idx` (`itemId`),
+  KEY `inventory_availability_date_idx` (`date`),
+  CONSTRAINT `inventory_availability_itemId_fkey` FOREIGN KEY (`itemId`) REFERENCES `inventory_items` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inventory_availability`
+--
+
+LOCK TABLES `inventory_availability` WRITE;
+/*!40000 ALTER TABLE `inventory_availability` DISABLE KEYS */;
+INSERT INTO `inventory_availability` VALUES ('a1a2af9b-c28c-4f1a-a2ef-0c8bcb5dae85','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','2026-12-26','RESERVED',1,'Reserved for FS-BKG-2026-1891','2026-11-23 17:23:48.837','2026-11-23 17:23:48.837'),('fe08be30-c689-4b92-b60f-776c97277832','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','2026-12-25','RESERVED',1,'Reserved for FS-BKG-2026-1891','2026-11-23 17:23:48.833','2026-11-23 17:23:48.833');
+/*!40000 ALTER TABLE `inventory_availability` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `inventory_categories`
+--
+
+DROP TABLE IF EXISTS `inventory_categories`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inventory_categories` (
+  `id` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `description` text DEFAULT NULL,
+  `icon` varchar(191) DEFAULT NULL,
+  `image` varchar(191) DEFAULT NULL,
+  `sortOrder` int(11) NOT NULL DEFAULT 0,
+  `isActive` tinyint(1) NOT NULL DEFAULT 1,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `inventory_categories_name_key` (`name`),
+  UNIQUE KEY `inventory_categories_slug_key` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inventory_categories`
+--
+
+LOCK TABLES `inventory_categories` WRITE;
+/*!40000 ALTER TABLE `inventory_categories` DISABLE KEYS */;
+INSERT INTO `inventory_categories` VALUES ('096c812b-815d-4932-b129-55bff66decf7','Lounge & Furniture','lounge-furniture','Bespoke royal velvet chesterfields, gold-plated chiavari chairs, and VIP majlis lounges','Armchair','/reference_assets/hero_pastel.jpg',12,1,'2026-11-23 17:00:25.981','2026-11-24 18:18:10.153'),('0dc27313-b233-4dab-bfc0-e71c89ac2ba5','Special Effects','special-effects','Indoor pyrotechnic cold sparkular fountains, dry-ice cloud fog, and holographic monograms','Flame','/reference_assets/slide_sufi.jpg',10,1,'2026-11-23 17:00:25.961','2026-11-24 18:18:10.038'),('143dd6c5-c9c4-4d23-908f-a2238e9b7911','Sound & AV','sound-av','L-Acoustics precision sound arrays, wireless audio, and 4K LED video backdrops','Volume2','/reference_assets/slide_entertainment.jpg',9,1,'2026-11-23 17:00:25.950','2026-11-24 18:18:09.974'),('1a206153-bf50-4420-a81b-a245b9b18e39','Stage & Backdrop','stage-backdrop','Grand reception stages, shimmer sequin walls, structural architectural backdrops, and jali fretwork','Sparkles','/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg',1,1,'2026-11-23 17:00:25.798','2026-11-24 18:18:09.231'),('302f5bc4-949a-4a53-b76c-8ad96d7295cb','Ceremonial Swings (Jhoola)','ceremonial-swings-jhoola','Traditional royal wooden hand-carved swings (Jhoola) draped in magenta and teal silks crowned with floral canopies','Palmtree','/catalog/fs_catalog_13_swing_jhoola_floral_magenta_royal.jpg',7,1,'2026-11-23 17:00:25.923','2026-11-24 18:18:09.827'),('394d12e9-991f-4bee-ac62-22b3bc4927f5','Lighting & Ambience','lighting-ambience','Architectural mood lighting, fairy light canopies, warm pin-spotting, and intelligent beam heads','Sun','/reference_assets/slide_neon.jpg',8,1,'2026-11-23 17:00:25.936','2026-11-24 18:18:09.891'),('50f7fd80-eae8-4ac8-b33c-4899c736720d','Mandap','mandap','Sacred ceremonial mandaps featuring hand-carved pillars, fresh red blooms, and draped silks','HeartHandshake','/reference_assets/hero_mandap_red.jpg',0,1,'2026-11-23 17:00:25.756','2026-11-24 18:18:09.117'),('51ebd78b-569a-4c40-a324-09ee266e0821','Entrance & Walkway','entrance-walkway','Immersive welcome arches, illuminated mirror carpet walkways, and floral tunnels','DoorOpen','/reference_assets/hero_bling.jpg',3,1,'2026-11-23 17:00:25.856','2026-11-24 18:18:09.463'),('86c01c89-9885-4553-a449-4b73190b8628','Bar & Beverage Stations','bar-beverage-stations','Custom designer bar counters including Art Deco gold, Versace medallion, Mediterranean azulejo tile, and lotus brocade','Wine','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg',4,1,'2026-11-23 17:00:25.869','2026-11-24 18:18:09.553'),('87a85b2b-11d4-4cf5-a175-16c10674d728','Floral Décor','floral-decor','Imported Dutch florals, cascading table runners, hanging chandeliers, and aisle installations','Flower2','/reference_assets/hero_floral_majesty.jpg',2,1,'2026-11-23 17:00:25.834','2026-11-24 18:18:09.367'),('c5ba4aab-55c4-4d9f-8e05-4966f0cff03d','Entertainment','entertainment','Symphonic fusion quartets, Arabic oud ensembles, sufi performers, and international DJs','Music','/reference_assets/slide_entertainment.jpg',11,1,'2026-11-23 17:00:25.971','2026-11-24 18:18:10.095'),('cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','Welcome Boards & Signage','welcome-boards-signage','Ornate gold baroque mirror signage, acrylic floral easels, brass stand welcome boards, and festive direction posts','Signpost','/catalog/fs_catalog_06_welcome_board_gold_mirror_pedestal.jpg',6,1,'2026-11-23 17:00:25.904','2026-11-24 18:18:09.733'),('feeae6fa-f0ef-4692-a0db-e579dde93ef9','Photobooths & Backdrops','photobooths-backdrops','Instagram-worthy photo moments, traditional Arabic carpet corners, rustic monogram wood walls, and tropical neon setups','Camera','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg',5,1,'2026-11-23 17:00:25.889','2026-11-24 18:18:09.647');
+/*!40000 ALTER TABLE `inventory_categories` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `inventory_items`
+--
+
+DROP TABLE IF EXISTS `inventory_items`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inventory_items` (
+  `id` varchar(191) NOT NULL,
+  `sku` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `categoryId` varchar(191) NOT NULL,
+  `subcategoryId` varchar(191) DEFAULT NULL,
+  `theme` varchar(191) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `specifications` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`specifications`)),
+  `price` double NOT NULL DEFAULT 0,
+  `unit` varchar(191) NOT NULL DEFAULT 'each',
+  `tradePrice` double DEFAULT 0,
+  `tradeCategory` varchar(191) DEFAULT 'Décor',
+  `totalQuantity` int(11) NOT NULL DEFAULT 1,
+  `availableQuantity` int(11) NOT NULL DEFAULT 1,
+  `minOrderQty` int(11) NOT NULL DEFAULT 1,
+  `maxOrderQty` int(11) NOT NULL DEFAULT 100,
+  `status` enum('AVAILABLE','LIMITED','RESERVED','MAINTENANCE','OUT_OF_STOCK') NOT NULL DEFAULT 'AVAILABLE',
+  `isAvailable` tinyint(1) NOT NULL DEFAULT 1,
+  `isEnabled` tinyint(1) NOT NULL DEFAULT 1,
+  `isFeatured` tinyint(1) NOT NULL DEFAULT 0,
+  `tags` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tags`)),
+  `coverImage` varchar(191) DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `inventory_items_sku_key` (`sku`),
+  UNIQUE KEY `inventory_items_slug_key` (`slug`),
+  KEY `inventory_items_categoryId_idx` (`categoryId`),
+  KEY `inventory_items_subcategoryId_idx` (`subcategoryId`),
+  KEY `inventory_items_status_idx` (`status`),
+  KEY `inventory_items_theme_idx` (`theme`),
+  CONSTRAINT `inventory_items_categoryId_fkey` FOREIGN KEY (`categoryId`) REFERENCES `inventory_categories` (`id`) ON UPDATE CASCADE,
+  CONSTRAINT `inventory_items_subcategoryId_fkey` FOREIGN KEY (`subcategoryId`) REFERENCES `inventory_subcategories` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inventory_items`
+--
+
+LOCK TABLES `inventory_items` WRITE;
+/*!40000 ALTER TABLE `inventory_items` DISABLE KEYS */;
+INSERT INTO `inventory_items` VALUES ('077909e2-7466-44db-bc84-5517772cdd98','FS-STG-008','Moroccan Royal Jali Fretwork Gold Arch Stage','moroccan-royal-jali-gold-arch-stage','1a206153-bf50-4420-a81b-a245b9b18e39','0d6b3c6d-eb23-404e-a265-94c18cc2056a','Red Bloom','Official 4S Catalog: Intricate laser-cut gold Moroccan jali arches with vivid magenta silk drapes, central flower-packed botanical wall, and ceremonial seating.','{\"centralJaliWidth\":\"4.2m\",\"archHeight\":\"3.6m\",\"material\":\"Precision CNC Gold Acrylic & Steel Frame\"}',48000,'each',19000,'Décor',2,2,1,100,'AVAILABLE',1,1,1,'[\"jali\",\"moroccan\",\"fretwork\",\"gold\",\"royal\",\"wedding\"]','/catalog/fs_catalog_12_stage_crystal_jali_moroccan_triangles.jpg','2026-11-23 17:00:26.053','2026-11-24 18:18:10.877'),('0a86562d-88a9-44f4-9e53-10f899a24c7c','FS-LGT-001','Architectural Uplighting & Pin-Spot Package','architectural-uplighting-package','394d12e9-991f-4bee-ac62-22b3bc4927f5','8e969df8-5b65-4856-9887-1002dd7a55b3','Bling','32 wireless battery-powered Astera AX5 LED uplighters plus 12 table pin-spots with custom color temperature matching.','{\"fixturesCount\":44,\"batteryLifeHours\":20,\"wirelessCRMX\":true}',9500,'full hall package',3800,'Lighting',10,10,1,100,'AVAILABLE',1,1,1,'[\"lighting\",\"uplighting\",\"ambience\",\"astera\"]','/reference_assets/slide_neon.jpg','2026-11-23 17:00:26.170','2026-11-24 18:18:11.427'),('1bbc6f9c-f8eb-40c4-9245-7f9314573e29','FS-FURN-001','Gold Phoenix & Chiavari Chairs Set','gold-chiavari-chairs-set','096c812b-815d-4932-b129-55bff66decf7','9504d60d-c9a1-42e5-8bd5-2ac7c1265ffe','Bling','High-gloss gold metallic chiavari banquet chairs equipped with ivory velvet padded cushion.','{\"material\":\"Solid beechwood with 5-coat gold lacquer\",\"weightKg\":4.8}',25,'per chair',10,'Furniture',500,500,1,100,'AVAILABLE',1,1,1,'[\"chairs\",\"chiavari\",\"gold\",\"furniture\",\"dining\"]','/reference_assets/hero_pastel.jpg','2026-11-23 17:00:26.188','2026-11-24 18:18:11.490'),('2ea9351e-4575-49b4-9d2b-b24564c08eea','FS-BAR-003','Versace Imperial Gold Medallion Bar (5.9m)','versace-imperial-gold-medallion-bar','86c01c89-9885-4553-a449-4b73190b8628','d2aa0f98-58ff-4300-bbbf-1fe9d7b876af','Bling','Official 4S Catalog: Sizes W 244cm / W 590cm x H 122cm. Roman meander Greek key border and imperial concentric gold medallion motifs with high-crystal chandelier canopy.','{\"widthOptions\":\"244cm or 590cm\",\"height\":\"122cm\",\"finish\":\"High-Gloss Gold Metallic on Piano Black\"}',26000,'each',10400,'Décor',2,2,1,100,'AVAILABLE',1,1,1,'[\"bar\",\"versace\",\"medallion\",\"greek key\",\"luxury\",\"bling\"]','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg','2026-11-23 17:00:26.093','2026-11-24 18:18:11.031'),('40956acd-247f-4ce6-9334-c0525da9ae2c','FS-STG-007','Haldi Vibrant Pink Arched Panel Stage (4.88m)','haldi-vibrant-pink-arched-stage','1a206153-bf50-4420-a81b-a245b9b18e39','43f910cf-526c-4873-863a-cfae5acb84bc','Colourful Bliss','Official 4S Catalog: 488cm wide stepped arched panels in fuchsia pink and gold borders (Heights: 235cm, 210cm, 185cm, 160cm) with brass urli tubs and fresh marigolds for Haldi.','{\"width\":\"488cm\",\"panelHeights\":\"235cm, 210cm, 185cm, 160cm\",\"panelWidths\":\"130cm, 115cm, 100cm, 85cm\",\"includesUrliTubs\":true}',28000,'each',11000,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"haldi\",\"pink arches\",\"mehendi\",\"urli\",\"brass\",\"marigold\"]','/catalog/fs_catalog_11_stage_haldi_pink_arches_modern_slat.jpg','2026-11-23 17:00:26.048','2026-11-24 18:18:10.833'),('41e18bad-c337-45a1-b7e1-a9d3b79a00ff','FS-SIGN-001','Festive Painted Wooden Crate Direction Signpost','festive-wooden-crate-direction-signpost','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','933cbde8-c11b-4119-964d-5af5d9071364','Colourful Mehendi','Official 4S Catalog: Multicolored rustic wooden directional signpost (\"Mehendipur\", \"Nacho Gao\", \"Chaat Street\", \"Drinks\", \"Dance\") mounted in flower-filled painted crates.','{\"height\":\"2.2m\",\"arrowsCount\":6,\"customWordingSupported\":true}',2800,'each',1000,'Décor',6,6,1,100,'AVAILABLE',1,1,1,'[\"direction\",\"signpost\",\"mehendi\",\"festive\",\"colorful\",\"crates\"]','/catalog/fs_catalog_07_direction_signage_wooden_beach.jpg','2026-11-23 17:00:26.150','2026-11-24 18:18:11.300'),('43334cb1-fdb8-4707-8325-26ef59ab6b9d','FS-PB-001','Arabic Heritage Persian Carpet & Pampas Photobooth','arabic-heritage-carpet-photobooth','feeae6fa-f0ef-4692-a0db-e579dde93ef9','c74650ff-e742-478f-91c6-1ab461e3b9b8','Sufi Traditional','Official 4S Catalog: Authentic ornate woven carpet backdrop flanked by fluffy golden pampas grass pots, terracotta urns, fresh marigolds, and corner floral swag.','{\"height\":\"3.2m\",\"width\":\"2.8m\",\"includesTerracottaUrns\":true,\"pampasHeight\":\"1.8m\"}',14000,'each',5600,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"photobooth\",\"carpet\",\"pampas\",\"arabic heritage\",\"traditional\",\"4s catalog\"]','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg','2026-11-23 17:00:26.107','2026-11-24 18:18:11.086'),('434fe421-6efc-4587-bc28-dac883fd32c8','FS-WB-001','Ornate Gold Baroque Mirror Welcome Board (1.65m)','ornate-gold-baroque-mirror-welcome-board','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','cc2fd544-be1f-4641-81f7-3a918cdb7e64','Bling','Official 4S Catalog: Size W 70cm x H 165cm. Full-sized vintage baroque bevelled mirror with custom white calligraphy vinyl and organic red rose base swag with candles.','{\"width\":\"70cm\",\"height\":\"165cm\",\"calligraphyOptions\":\"Gold, White or Frosted Glass\"}',4500,'each',1800,'Décor',6,6,1,100,'AVAILABLE',1,1,1,'[\"welcome board\",\"mirror\",\"baroque\",\"gold\",\"calligraphy\",\"entrance\"]','/catalog/fs_catalog_06_welcome_board_gold_mirror_pedestal.jpg','2026-11-23 17:00:26.133','2026-11-24 18:18:11.192'),('4d9502fa-5841-4e58-a352-92c734501613','FS-STG-005','Stepped Organic Curved Wave Screen Stage (7.3m)','stepped-organic-wave-screen-stage','1a206153-bf50-4420-a81b-a245b9b18e39','c4560412-f635-4b31-80eb-b4f6bc4a70a4','Bling','Official 4S Architectural Design: 7.3m Stage with central 2.5m x 2.5m LED screen flanked by organic stepped golden wave fluted wings (Height 270cm, Width 185cm) and floral clusters.','{\"stageWidth\":\"7.3m\",\"screenDimensions\":\"2.5m x 2.5m\",\"wingHeight\":\"270cm\",\"wingWidth\":\"185cm\",\"finish\":\"Metallic Brushed Champagne Gold\"}',68000,'each',28000,'Staging & Trussing',2,2,1,100,'AVAILABLE',1,1,1,'[\"stage\",\"wave screen\",\"curved\",\"4s catalog\",\"led screen\",\"luxury\"]','/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg','2026-11-23 17:00:26.036','2026-11-24 18:18:10.682'),('502b78b0-60ad-4a73-b071-0457d47ac0b0','FS-BAR-001','Mediterranean Blue Azulejo Tile Bar Counter (4.2m)','mediterranean-blue-azulejo-bar','86c01c89-9885-4553-a449-4b73190b8628','695fc684-e75b-4ae8-880f-376a201fd70f','Grecian Haldi','Official 4S Catalog: Size W 420cm x H 112cm. Hand-printed Mediterranean blue floral and tile motif front bar with lemon crates, bougainvillea overhead trellis, and pendant hanging lamps.','{\"width\":\"420cm\",\"height\":\"112cm\",\"depth\":\"90cm\",\"includesLemonProps\":true,\"includesTrellis\":true}',18000,'each',7200,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"bar\",\"mediterranean\",\"blue tile\",\"azulejo\",\"lemon\",\"outdoor\"]','/catalog/fs_catalog_02_bar_velvet_mediterranean.jpg','2026-11-23 17:00:26.081','2026-11-24 18:18:10.975'),('532a947a-3f66-4f45-aab6-660ad89e6127','FS-PB-002','Arabic Calligraphy Arched Panel Photobooth','arabic-calligraphy-arched-photobooth','feeae6fa-f0ef-4692-a0db-e579dde93ef9','1e85ebc9-40cc-45fc-828b-6d150e186475','Arabic Luxury','Official 4S Catalog: Double arched backdrop (W 90cm x H 220cm & W 90cm x H 178cm) inscribed with gold Arabic calligraphy poetry, velvet drapes, and yellow flower bowls.','{\"panel1\":\"W 90cm x H 220cm\",\"panel2\":\"W 90cm x H 178cm\",\"calligraphy\":\"Bespoke Gold Foil Engraving\"}',16500,'each',6600,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"photobooth\",\"calligraphy\",\"arabic\",\"arched\",\"velvet\",\"luxury\"]','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg','2026-11-23 17:00:26.113','2026-11-24 18:18:11.115'),('5b3fbb51-6c99-4f38-9ee0-5b044ee864ed','FS-STG-009','Triple Arched French Window Floral Stage (7.0m)','triple-arched-french-window-floral-stage','1a206153-bf50-4420-a81b-a245b9b18e39','10a4e8f8-ff0b-4ece-992f-7f038ac55c3a','Red Bloom','Official 4S Catalog: 700cm wide x 350cm high French arched window architectural backdrop with individual window arches (W 233cm x H 242cm) covered in climbing red roses and white modular sofa.','{\"totalWidth\":\"700cm\",\"totalHeight\":\"350cm\",\"windowWidth\":\"233cm\",\"windowHeight\":\"242cm\",\"floralDensity\":\"Ultra-Dense\"}',52000,'each',21000,'Décor',2,2,1,100,'AVAILABLE',1,1,1,'[\"french window\",\"red roses\",\"arches\",\"architectural\",\"luxury\"]','/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg','2026-11-23 17:00:26.060','2026-11-24 18:18:10.913'),('630b0c33-21fd-43cc-b15e-2121936087d9','FS-PB-003','Tropical Neon Glow Foliage Photobooth','tropical-neon-foliage-photobooth','feeae6fa-f0ef-4692-a0db-e579dde93ef9','ce4418a0-1eab-4948-adc5-e77b452733f6','Neon','Official 4S Catalog: Dense living botanical green wall laced with vibrant pink monstera, hot pink flamingos, and custom illuminated acrylic neon typography sign.','{\"dimensions\":\"3m x 2.4m\",\"neonSignText\":\"Customizable couple hashtag\",\"powerRequired\":\"13A\"}',12500,'each',5000,'Décor',4,4,1,100,'AVAILABLE',1,1,1,'[\"photobooth\",\"neon\",\"tropical\",\"flamingo\",\"foliage\",\"instagram\"]','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg','2026-11-23 17:00:26.120','2026-11-24 18:18:11.142'),('63162530-904d-44ff-8271-b8cf128072a4','FS-BAR-004','Royal Lotus Red & Gold Brocade Banquet Bar','royal-lotus-red-gold-bar','86c01c89-9885-4553-a449-4b73190b8628','46f1e406-f435-4512-894e-3f56b7237a94','Red Bloom','Official 4S Catalog: Indian palace inspired golden lotus floral motif across scarlet velvet bar panels with draped valances and grand tiered back-bar shelves.','{\"width\":\"600cm\",\"height\":\"120cm\",\"fabric\":\"Embossed Gold Brocade on Scarlet Velvet\"}',19500,'each',7800,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"bar\",\"lotus\",\"red and gold\",\"royal\",\"brocade\",\"palace\"]','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg','2026-11-23 17:00:26.099','2026-11-24 18:18:11.060'),('710ed647-c01d-4f7f-a6dd-304963633ea7','FS-MAN-001','Royal Red Floral Mandap','royal-red-floral-mandap','50f7fd80-eae8-4ac8-b33c-4899c736720d','30c70288-e682-4510-8f04-2106bcbc18b3','Red Bloom','Bespoke red velvet draped ceremonial mandap crowned with thousands of fresh Dutch Red Naomi roses, jasmine strands, and integrated warm spotlighting.','{\"dimensions\":\"6m x 6m x 4.5m\",\"setupTimeHours\":6,\"weightKg\":850,\"powerRequired\":\"16A single phase\"}',45000,'each',18000,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"mandap\",\"wedding\",\"royal\",\"red bloom\",\"roses\",\"traditional\"]','/reference_assets/hero_mandap_red.jpg','2026-11-23 17:00:25.992','2026-11-24 18:18:10.279'),('78478c6a-fa87-4d23-b919-273237e7067f','FS-WB-003','Antique Grand Floor-Standing Mirror Sign (1.72m)','antique-grand-floor-mirror-sign','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','cc2fd544-be1f-4641-81f7-3a918cdb7e64','Red Bloom','Official 4S Catalog: Size W 71.5cm x H 172cm. Heavy ornate gilt mirror standing dramatically on lush lawn or ballroom foyer surrounded by clustered glass hurricane candles.','{\"width\":\"71.5cm\",\"height\":\"172cm\",\"includesCandlesCount\":16}',5500,'each',2200,'Décor',4,4,1,100,'AVAILABLE',1,1,1,'[\"mirror\",\"welcome sign\",\"grand\",\"antique\",\"candles\"]','/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg','2026-11-23 17:00:26.145','2026-11-24 18:18:11.263'),('7e810e84-f197-4951-a609-5b1ba7cc06ce','FS-STG-006','Moorish Arched Candlelight Band Stage (11m)','moorish-arched-candlelight-stage','1a206153-bf50-4420-a81b-a245b9b18e39','0d6b3c6d-eb23-404e-a265-94c18cc2056a','Sufi Traditional','Official 4S Architectural Design: 11-metre wide Moorish arch backdrop (Height 350cm, 5 panels of W 184cm x H 82cm) with tiered staircase candle glow riser and live orchestra setup.','{\"totalWidth\":\"1100cm\",\"totalHeight\":\"350cm\",\"panelWidth\":\"184cm\",\"panelArchHeight\":\"82cm\",\"candleRiserWidth\":\"11m\"}',62000,'each',25000,'Staging & Trussing',2,2,1,100,'AVAILABLE',1,1,1,'[\"moorish\",\"arch\",\"candlelight\",\"orchestra\",\"sufi\",\"arabic\"]','/catalog/fs_catalog_09_stage_moorish_arch_star_minimalist.jpg','2026-11-23 17:00:26.043','2026-11-24 18:18:10.782'),('8025e353-77a4-42ea-b7a8-2f5c017da7f3','FS-FLO-001','Red Rose Grand Centrepieces','red-rose-grand-centrepieces','87a85b2b-11d4-4cf5-a175-16c10674d728','ff5d8967-94ba-42ec-ab91-3b2c833ff32a','Red Bloom','Spherical elevated rose arrangements set atop crystal pedestals with hanging teardrop glass orbs and floating votives.','{\"heightCm\":85,\"flowerCountPerUnit\":140}',3500,'per 10 tables',1400,'Décor',40,40,1,100,'AVAILABLE',1,1,1,'[\"centrepieces\",\"red bloom\",\"tables\",\"floral\",\"dining\"]','/reference_assets/hero_mandap_red.jpg','2026-11-23 17:00:26.164','2026-11-24 18:18:11.388'),('8b6879a7-4020-4786-9f62-8a9b80e9e88c','FS-WB-002','Brushed Brass Metal Stand Welcome Board','brushed-brass-stand-welcome-board','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','a845a763-5580-4fd2-830c-138ad36b3a23','Floral Majesty','Official 4S Catalog: Size W 86.6cm x H 120cm. Minimalist architectural rectangular brass easel frame with premium acrylic signage plate and floral corner corsage.','{\"width\":\"86.6cm\",\"height\":\"120cm\",\"frameMaterial\":\"Brushed Architectural Brass\"}',3200,'each',1200,'Décor',8,8,1,100,'AVAILABLE',1,1,1,'[\"welcome board\",\"brass\",\"acrylic\",\"minimalist\",\"modern\",\"seating chart\"]','/catalog/fs_catalog_05_welcome_board_easel_brass.jpg','2026-11-23 17:00:26.138','2026-11-24 18:18:11.226'),('a75b2045-34a7-45bb-b0c1-79803fa0bd75','FS-MAN-003','Beachfront Drape Pavilion Mandap','beachfront-drape-mandap','50f7fd80-eae8-4ac8-b33c-4899c736720d','af9a4d8e-54ab-4886-a526-6973f14524ca','Boho','Airy linen sheer draped mandap anchored with dried pampas grass, driftwood accents, and tropical monstera arrangements.','{\"dimensions\":\"5m x 5m x 3.8m\",\"setupTimeHours\":4,\"windRatedKmh\":45}',42000,'each',16500,'Décor',2,2,1,100,'AVAILABLE',1,1,1,'[\"beach\",\"boho\",\"outdoor\",\"destination\",\"drape\"]','/reference_assets/slide_boho.jpg','2026-11-23 17:00:26.031','2026-11-24 18:18:10.606'),('ae6e3107-3e5b-4ea9-9097-13e7b9e993fd','FS-SWG-001','Royal Floral Mehendi Swing (Jhoola)','royal-floral-mehendi-swing-jhoola','302f5bc4-949a-4a53-b76c-8ad96d7295cb','0fd9faef-96c1-428a-9de9-607a831e0881','Colourful Mehendi','Official 4S Catalog: Hand-carved traditional royal wooden swing (Jhoola) draped in rich magenta and teal silk valances, crowned with an immense arch of lilac, magenta, and purple florals.','{\"dimensions\":\"2.4m width x 2.8m height x 1.6m depth\",\"weightCapacityKg\":350,\"includesSilkCushions\":true,\"persianRugIncluded\":true}',24000,'each',9500,'Décor',2,2,1,100,'AVAILABLE',1,1,1,'[\"swing\",\"jhoola\",\"mehendi\",\"magenta\",\"teal\",\"floral canopy\",\"4s catalog\"]','/catalog/fs_catalog_13_swing_jhoola_floral_magenta_royal.jpg','2026-11-23 17:00:26.065','2026-11-24 18:18:10.945'),('c1b24eb3-bf83-4c83-b377-7c1476f912e9','FS-BAR-002','Art Deco Black & Gold Geometric Bar (6m)','art-deco-black-gold-bar','86c01c89-9885-4553-a449-4b73190b8628','6c6c5e5c-3097-45d8-9fee-c4de273c5306','Bling','Official 4S Catalog: Sizes W 244cm / W 600cm x H 122cm. Ultra-luxe Art Deco gilded chevron geometric pattern with glowing backlit bar top and cascading fiber-optic rain ceiling.','{\"widthOptions\":\"244cm or 600cm\",\"height\":\"122cm\",\"backlitLED\":true,\"powerRequired\":\"13A\"}',22000,'each',8800,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"bar\",\"art deco\",\"gold\",\"geometric\",\"bling\",\"cocktail\"]','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg','2026-11-23 17:00:26.085','2026-11-24 18:18:11.002'),('cb16a96d-bb09-47e2-85f3-d3ff16a4383b','FS-MAN-002','Pastel Blossom Floral Mandap','pastel-blossom-floral-mandap','50f7fd80-eae8-4ac8-b33c-4899c736720d','30c70288-e682-4510-8f04-2106bcbc18b3','Floral Majesty','Soft blush pink, cream hydrangea, and garden rose floral mandap with open pavilion design for panoramic photography.','{\"dimensions\":\"5.5m x 5.5m x 4m\",\"setupTimeHours\":5,\"weightKg\":700}',38000,'each',15000,'Décor',2,2,1,100,'LIMITED',1,1,1,'[\"mandap\",\"pastel\",\"floral majesty\",\"romantic\",\"day wedding\"]','/reference_assets/hero_floral_majesty.jpg','2026-11-23 17:00:26.022','2026-11-24 18:18:10.535'),('df6e6742-3742-4207-9e7f-a889b7578fbf','FS-STG-001','Bling Mirror Reflection Stage','bling-mirror-stage','1a206153-bf50-4420-a81b-a245b9b18e39','ebdab56b-2472-4c43-b310-628a12b83514','Bling','Ultra-luxurious full gold mirror acrylic stage platform with integrated underfloor LED matrix glow and crystal surround trim.','{\"dimensions\":\"12m x 6m x 0.8m\",\"loadCapacityKgPerSqm\":500,\"mirrorFinish\":\"99.8% reflective gold\"}',60000,'each',24000,'Staging & Trussing',2,2,1,100,'AVAILABLE',1,1,1,'[\"bling\",\"stage\",\"mirror\",\"reception\",\"gold\",\"luxury\"]','/reference_assets/slide_bling_stage.jpg','2026-11-23 17:00:26.158','2026-11-24 18:18:11.342'),('e3bb7a71-6c12-4422-8528-e641d90f1701','FS-PB-004','Rustic Monogram Wood Wall & Memory Gallery','rustic-wood-monogram-photo-wall','feeae6fa-f0ef-4692-a0db-e579dde93ef9','178d5d57-f208-47fe-85a6-3b7a373fe165','Boho','Official 4S Catalog: Weathered oak plank wood wall with laser-cut central couple monogram crest, hanging vintage picture frames, pedestal floral bouquets, and candle lanterns.','{\"dimensions\":\"3m width x 2.6m height\",\"material\":\"Natural Reclaimed Oak\",\"includesPedestals\":true}',11000,'each',4400,'Décor',3,3,1,100,'AVAILABLE',1,1,1,'[\"photobooth\",\"rustic\",\"wood\",\"monogram\",\"memory gallery\",\"boho\"]','/catalog/fs_catalog_04_photobooth_rustic_wood_bienvenue.jpg','2026-11-23 17:00:26.128','2026-11-24 18:18:11.167'),('f26462c2-394f-4b16-98b4-1622e1b17bbc','FS-SFX-001','Cold Sparkular Indoor Pyro Machines','cold-sparkular-fountains','0dc27313-b233-4dab-bfc0-e71c89ac2ba5','d6518992-fecb-4686-b4fd-a6614a619b7d','Bling','Non-hazardous, smell-free cold spark fountain machines safe for indoor ballrooms. Ideal for grand bride & groom entries and cake cutting.','{\"sparkHeightMetres\":5,\"safetyCert\":\"Civil Defense & Safety Approved\"}',4500,'set of 6 machines',1800,'Special Effects',12,12,1,100,'AVAILABLE',1,1,1,'[\"cold sparks\",\"pyro\",\"effects\",\"entry\",\"celebration\"]','/reference_assets/slide_sufi.jpg','2026-11-23 17:00:26.178','2026-11-24 18:18:11.461');
+/*!40000 ALTER TABLE `inventory_items` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `inventory_media`
+--
+
+DROP TABLE IF EXISTS `inventory_media`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inventory_media` (
+  `id` varchar(191) NOT NULL,
+  `itemId` varchar(191) NOT NULL,
+  `mediaType` enum('IMAGE','VIDEO') NOT NULL DEFAULT 'IMAGE',
+  `url` varchar(191) NOT NULL,
+  `altText` varchar(191) DEFAULT NULL,
+  `isPrimary` tinyint(1) NOT NULL DEFAULT 0,
+  `sortOrder` int(11) NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`),
+  KEY `inventory_media_itemId_idx` (`itemId`),
+  CONSTRAINT `inventory_media_itemId_fkey` FOREIGN KEY (`itemId`) REFERENCES `inventory_items` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inventory_media`
+--
+
+LOCK TABLES `inventory_media` WRITE;
+/*!40000 ALTER TABLE `inventory_media` DISABLE KEYS */;
+INSERT INTO `inventory_media` VALUES ('0666f27d-09d8-42d2-9824-00bd912688ba','532a947a-3f66-4f45-aab6-660ad89e6127','IMAGE','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg','Arabic Calligraphy Arched Panel Photobooth',1,0,'2026-11-24 18:18:11.132'),('234b3e69-ef1a-459d-ad35-243f6437605f','63162530-904d-44ff-8271-b8cf128072a4','IMAGE','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg','Royal Lotus Red & Gold Brocade Banquet Bar',1,0,'2026-11-24 18:18:11.077'),('27cbd2a0-d976-489a-8d84-929e7ab3e1c2','78478c6a-fa87-4d23-b919-273237e7067f','IMAGE','/catalog/fs_catalog_10_welcome_board_antique_mirror_lawn.jpg','Antique Grand Floor-Standing Mirror Sign (1.72m)',1,0,'2026-11-24 18:18:11.288'),('29021e28-c272-438f-bae6-9348cd2ca918','502b78b0-60ad-4a73-b071-0457d47ac0b0','IMAGE','/catalog/fs_catalog_02_bar_velvet_mediterranean.jpg','Mediterranean Blue Azulejo Tile Bar Counter (4.2m)',1,0,'2026-11-24 18:18:10.993'),('2a87915c-440c-47dd-9058-2fdbcb89ad88','8b6879a7-4020-4786-9f62-8a9b80e9e88c','IMAGE','/catalog/fs_catalog_05_welcome_board_easel_brass.jpg','Brushed Brass Metal Stand Welcome Board',1,0,'2026-11-24 18:18:11.251'),('31aa25bd-aa18-4122-bb4d-a272a35e3ffc','4d9502fa-5841-4e58-a352-92c734501613','IMAGE','/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg','Stepped Organic Curved Wave Screen Stage (7.3m)',1,0,'2026-11-24 18:18:10.744'),('47b68b63-c108-4eb5-9f4e-bbe7d0e9f3af','43334cb1-fdb8-4707-8325-26ef59ab6b9d','IMAGE','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg','Arabic Heritage Persian Carpet & Pampas Photobooth',1,0,'2026-11-24 18:18:11.107'),('62368299-2206-4866-ae7b-5b4a8bbd781c','7e810e84-f197-4951-a609-5b1ba7cc06ce','IMAGE','/catalog/fs_catalog_09_stage_moorish_arch_star_minimalist.jpg','Moorish Arched Candlelight Band Stage (11m)',1,0,'2026-11-24 18:18:10.811'),('6fe8896e-2f2c-4d9f-9993-f0da3c500328','434fe421-6efc-4587-bc28-dac883fd32c8','IMAGE','/catalog/fs_catalog_06_welcome_board_gold_mirror_pedestal.jpg','Ornate Gold Baroque Mirror Welcome Board (1.65m)',1,0,'2026-11-24 18:18:11.214'),('799abbb7-022b-43c7-9424-90cca2485b60','e3bb7a71-6c12-4422-8528-e641d90f1701','IMAGE','/catalog/fs_catalog_04_photobooth_rustic_wood_bienvenue.jpg','Rustic Monogram Wood Wall & Memory Gallery',1,0,'2026-11-24 18:18:11.184'),('7e6fc45f-6386-420d-a72d-4546dc6be586','f26462c2-394f-4b16-98b4-1622e1b17bbc','IMAGE','/reference_assets/slide_sufi.jpg','Cold Sparkular Indoor Pyro Machines',1,0,'2026-11-24 18:18:11.477'),('8473d4f5-6ed9-4d78-b24e-4b3aa26aa279','41e18bad-c337-45a1-b7e1-a9d3b79a00ff','IMAGE','/catalog/fs_catalog_07_direction_signage_wooden_beach.jpg','Festive Painted Wooden Crate Direction Signpost',1,0,'2026-11-24 18:18:11.328'),('85277211-d35e-4e13-be75-853511286d05','cb16a96d-bb09-47e2-85f3-d3ff16a4383b','IMAGE','/reference_assets/hero_floral_majesty.jpg','Pastel Blossom Floral Mandap',1,0,'2026-11-24 18:18:10.577'),('8a0274bb-c2c4-43a5-bb16-623dd762866f','1bbc6f9c-f8eb-40c4-9245-7f9314573e29','IMAGE','/reference_assets/hero_pastel.jpg','Gold Phoenix & Chiavari Chairs Set',1,0,'2026-11-24 18:18:11.509'),('8c65550c-6e29-43d4-a2fb-ae17b68d979f','8025e353-77a4-42ea-b7a8-2f5c017da7f3','IMAGE','/reference_assets/hero_mandap_red.jpg','Red Rose Grand Centrepieces',1,0,'2026-11-24 18:18:11.414'),('8dd3cf0b-caf0-495a-abf0-d4a33f818f27','710ed647-c01d-4f7f-a6dd-304963633ea7','IMAGE','/reference_assets/hero_mandap_red.jpg','Royal Red Floral Mandap',1,0,'2026-11-24 18:18:10.481'),('ad07f8ef-8111-43d1-948e-80072590d5ad','a75b2045-34a7-45bb-b0c1-79803fa0bd75','IMAGE','/reference_assets/slide_boho.jpg','Beachfront Drape Pavilion Mandap',1,0,'2026-11-24 18:18:10.650'),('b3d353f8-48ef-4194-ac83-7a8447b8506e','ae6e3107-3e5b-4ea9-9097-13e7b9e993fd','IMAGE','/catalog/fs_catalog_13_swing_jhoola_floral_magenta_royal.jpg','Royal Floral Mehendi Swing (Jhoola)',1,0,'2026-11-24 18:18:10.964'),('b6a086de-b41e-4eaa-ab2d-5967b9312c0c','c1b24eb3-bf83-4c83-b377-7c1476f912e9','IMAGE','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg','Art Deco Black & Gold Geometric Bar (6m)',1,0,'2026-11-24 18:18:11.020'),('bad93b6d-2332-4e46-8d33-e27425d2c660','5b3fbb51-6c99-4f38-9ee0-5b044ee864ed','IMAGE','/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg','Triple Arched French Window Floral Stage (7.0m)',1,0,'2026-11-24 18:18:10.935'),('d1e800be-2a92-44d4-9c12-4e4a58b5ad52','40956acd-247f-4ce6-9334-c0525da9ae2c','IMAGE','/catalog/fs_catalog_11_stage_haldi_pink_arches_modern_slat.jpg','Haldi Vibrant Pink Arched Panel Stage (4.88m)',1,0,'2026-11-24 18:18:10.865'),('d5edbb3c-5659-4f3d-b900-03ea169e5f9b','077909e2-7466-44db-bc84-5517772cdd98','IMAGE','/catalog/fs_catalog_12_stage_crystal_jali_moroccan_triangles.jpg','Moroccan Royal Jali Fretwork Gold Arch Stage',1,0,'2026-11-24 18:18:10.902'),('d6c69535-36ba-45e5-8aeb-e599530c51ae','0a86562d-88a9-44f4-9e53-10f899a24c7c','IMAGE','/reference_assets/slide_neon.jpg','Architectural Uplighting & Pin-Spot Package',1,0,'2026-11-24 18:18:11.452'),('dfd71f3e-126b-4601-b2dd-de3f3b46a66c','2ea9351e-4575-49b4-9d2b-b24564c08eea','IMAGE','/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg','Versace Imperial Gold Medallion Bar (5.9m)',1,0,'2026-11-24 18:18:11.051'),('e1d43b24-58f4-44c2-9cb3-dab1e0b47828','df6e6742-3742-4207-9e7f-a889b7578fbf','IMAGE','/reference_assets/slide_bling_stage.jpg','Bling Mirror Reflection Stage',1,0,'2026-11-24 18:18:11.369'),('fd262d8f-b18d-4063-9f0a-d9b8b2fbbea5','630b0c33-21fd-43cc-b15e-2121936087d9','IMAGE','/catalog/fs_catalog_01_photobooth_carpet_arabic.jpg','Tropical Neon Glow Foliage Photobooth',1,0,'2026-11-24 18:18:11.159');
+/*!40000 ALTER TABLE `inventory_media` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `inventory_subcategories`
+--
+
+DROP TABLE IF EXISTS `inventory_subcategories`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `inventory_subcategories` (
+  `id` varchar(191) NOT NULL,
+  `categoryId` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `description` varchar(191) DEFAULT NULL,
+  `isActive` tinyint(1) NOT NULL DEFAULT 1,
+  `sortOrder` int(11) NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `inventory_subcategories_categoryId_slug_key` (`categoryId`,`slug`),
+  KEY `inventory_subcategories_categoryId_idx` (`categoryId`),
+  CONSTRAINT `inventory_subcategories_categoryId_fkey` FOREIGN KEY (`categoryId`) REFERENCES `inventory_categories` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `inventory_subcategories`
+--
+
+LOCK TABLES `inventory_subcategories` WRITE;
+/*!40000 ALTER TABLE `inventory_subcategories` DISABLE KEYS */;
+INSERT INTO `inventory_subcategories` VALUES ('019eebc9-8bdb-4d2a-b385-a58c899dcf01','143dd6c5-c9c4-4d23-908f-a2238e9b7911','DJ Backline Systems','dj-backline-systems',NULL,1,1,'2026-11-23 17:00:25.956','2026-11-24 18:18:10.012'),('02c80a25-7a64-40e0-a042-405c02c72d0b','302f5bc4-949a-4a53-b76c-8ad96d7295cb','Garden Bloom Swing','garden-bloom-swing',NULL,1,2,'2026-11-23 17:00:25.933','2026-11-24 18:18:09.876'),('0cc3c6c1-9d30-426c-b86e-e90bf46a7434','86c01c89-9885-4553-a449-4b73190b8628','Velvet Draped Bar','velvet-draped-bar',NULL,1,4,'2026-11-23 17:00:25.885','2026-11-24 18:18:09.634'),('0d6b3c6d-eb23-404e-a265-94c18cc2056a','1a206153-bf50-4420-a81b-a245b9b18e39','Moorish Jali Arches','moorish-jali-arches',NULL,1,5,'2026-11-23 17:00:25.824','2026-11-24 18:18:09.324'),('0ecbbfc8-09b4-4218-b942-e428d3fd8d8c','096c812b-815d-4932-b129-55bff66decf7','Cocktail High Tables','cocktail-high-tables',NULL,1,2,'2026-11-23 17:00:25.988','2026-11-24 18:18:10.244'),('0fd9faef-96c1-428a-9de9-607a831e0881','302f5bc4-949a-4a53-b76c-8ad96d7295cb','Teal & Magenta Mehendi Jhoola','teal-magenta-mehendi-jhoola',NULL,1,1,'2026-11-23 17:00:25.930','2026-11-24 18:18:09.862'),('10390e7a-9568-47f0-930b-19e3783f4b27','87a85b2b-11d4-4cf5-a175-16c10674d728','Aisle Runners','aisle-runners',NULL,1,1,'2026-11-23 17:00:25.844','2026-11-24 18:18:09.392'),('10a4e8f8-ff0b-4ece-992f-7f038ac55c3a','1a206153-bf50-4420-a81b-a245b9b18e39','French Window Backdrops','french-window-backdrops',NULL,1,6,'2026-11-23 17:00:25.827','2026-11-24 18:18:09.339'),('15fbb9da-d516-4fed-9e67-12cfd053ae14','394d12e9-991f-4bee-ac62-22b3bc4927f5','Fairy Light Canopies','fairy-light-canopies',NULL,1,0,'2026-11-23 17:00:25.940','2026-11-24 18:18:09.905'),('161c908d-039d-4db5-bc38-d60ba81f4f96','c5ba4aab-55c4-4d9f-8e05-4966f0cff03d','Sufi & Qawwali Artists','sufi-qawwali-artists',NULL,1,1,'2026-11-23 17:00:25.976','2026-11-24 18:18:10.118'),('178d5d57-f208-47fe-85a6-3b7a373fe165','feeae6fa-f0ef-4692-a0db-e579dde93ef9','Rustic Wood Photo Wall','rustic-wood-photo-wall',NULL,1,3,'2026-11-23 17:00:25.899','2026-11-24 18:18:09.697'),('1e85ebc9-40cc-45fc-828b-6d150e186475','feeae6fa-f0ef-4692-a0db-e579dde93ef9','Arched Calligraphy Wall','arched-calligraphy-wall',NULL,1,1,'2026-11-23 17:00:25.894','2026-11-24 18:18:09.673'),('255da9aa-1a0d-4746-985d-5e8ba2aa2ee3','c5ba4aab-55c4-4d9f-8e05-4966f0cff03d','Luxury Wedding DJs','luxury-wedding-djs',NULL,1,2,'2026-11-23 17:00:25.979','2026-11-24 18:18:10.128'),('2795ae3a-c431-46ef-bc9e-148002221e60','51ebd78b-569a-4c40-a324-09ee266e0821','Mirror Aisle Carpets','mirror-aisle-carpets',NULL,1,1,'2026-11-23 17:00:25.862','2026-11-24 18:18:09.504'),('30c70288-e682-4510-8f04-2106bcbc18b3','50f7fd80-eae8-4ac8-b33c-4899c736720d','Floral Mandaps','floral-mandaps',NULL,1,0,'2026-11-23 17:00:25.773','2026-11-24 18:18:09.162'),('3a828127-9513-4190-92be-d13699d13286','096c812b-815d-4932-b129-55bff66decf7','Royal Velvet Sofas','royal-velvet-sofas',NULL,1,0,'2026-11-23 17:00:25.984','2026-11-24 18:18:10.180'),('3c2c379e-f80e-42a6-bb6a-994dd155331b','302f5bc4-949a-4a53-b76c-8ad96d7295cb','Royal Floral Swing','royal-floral-swing',NULL,1,0,'2026-11-23 17:00:25.927','2026-11-24 18:18:09.844'),('43f910cf-526c-4873-863a-cfae5acb84bc','1a206153-bf50-4420-a81b-a245b9b18e39','Geometric Frame Stages','geometric-frame-stages',NULL,1,7,'2026-11-23 17:00:25.830','2026-11-24 18:18:09.354'),('46f1e406-f435-4512-894e-3f56b7237a94','86c01c89-9885-4553-a449-4b73190b8628','Royal Lotus Brocade Bar','royal-lotus-brocade-bar',NULL,1,3,'2026-11-23 17:00:25.883','2026-11-24 18:18:09.624'),('478b510b-a368-404c-bca0-bf3eda0f9a49','1a206153-bf50-4420-a81b-a245b9b18e39','Flower Walls','flower-walls',NULL,1,2,'2026-11-23 17:00:25.811','2026-11-24 18:18:09.279'),('480b4730-979a-4666-8e02-8216f5f789b6','1a206153-bf50-4420-a81b-a245b9b18e39','LED Shimmer Stages','led-shimmer-stages',NULL,1,1,'2026-11-23 17:00:25.808','2026-11-24 18:18:09.261'),('4a031484-b8c8-40fa-8284-874782a328fb','394d12e9-991f-4bee-ac62-22b3bc4927f5','Chandelier Clusters','chandelier-clusters',NULL,1,3,'2026-11-23 17:00:25.948','2026-11-24 18:18:09.953'),('63749fbb-508b-4c17-b1b6-f0965209115e','87a85b2b-11d4-4cf5-a175-16c10674d728','Entrance Blooms','entrance-blooms',NULL,1,3,'2026-11-23 17:00:25.852','2026-11-24 18:18:09.445'),('695fc684-e75b-4ae8-880f-376a201fd70f','86c01c89-9885-4553-a449-4b73190b8628','Mediterranean Tile Bar','mediterranean-tile-bar',NULL,1,2,'2026-11-23 17:00:25.881','2026-11-24 18:18:09.605'),('697b8fef-4644-4ee0-97ea-4d5c28ff15e1','394d12e9-991f-4bee-ac62-22b3bc4927f5','Intelligent Beams','intelligent-beams',NULL,1,2,'2026-11-23 17:00:25.945','2026-11-24 18:18:09.933'),('6c6c5e5c-3097-45d8-9fee-c4de273c5306','86c01c89-9885-4553-a449-4b73190b8628','Art Deco Bar','art-deco-bar',NULL,1,0,'2026-11-23 17:00:25.875','2026-11-24 18:18:09.568'),('6f00852a-3695-4695-8448-8a9e3eb167fb','143dd6c5-c9c4-4d23-908f-a2238e9b7911','LED Video Displays','led-video-displays',NULL,1,2,'2026-11-23 17:00:25.959','2026-11-24 18:18:10.026'),('7997ee9b-fed8-4df7-8c38-9e236ca01af6','87a85b2b-11d4-4cf5-a175-16c10674d728','Hanging Floral Installations','hanging-floral-installations',NULL,1,2,'2026-11-23 17:00:25.848','2026-11-24 18:18:09.409'),('7cdfb515-ff53-41b6-9017-9d1658606840','143dd6c5-c9c4-4d23-908f-a2238e9b7911','Concert Line Array','concert-line-array',NULL,1,0,'2026-11-23 17:00:25.953','2026-11-24 18:18:09.997'),('8e969df8-5b65-4856-9887-1002dd7a55b3','394d12e9-991f-4bee-ac62-22b3bc4927f5','Architectural Uplighting','architectural-uplighting',NULL,1,1,'2026-11-23 17:00:25.943','2026-11-24 18:18:09.917'),('8ecae9c0-f5d9-4e61-adf1-5d34b6e62d0b','feeae6fa-f0ef-4692-a0db-e579dde93ef9','Bienvenue Memory Wall','bienvenue-memory-wall',NULL,1,4,'2026-11-23 17:00:25.901','2026-11-24 18:18:09.713'),('933cbde8-c11b-4119-964d-5af5d9071364','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','Festive Direction Signage','festive-direction-signage',NULL,1,3,'2026-11-23 17:00:25.917','2026-11-24 18:18:09.794'),('9504d60d-c9a1-42e5-8bd5-2ac7c1265ffe','096c812b-815d-4932-b129-55bff66decf7','Chiavari Dining Chairs','chiavari-dining-chairs',NULL,1,1,'2026-11-23 17:00:25.985','2026-11-24 18:18:10.222'),('97088cd4-9aed-4c84-a073-c555c7485f88','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','Beach Ceremony Signage','beach-ceremony-signage',NULL,1,4,'2026-11-23 17:00:25.919','2026-11-24 18:18:09.809'),('a06487fb-fa9a-4d0f-b60b-97220ff32131','50f7fd80-eae8-4ac8-b33c-4899c736720d','Draped Silk Mandaps','draped-silk-mandaps',NULL,1,1,'2026-11-23 17:00:25.787','2026-11-24 18:18:09.185'),('a135adab-3f7c-4294-9381-b2e811aff280','c5ba4aab-55c4-4d9f-8e05-4966f0cff03d','Live Fusion Bands','live-fusion-bands',NULL,1,0,'2026-11-23 17:00:25.974','2026-11-24 18:18:10.107'),('a264d6d8-cab3-4b2e-83ec-a96821f79648','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','Acrylic Floral Easels','acrylic-floral-easels',NULL,1,1,'2026-11-23 17:00:25.911','2026-11-24 18:18:09.766'),('a304376a-5fa2-42c9-8f4b-a45ffd6a4b9e','0dc27313-b233-4dab-bfc0-e71c89ac2ba5','Confetti Blasters','confetti-blasters',NULL,1,2,'2026-11-23 17:00:25.968','2026-11-24 18:18:10.085'),('a845a763-5580-4fd2-830c-138ad36b3a23','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','Brass Frame Boards','brass-frame-boards',NULL,1,2,'2026-11-23 17:00:25.914','2026-11-24 18:18:09.780'),('af9a4d8e-54ab-4886-a526-6973f14524ca','50f7fd80-eae8-4ac8-b33c-4899c736720d','Beachfront Mandaps','beachfront-mandaps',NULL,1,2,'2026-11-23 17:00:25.792','2026-11-24 18:18:09.200'),('bf94e306-c789-466f-906f-b99d0dcff454','51ebd78b-569a-4c40-a324-09ee266e0821','Floral Arches','floral-arches',NULL,1,0,'2026-11-23 17:00:25.859','2026-11-24 18:18:09.480'),('bfca7ff8-3b08-4b58-bb90-912f8c734798','50f7fd80-eae8-4ac8-b33c-4899c736720d','Contemporary Geometrics','contemporary-geometrics',NULL,1,3,'2026-11-23 17:00:25.795','2026-11-24 18:18:09.215'),('c4560412-f635-4b31-80eb-b4f6bc4a70a4','1a206153-bf50-4420-a81b-a245b9b18e39','Wave Screen Stages','wave-screen-stages',NULL,1,4,'2026-11-23 17:00:25.819','2026-11-24 18:18:09.310'),('c74650ff-e742-478f-91c6-1ab461e3b9b8','feeae6fa-f0ef-4692-a0db-e579dde93ef9','Arabic Heritage Photobooth','arabic-heritage-photobooth',NULL,1,0,'2026-11-23 17:00:25.892','2026-11-24 18:18:09.660'),('cc2fd544-be1f-4641-81f7-3a918cdb7e64','cd5a9f2a-4155-4d97-9c31-d56e7b2e36fe','Baroque Mirror Signs','baroque-mirror-signs',NULL,1,0,'2026-11-23 17:00:25.908','2026-11-24 18:18:09.752'),('ce4418a0-1eab-4948-adc5-e77b452733f6','feeae6fa-f0ef-4692-a0db-e579dde93ef9','Tropical Neon Photobooth','tropical-neon-photobooth',NULL,1,2,'2026-11-23 17:00:25.896','2026-11-24 18:18:09.685'),('d2aa0f98-58ff-4300-bbbf-1fe9d7b876af','86c01c89-9885-4553-a449-4b73190b8628','Versace Medallion Bar','versace-medallion-bar',NULL,1,1,'2026-11-23 17:00:25.878','2026-11-24 18:18:09.591'),('d6518992-fecb-4686-b4fd-a6614a619b7d','0dc27313-b233-4dab-bfc0-e71c89ac2ba5','Cold Sparkular Fountains','cold-sparkular-fountains',NULL,1,0,'2026-11-23 17:00:25.964','2026-11-24 18:18:10.056'),('eac5d004-fa6f-41e9-b60c-2b4a87a0f41b','1a206153-bf50-4420-a81b-a245b9b18e39','Grecian Columns','grecian-columns',NULL,1,3,'2026-11-23 17:00:25.815','2026-11-24 18:18:09.295'),('ebdab56b-2472-4c43-b310-628a12b83514','1a206153-bf50-4420-a81b-a245b9b18e39','Mirror Stages','mirror-stages',NULL,1,0,'2026-11-23 17:00:25.802','2026-11-24 18:18:09.246'),('f7fd4df5-f13e-4889-9362-43b868673672','0dc27313-b233-4dab-bfc0-e71c89ac2ba5','Low-Fog Dancing on Clouds','low-fog-dancing-on-clouds',NULL,1,1,'2026-11-23 17:00:25.966','2026-11-24 18:18:10.070'),('fac250b7-9e41-477b-990e-f3f1fae12ae0','51ebd78b-569a-4c40-a324-09ee266e0821','Grand Welcome Portals','grand-welcome-portals',NULL,1,2,'2026-11-23 17:00:25.865','2026-11-24 18:18:09.524'),('ff5d8967-94ba-42ec-ab91-3b2c833ff32a','87a85b2b-11d4-4cf5-a175-16c10674d728','Table Centrepieces','table-centrepieces',NULL,1,0,'2026-11-23 17:00:25.839','2026-11-24 18:18:09.380');
+/*!40000 ALTER TABLE `inventory_subcategories` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `invitation_templates`
+--
+
+DROP TABLE IF EXISTS `invitation_templates`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `invitation_templates` (
+  `id` varchar(191) NOT NULL,
+  `title` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `category` varchar(191) NOT NULL DEFAULT 'Wedding',
+  `description` text DEFAULT NULL,
+  `previewImage` varchar(191) NOT NULL,
+  `canvasWidth` int(11) NOT NULL DEFAULT 1080,
+  `canvasHeight` int(11) NOT NULL DEFAULT 1920,
+  `defaultSettings` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`defaultSettings`)),
+  `fieldsSchema` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`fieldsSchema`)),
+  `isActive` tinyint(1) NOT NULL DEFAULT 1,
+  `isFeatured` tinyint(1) NOT NULL DEFAULT 0,
+  `sortOrder` int(11) NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `invitation_templates_slug_key` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `invitation_templates`
+--
+
+LOCK TABLES `invitation_templates` WRITE;
+/*!40000 ALTER TABLE `invitation_templates` DISABLE KEYS */;
+INSERT INTO `invitation_templates` VALUES ('a6d1f8e9-6907-4a13-9566-884f730989f5','Grecian Ivory & Sunlit Haldi','grecian-ivory-haldi','Haldi & Ceremony','Warm Mediterranean sunburst accents with minimalist Roman architecture and floral borders.','/reference_assets/hero_grecian_haldi.jpg',1080,1920,'{\"fontFamily\":\"Georgia\",\"primaryColor\":\"#7A5E1C\",\"secondaryColor\":\"#E0BC66\",\"accentColor\":\"#0E1B3A\",\"headingText\":\"Join Us for a Joyous Celebration of Colors\",\"coupleNames\":\"Zoya & Aamir\",\"eventName\":\"Grecian Garden Haldi & Sangeet\",\"eventDate\":\"2026-10-15\",\"eventTime\":\"11:00 AM\",\"venueName\":\"Bulgari Resort Yacht Club\",\"venueAddress\":\"Jumeirah Bay Island\",\"rsvpContact\":\"+971 50 123 4567\",\"customMessage\":\"Dress code: Sunlit Yellow & Pastel Silks.\"}',NULL,1,1,1,'2026-11-23 17:00:26.206','2026-11-24 18:18:11.546'),('aba21ae5-680d-48ef-b4dc-d5f8844f1766','Midnight Velvet & Shimmer Gala','midnight-velvet-gala','Reception & Nikah','Dramatic navy night sky with kinetic gold shimmer dust, ideal for black-tie receptions and nikah banquets.','/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg',1080,1920,'{\"fontFamily\":\"Cinzel\",\"primaryColor\":\"#F7F3EC\",\"secondaryColor\":\"#E7C977\",\"accentColor\":\"#C8A24B\",\"headingText\":\"The Wedding Reception Of\",\"coupleNames\":\"Tariq & Noor\",\"eventName\":\"Grand Reception & Dinner Banquet\",\"eventDate\":\"2026-12-05\",\"eventTime\":\"8:00 PM\",\"venueName\":\"Armani Hotel Grand Ballroom\",\"venueAddress\":\"Downtown Ballroom\",\"rsvpContact\":\"rsvp@tariqnoor.ae\",\"customMessage\":\"An enchanting evening of music, gourmet dining, and celebrations.\"}',NULL,1,1,2,'2026-11-23 17:00:26.209','2026-11-24 18:18:11.562'),('cec73b94-8b2e-41c6-8a5c-186e450a7d31','Bohemian Sunset Sand','bohemian-sunset-sand','Beach Wedding','Natural linen textures, pampas plumes, and sunset terracotta tones for beachfront ceremonies.','/reference_assets/slide_boho.jpg',1080,1920,'{\"fontFamily\":\"Playfair Display\",\"primaryColor\":\"#2B1A09\",\"secondaryColor\":\"#C8A24B\",\"accentColor\":\"#D4A373\",\"headingText\":\"Two Souls, One Ocean Sunset\",\"coupleNames\":\"Chloe & Marcus\",\"eventName\":\"Beachside Vows & Dinner Under Stars\",\"eventDate\":\"2026-10-28\",\"eventTime\":\"4:30 PM\",\"venueName\":\"Nikki Beach Resort & Spa\",\"venueAddress\":\"Pearl Jumeira Waterfront\",\"rsvpContact\":\"+971 52 987 6543\",\"customMessage\":\"Barefoot luxury and sunset cocktails following the vows.\"}',NULL,1,1,3,'2026-11-23 17:00:26.212','2026-11-24 18:18:11.576'),('fb84915e-a9dd-4556-bff5-607ed87d1278','Royal Red Bloom Wedding','royal-red-bloom','Wedding','Opulent crimson and antique gold motif for royal Indian, Arab, or destination multi-day weddings.','/reference_assets/hero_mandap_red.jpg',1080,1920,'{\"fontFamily\":\"Playfair Display\",\"primaryColor\":\"#0E1B3A\",\"secondaryColor\":\"#C8A24B\",\"accentColor\":\"#E7C977\",\"headingText\":\"Together With Their Families\",\"coupleNames\":\"Priya & Rohan\",\"eventName\":\"Grand Wedding & Reception\",\"eventDate\":\"2026-11-20\",\"eventTime\":\"6:30 PM Onwards\",\"venueName\":\"The Grand St. Regis Ballroom\",\"venueAddress\":\"The Palm, Royal Ballroom\",\"rsvpContact\":\"concierge@fourseasons.com | +971 4 398 2211\",\"customMessage\":\"We request the honor of your presence and blessings as we unite in holy matrimony.\"}',NULL,1,1,0,'2026-11-23 17:00:26.194','2026-11-24 18:18:11.520');
+/*!40000 ALTER TABLE `invitation_templates` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `invitations`
+--
+
+DROP TABLE IF EXISTS `invitations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `invitations` (
+  `id` varchar(191) NOT NULL,
+  `shareSlug` varchar(191) NOT NULL,
+  `templateId` varchar(191) DEFAULT NULL,
+  `customerId` varchar(191) DEFAULT NULL,
+  `title` varchar(191) NOT NULL,
+  `coupleNames` varchar(191) DEFAULT NULL,
+  `eventName` varchar(191) NOT NULL,
+  `eventDate` datetime(3) DEFAULT NULL,
+  `eventTime` varchar(191) DEFAULT NULL,
+  `venueName` varchar(191) DEFAULT NULL,
+  `venueAddress` varchar(191) DEFAULT NULL,
+  `contactDetails` varchar(191) DEFAULT NULL,
+  `rsvpDeadline` datetime(3) DEFAULT NULL,
+  `customMessage` text DEFAULT NULL,
+  `fontFamily` varchar(191) DEFAULT 'Playfair Display',
+  `primaryColor` varchar(191) DEFAULT '#0E1B3A',
+  `secondaryColor` varchar(191) DEFAULT '#C8A24B',
+  `accentColor` varchar(191) DEFAULT '#E7C977',
+  `uploadedAssets` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`uploadedAssets`)),
+  `customData` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`customData`)),
+  `generatedImageUrl` varchar(191) DEFAULT NULL,
+  `generatedPdfUrl` varchar(191) DEFAULT NULL,
+  `status` varchar(191) NOT NULL DEFAULT 'DRAFT',
+  `viewsCount` int(11) NOT NULL DEFAULT 0,
+  `rsvpCount` int(11) NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `invitations_shareSlug_key` (`shareSlug`),
+  KEY `invitations_templateId_idx` (`templateId`),
+  KEY `invitations_customerId_idx` (`customerId`),
+  KEY `invitations_shareSlug_idx` (`shareSlug`),
+  CONSTRAINT `invitations_customerId_fkey` FOREIGN KEY (`customerId`) REFERENCES `customers` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `invitations_templateId_fkey` FOREIGN KEY (`templateId`) REFERENCES `invitation_templates` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `invitations`
+--
+
+LOCK TABLES `invitations` WRITE;
+/*!40000 ALTER TABLE `invitations` DISABLE KEYS */;
+INSERT INTO `invitations` VALUES ('9ebfcb80-3d0f-4dac-8979-942222a78ba6','grand-royal-wedding-of-noor-tariq-g2gp2w',NULL,NULL,'Grand Royal Wedding of Noor & Tariq',NULL,'Nikah & Grand Gala Reception','2026-12-28 18:30:00.000',NULL,NULL,NULL,NULL,NULL,'We cordially invite you to celebrate our union under the Dubai stars.','Playfair Display','#0E1B3A','#C8A24B','#E7C977','[]','{\"rsvps\":[{\"dietaryNotes\":\"Halal Gourmet\",\"wishes\":\"Congratulations to the lovely couple!\",\"guestEmail\":\"tariq@hashimi.ae\",\"guestCount\":2,\"guestName\":\"H.E. Tariq Al-Hashimi\",\"guestPhone\":\"+971509998888\",\"status\":\"ATTENDING\",\"submittedAt\":\"2026-11-23T17:21:42.676Z\"}]}',NULL,NULL,'ACTIVE',1,0,'2026-11-23 17:21:42.648','2026-11-23 17:21:42.678'),('9f32c0ee-def7-4ea3-a0f9-a8b61ac969f8','grand-royal-wedding-of-noor-tariq-9dz964',NULL,NULL,'Grand Royal Wedding of Noor & Tariq',NULL,'Nikah & Grand Gala Reception','2026-12-28 18:30:00.000',NULL,NULL,NULL,NULL,NULL,'We cordially invite you to celebrate our union under the Dubai stars.','Playfair Display','#0E1B3A','#C8A24B','#E7C977','[]','{\"rsvps\":[{\"dietaryNotes\":\"Halal Gourmet\",\"wishes\":\"Congratulations to the lovely couple!\",\"guestEmail\":\"tariq@hashimi.ae\",\"guestCount\":2,\"guestName\":\"H.E. Tariq Al-Hashimi\",\"guestPhone\":\"+971509998888\",\"status\":\"ATTENDING\",\"submittedAt\":\"2026-11-23T17:23:48.696Z\"}]}',NULL,NULL,'ACTIVE',1,0,'2026-11-23 17:23:48.678','2026-11-23 17:23:48.698');
+/*!40000 ALTER TABLE `invitations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `notifications`
+--
+
+DROP TABLE IF EXISTS `notifications`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `notifications` (
+  `id` varchar(191) NOT NULL,
+  `title` varchar(191) NOT NULL,
+  `message` text NOT NULL,
+  `type` varchar(191) NOT NULL DEFAULT 'INQUIRY',
+  `readStatus` tinyint(1) NOT NULL DEFAULT 0,
+  `actionUrl` varchar(191) DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `notifications`
+--
+
+LOCK TABLES `notifications` WRITE;
+/*!40000 ALTER TABLE `notifications` DISABLE KEYS */;
+INSERT INTO `notifications` VALUES ('43b489dd-2c62-4184-b5d3-4b147b8b18c5','New Inquiry from Princess Noura Al-Falasi','Reference: FS-REQ-2026-1393 | Event: ROYAL_LUXE_WEDDING | Guests: 450','INQUIRY',0,'/admin/inquiries/954d397d-434e-4623-93eb-4f37915be6ef','2026-11-23 17:21:39.468'),('567bad9b-0dcc-43fc-be18-2a7fa02f7af3','New Inquiry from Princess Noura Al-Falasi','Reference: FS-REQ-2026-9129 | Event: Wedding | Guests: 200','INQUIRY',0,'/admin/inquiries/c407b4e5-305d-4b33-9d80-94602ca95a13','2026-11-23 17:20:59.537'),('5f7f829a-1ce4-49c3-a82d-3dc5bcd63ddb','New Inquiry from Princess Noura Al-Falasi','Reference: FS-REQ-2026-3739 | Event: ROYAL_LUXE_WEDDING | Guests: 450','INQUIRY',0,'/admin/inquiries/b189f2da-7de9-4355-8c62-7cff3d2f1ac3','2026-11-23 17:23:45.518');
+/*!40000 ALTER TABLE `notifications` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `portfolio_projects`
+--
+
+DROP TABLE IF EXISTS `portfolio_projects`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `portfolio_projects` (
+  `id` varchar(191) NOT NULL,
+  `title` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `clientName` varchar(191) DEFAULT NULL,
+  `eventType` varchar(191) NOT NULL,
+  `eventDate` datetime(3) DEFAULT NULL,
+  `location` varchar(191) DEFAULT 'Dubai, UAE',
+  `description` text NOT NULL,
+  `coverImage` varchar(191) NOT NULL,
+  `images` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`images`)),
+  `videos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`videos`)),
+  `aiGeneratedImages` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`aiGeneratedImages`)),
+  `finalVideos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`finalVideos`)),
+  `category` varchar(191) DEFAULT 'Wedding',
+  `tags` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tags`)),
+  `isFeatured` tinyint(1) NOT NULL DEFAULT 0,
+  `isActive` tinyint(1) NOT NULL DEFAULT 1,
+  `sortOrder` int(11) NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `portfolio_projects_slug_key` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `portfolio_projects`
+--
+
+LOCK TABLES `portfolio_projects` WRITE;
+/*!40000 ALTER TABLE `portfolio_projects` DISABLE KEYS */;
+INSERT INTO `portfolio_projects` VALUES ('1cfe0e3b-5691-4043-a6df-1e7ab8edf7b9','Grecian Haldi Ceremony at Bulgari Yacht Club','grecian-haldi-bulgari','Zoya & Aamir','Haldi & Sangeet','2026-01-20 00:00:00.000','Jumeirah Bay, Dubai','Mediterranean-inspired open-air courtyard celebration with sculpted Roman pillars, fresh citrus centerpieces, and traditional marigold water cascades.','/reference_assets/hero_grecian_haldi.jpg',NULL,NULL,NULL,NULL,'Haldi','[\"Bulgari\",\"Grecian\",\"Outdoor\",\"Yellow Blooms\"]',1,1,1,'2026-11-23 17:00:26.262','2026-11-24 18:18:11.692'),('8adc371c-9e75-4695-b8ef-9b8dedd4f353','Midnight Bling Reception at Armani Hotel Ballroom','midnight-bling-armani','Fatima & Tariq','Reception Banquet','2026-03-01 00:00:00.000','Downtown Dubai','High-glamour black-tie evening featuring 4K shimmer LED kinetic walls, crystal chandeliers, and full room architectural Astera lighting.','/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg',NULL,NULL,NULL,NULL,'Reception','[\"Armani Hotel\",\"Bling\",\"Burj Khalifa\",\"LED Kinetic\"]',1,1,2,'2026-11-23 17:00:26.264','2026-11-24 18:18:11.713'),('b1e3d081-ea18-4667-82c1-89997a03cef3','The Royal Red Bloom Wedding at Atlantis The Royal','royal-red-bloom-atlantis','Priya & Rohan','Luxury Indian Wedding','2026-02-14 00:00:00.000','Palm Jumeirah, Dubai','A 500-guest regal celebration featuring a 6-metre Red Naomi rose mandap, gold mirror reflection stage, and synchronised cold spark fountains overlooking the waterfront skyline.','/reference_assets/hero_mandap_red.jpg',NULL,NULL,NULL,NULL,'Wedding','[\"Atlantis The Royal\",\"Red Bloom\",\"Mandap\",\"Gold Mirror Stage\"]',1,1,0,'2026-11-23 17:00:26.245','2026-11-24 18:18:11.657'),('b2d7db2e-543f-4fea-91bd-e96edb40a456','Palace Gala on The Palm Jumeirah','palace-gala-on-the-palm-jumeirah-364','Al-Maktoum Dignitary Guests','Royal Wedding','2026-11-23 18:08:35.843','Dubai, UAE','Grand 3-day Arabian royal wedding with 7.3m wave stage and Versace gold bar.','/reference_assets/hero_mandap_red.jpg','[\"/reference_assets/hero_mandap_red.jpg\"]',NULL,'[]',NULL,'Wedding','[\"Dubai Wedding\",\"Royal Mandap\",\"Wave Screen\"]',1,1,0,'2026-11-23 18:08:35.845','2026-11-23 18:08:35.845');
+/*!40000 ALTER TABLE `portfolio_projects` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `requirements`
+--
+
+DROP TABLE IF EXISTS `requirements`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `requirements` (
+  `id` varchar(191) NOT NULL,
+  `inquiryId` varchar(191) NOT NULL,
+  `serviceRequirements` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`serviceRequirements`)),
+  `inventoryPreferences` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`inventoryPreferences`)),
+  `preferredTheme` varchar(191) DEFAULT NULL,
+  `specialInstructions` text DEFAULT NULL,
+  `referenceAttachments` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`referenceAttachments`)),
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `requirements_inquiryId_key` (`inquiryId`),
+  CONSTRAINT `requirements_inquiryId_fkey` FOREIGN KEY (`inquiryId`) REFERENCES `inquiries` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `requirements`
+--
+
+LOCK TABLES `requirements` WRITE;
+/*!40000 ALTER TABLE `requirements` DISABLE KEYS */;
+INSERT INTO `requirements` VALUES ('2f6e1664-ba78-4bb9-a6b1-c45975c6471c','c407b4e5-305d-4b33-9d80-94602ca95a13','[\"Wedding Production\",\"AI Concepting\"]','[]','Red Bloom','','[]','2026-11-23 17:20:59.529','2026-11-23 17:20:59.529'),('4770bb0b-c975-4e57-8e62-9209a7a6b92b','954d397d-434e-4623-93eb-4f37915be6ef','[\"Wedding Production\",\"AI Concepting\"]','[]','Royal Gold & Crimson Rose','Requires Stepped Wave Screen Stage (7.3m), Moorish Arch Band Stage, and Versace Bar Counter.','[]','2026-11-23 17:21:39.466','2026-11-23 17:21:39.466'),('5bc4c7f2-7a58-44d9-8d63-6cf6a09ab899','b189f2da-7de9-4355-8c62-7cff3d2f1ac3','[\"Wedding Production\",\"AI Concepting\"]','[]','Royal Gold & Crimson Rose','Requires Stepped Wave Screen Stage (7.3m), Moorish Arch Band Stage, and Versace Bar Counter.','[]','2026-11-23 17:23:45.512','2026-11-23 17:23:45.512'),('8b3c4cc7-a614-4cdb-9c04-86ec49d75fbd','1ffb69e8-7d3e-45c8-b63d-c8dacc5bc246','[\"Turnkey Wedding Production\",\"AI Visual Preview\",\"Cold Sparkular Pyro\"]','[\"FS-MAN-001\",\"FS-STG-005\",\"FS-FLO-001\",\"FS-SFX-001\"]','Red Bloom','Ceremony begins precisely at 6:30 PM with bride walk-in over mirrored floral aisle.',NULL,'2026-11-23 17:00:26.290','2026-11-23 17:00:26.290');
+/*!40000 ALTER TABLE `requirements` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `roles`
+--
+
+DROP TABLE IF EXISTS `roles`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `roles` (
+  `id` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `description` varchar(191) DEFAULT NULL,
+  `permissions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`permissions`)),
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `roles_name_key` (`name`),
+  UNIQUE KEY `roles_slug_key` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `roles`
+--
+
+LOCK TABLES `roles` WRITE;
+/*!40000 ALTER TABLE `roles` DISABLE KEYS */;
+INSERT INTO `roles` VALUES ('248d218c-3586-428c-8707-535b88ccd3c4','Client','customer','Prospective or confirmed event client','{\"view_portal\":true,\"create_inquiry\":true,\"build_invitation\":true}','2026-11-23 17:00:25.514','2026-11-23 17:00:25.514'),('3c3b88b1-6c43-4850-88aa-9e3f55d8dd7b','Event Operations Manager','manager','Manages bookings, availability, inquiries, and customer communication','{\"manage_inventory\":true,\"manage_bookings\":true,\"view_analytics\":true}','2026-11-23 17:00:25.498','2026-11-23 17:00:25.498'),('7302705a-fe6f-4cda-9528-ff7484278500','Administrator','admin','Super Administrator with full access across all 19 modules','{\"all\":true,\"manage_users\":true,\"manage_inventory\":true,\"manage_ai\":true,\"manage_integrations\":true}','2026-11-23 17:00:25.362','2026-11-23 17:00:25.362'),('ce243a78-a730-4116-ac18-999731cb78f9','Creative & AI Designer','designer','Generates creative combinations, manages templates, and AI concepts','{\"manage_ai\":true,\"manage_invitations\":true}','2026-11-23 17:00:25.504','2026-11-23 17:00:25.504');
+/*!40000 ALTER TABLE `roles` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `services`
+--
+
+DROP TABLE IF EXISTS `services`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `services` (
+  `id` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `slug` varchar(191) NOT NULL,
+  `description` text NOT NULL,
+  `shortDesc` varchar(191) DEFAULT NULL,
+  `priceStarting` double DEFAULT 0,
+  `pricingUnit` varchar(191) DEFAULT 'event',
+  `images` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`images`)),
+  `videos` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`videos`)),
+  `features` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`features`)),
+  `isFeatured` tinyint(1) NOT NULL DEFAULT 0,
+  `isActive` tinyint(1) NOT NULL DEFAULT 1,
+  `sortOrder` int(11) NOT NULL DEFAULT 0,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `services_slug_key` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `services`
+--
+
+LOCK TABLES `services` WRITE;
+/*!40000 ALTER TABLE `services` DISABLE KEYS */;
+INSERT INTO `services` VALUES ('34b91391-ab6d-4a1a-8c2e-896d94840f22','AI Concept Generation & Visual Atelier','ai-concept-generation','Our proprietary atelier allows you to combine real rental inventory elements into high-resolution photorealistic imagery and 4K conceptual video walkthroughs before commitment.','See your exact inventory combination brought to life with AI.',5000,'event','[\"/catalog/fs_catalog_15_stage_marina_arch_casino_french_window.jpg\",\"/catalog/fs_catalog_03_bar_artdeco_versace_lotus.jpg\"]',NULL,'[\"Unlimited Combinations Builder\",\"High-Res Downloadable AI Concept Renders\",\"Cinematic Drone & Steadicam Simulation\",\"Exportable Moodboards with Budget Tracking\"]',1,1,1,'2026-11-23 17:00:26.228','2026-11-24 18:18:11.614'),('7552abe5-9e29-49d3-80d2-596da01efb4d','Dynamic Interactive Digital Invitations','dynamic-invitations','State-of-the-art responsive digital wedding invitations with dynamic guest personalization, RSVP tracking, Google Maps directions, and one-click WhatsApp broadcast delivery.','Bespoke mobile invitations with live RSVP and WhatsApp sharing.',2500,'event','[\"/reference_assets/hero_floral_majesty.jpg\",\"/catalog/fs_catalog_06_welcome_board_gold_mirror_pedestal.jpg\"]',NULL,'[\"Multi-Device Mobile Responsive\",\"Instant WhatsApp Share Links\",\"Live RSVP & Dietary Requirements Dashboard\",\"Custom Font & Color Styling\"]',1,1,3,'2026-11-23 17:00:26.237','2026-11-24 18:18:11.641'),('7e612e46-c0e9-4f9f-bd4c-12828a14b12d','VIP Royal Protocol & Concierge','vip-royal-protocol-concierge-282','Full white-glove protocol management for royal and VIP wedding dignitaries in Dubai.','Full white-glove protocol management for royal and VIP wedding dignitaries in Dubai.',65000,'event','[\"/reference_assets/hero_mandap_red.jpg\"]',NULL,'[\"Royal Protocol Guard\",\"VIP Majlis Lounge\",\"Dedicated Concierge\"]',1,1,0,'2026-11-23 18:08:35.820','2026-11-23 18:08:35.820'),('c7c9faa5-9322-4ca7-b696-19bcd794b869','Luxury Sangeet, Mehendi & Cultural Nights','sangeet-mehendi-nights','Vibrant color palettes, Moroccan glass lanterns, interactive folk artist stations, and concert-grade audio-visual trusses tailored for unforgettable musical celebrations.','Vibrant, high-energy experiential cultural nights.',45000,'event','[\"/catalog/fs_catalog_13_swing_jhoola_floral_magenta_royal.jpg\",\"/catalog/fs_catalog_11_stage_haldi_pink_arches_modern_slat.jpg\"]',NULL,'[\"Custom Dance Stage & Trussing\",\"Low Fog & Sparkular Pyrotechnics\",\"Comfortable Royal Majlis Lounges\",\"LED Walls & Dynamic Live Video Switching\"]',1,1,2,'2026-11-23 17:00:26.234','2026-11-24 18:18:11.628'),('e9c69b09-39ba-4274-882c-12ffa9a23536','Bespoke Wedding Architecture & Production','bespoke-wedding-production','Complete turnkey wedding styling, 3D floor plan engineering, structural floral mandap installation, lighting choreography, and day-of stage management.','Turnkey luxury wedding production from concept to execution.',75000,'event','[\"/reference_assets/hero_mandap_red.jpg\",\"/catalog/fs_catalog_08_stage_curve_wave_screen_triple_arch.jpg\"]',NULL,'[\"Dedicated Lead Creative Director\",\"Full 3D Photorealistic Pre-visualization\",\"VIP Protocol & Hospitality Coordination\",\"Civil Defense & Venue Permits\"]',1,1,0,'2026-11-23 17:00:26.215','2026-11-24 18:18:11.592');
+/*!40000 ALTER TABLE `services` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `system_settings`
+--
+
+DROP TABLE IF EXISTS `system_settings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `system_settings` (
+  `id` varchar(191) NOT NULL,
+  `settingKey` varchar(191) NOT NULL,
+  `settingValue` text NOT NULL,
+  `group` varchar(191) NOT NULL DEFAULT 'general',
+  `description` varchar(191) DEFAULT NULL,
+  `isPublic` tinyint(1) NOT NULL DEFAULT 0,
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `system_settings_settingKey_key` (`settingKey`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `system_settings`
+--
+
+LOCK TABLES `system_settings` WRITE;
+/*!40000 ALTER TABLE `system_settings` DISABLE KEYS */;
+INSERT INTO `system_settings` VALUES ('045dd39d-30cf-4619-895d-1d411c61f891','brand_name','Four Seasons','branding','Platform Brand Name',1,'2026-11-24 18:18:08.810'),('18b14086-156e-4c09-b530-b28549d8eb69','seo_robots','index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1','seo','Search Robot Index Directives',1,'2026-11-24 18:18:09.043'),('2ade7850-71e1-4aca-9056-28730c7fda64','enable_double_booking_prevention','true','inventory','Strict transactional conflict check for inventory dates',1,'2026-11-24 18:18:08.906'),('4bbc3dd6-45f5-4969-9035-773d8851a924','seo_google_verification','google-site-verification-token-fourseasons','seo','Google Search Console Verification Tag',1,'2026-11-24 18:18:09.069'),('5864fdbb-f378-4dfd-a47b-826908cde8eb','whatsapp_number','+971 50 882 2026','integrations','Official WhatsApp Business Number',1,'2026-11-24 18:18:08.884'),('6cfb23f4-1b25-433d-8047-96857baec929','seo_meta_keywords','luxury wedding planner, royal mandap, wave stage, event organizers, four seasons','seo','Target Organic Search Keywords',1,'2026-11-24 18:18:08.952'),('7ab6bccb-3477-4a13-95a0-75e5e00d58ee','seo_meta_title','Four Seasons | Luxury Wedding & Event Atelier','seo','Primary Search Engine Meta Title',1,'2026-11-24 18:18:08.924'),('7e1d9743-24a5-45f7-8cf8-e1f12fcc5d11','vat_percentage','5','finance','UAE Standard VAT percentage',1,'2026-11-24 18:18:08.914'),('7f1bc4ff-359e-4ccb-a606-54afa46c1849','seo_twitter_card','summary_large_image','seo','Twitter Card Preview Type',1,'2026-11-24 18:18:09.009'),('8df75bb6-b0c6-412d-a5d4-7115599290d4','seo_og_image','/reference_assets/hero_mandap_red.jpg','seo','OpenGraph & Twitter Preview Image',1,'2026-11-24 18:18:08.989'),('8f10e62f-81cd-4757-801c-41a918118ce6','contact_phone','+971 4 398 2211','general','Concierge Telephone',1,'2026-11-24 18:18:08.875'),('91f141fe-2a56-455b-b25b-9baf4b8e1296','seo_geo_placename','Luxury Events Atelier','seo','Geographic City & Country',1,'2026-11-24 18:18:09.101'),('983b6893-2ab5-41af-930d-f5bd0d034b27','seo_og_description','Design your dream celebration with AI precision and authentic luxury atelier inventory.','seo','OpenGraph Social Share Description',1,'2026-11-24 18:18:08.975'),('984fed1b-672b-4ce0-a09e-b057bc3bb085','brand_tagline','Luxury Weddings & Events Atelier','branding','Hero Brand Tagline',1,'2026-11-24 18:18:08.829'),('9befafa9-5759-43e7-928a-fcd39d0aade6','ai_active_provider','modular_mock','ai','Active AI Generation Provider',1,'2026-11-24 18:18:08.894'),('a206279d-8320-4d0a-ae03-7d0435f688d0','seo_og_title','Four Seasons — Bespoke Luxury Celebrations & Weddings','seo','OpenGraph Social Share Title',1,'2026-11-24 18:18:08.965'),('b163ed85-b39f-4606-aeb7-ee965e746679','contact_email','concierge@fourseasons.com','general','Primary Contact Email',1,'2026-11-24 18:18:08.865'),('c24649d4-bf9b-4c98-a2c7-b4090695606d','seo_canonical_url','https://fourseasons.events','seo','Canonical URL',1,'2026-11-24 18:18:09.026'),('c7788a11-2051-4ef9-a253-88672cd07cec','seo_meta_description','Premier luxury wedding & event organizers. AI-powered event concepting, authentic rental mandaps, wave screen stages, Versace bars, and turnkey celebrations.','seo','Primary Search Engine Meta Description',1,'2026-11-24 18:18:08.940'),('d62507f2-f61c-42fe-977e-6dd18f949743','default_currency','AED','finance','Base Operational Currency',1,'2026-11-24 18:18:08.844'),('de57c994-0902-48f6-a7af-3af2361a1d23','seo_geo_region','AE','seo','Geographic Region Code',1,'2026-11-24 18:18:09.086'),('e22457a1-592c-4afa-a8d3-193bba00de2a','seo_author','Four Seasons Events Organizers LLC','seo','Website Author / Entity',1,'2026-11-24 18:18:09.056');
+/*!40000 ALTER TABLE `system_settings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `users` (
+  `id` varchar(191) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `passwordHash` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `phone` varchar(191) DEFAULT NULL,
+  `roleId` varchar(191) NOT NULL,
+  `isActive` tinyint(1) NOT NULL DEFAULT 1,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `users_email_key` (`email`),
+  KEY `users_roleId_idx` (`roleId`),
+  CONSTRAINT `users_roleId_fkey` FOREIGN KEY (`roleId`) REFERENCES `roles` (`id`) ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `users`
+--
+
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES ('0611b457-39b4-4fa8-94b2-a4d48e6c65ec','admin@fourseasons.ae','$2a$10$t./pQVHn7YL4xAWM0gXSyeX4wR0rdzifaSikMJa6pl6gTtD/gf6.G','Four Seasons Administrator','+971 4 398 2211','7302705a-fe6f-4cda-9528-ff7484278500',1,'2026-11-23 17:00:25.662','2026-11-24 18:18:08.751'),('b8e855a9-4a7c-4b0f-8713-e9ab033ad2b7','manager@fourseasons.ae','$2a$10$t./pQVHn7YL4xAWM0gXSyeePJZ9BfMl8TaYFbN/lCHQuFBQOuwyxS','Operations Manager','+971 50 123 4567','3c3b88b1-6c43-4850-88aa-9e3f55d8dd7b',1,'2026-11-23 17:00:25.691','2026-11-24 18:18:08.788');
+/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `whatsapp_integrations`
+--
+
+DROP TABLE IF EXISTS `whatsapp_integrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `whatsapp_integrations` (
+  `id` varchar(191) NOT NULL,
+  `apiToken` text DEFAULT NULL,
+  `phoneNumberId` varchar(191) DEFAULT NULL,
+  `businessAccountId` varchar(191) DEFAULT NULL,
+  `webhookVerifyToken` varchar(191) DEFAULT NULL,
+  `isEnabled` tinyint(1) NOT NULL DEFAULT 0,
+  `autoReplyWelcome` tinyint(1) NOT NULL DEFAULT 1,
+  `autoSendBookingConfirm` tinyint(1) NOT NULL DEFAULT 1,
+  `autoSendInvitationLink` tinyint(1) NOT NULL DEFAULT 1,
+  `templatesConfig` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`templatesConfig`)),
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `whatsapp_integrations`
+--
+
+LOCK TABLES `whatsapp_integrations` WRITE;
+/*!40000 ALTER TABLE `whatsapp_integrations` DISABLE KEYS */;
+INSERT INTO `whatsapp_integrations` VALUES ('whatsapp-default-config',NULL,'123456789012345','987654321098765','fs_whatsapp_verify_token_2026',1,1,1,1,'{\"inquiry_welcome\":\"fs_inquiry_received_v1\",\"booking_confirmed\":\"fs_booking_confirmation_v1\",\"invitation_share\":\"fs_invitation_view_v1\"}','2026-11-23 17:00:26.333','2026-11-23 17:00:26.333');
+/*!40000 ALTER TABLE `whatsapp_integrations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `zoho_integrations`
+--
+
+DROP TABLE IF EXISTS `zoho_integrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `zoho_integrations` (
+  `id` varchar(191) NOT NULL,
+  `environment` varchar(191) NOT NULL DEFAULT 'production',
+  `clientId` varchar(191) DEFAULT NULL,
+  `clientSecret` varchar(191) DEFAULT NULL,
+  `refreshToken` varchar(191) DEFAULT NULL,
+  `accessToken` text DEFAULT NULL,
+  `tokenExpiresAt` datetime(3) DEFAULT NULL,
+  `apiDomain` varchar(191) DEFAULT 'https://www.zohoapis.com',
+  `isEnabled` tinyint(1) NOT NULL DEFAULT 0,
+  `autoSyncLeads` tinyint(1) NOT NULL DEFAULT 1,
+  `syncFrequencyMinutes` int(11) NOT NULL DEFAULT 15,
+  `lastSyncAt` datetime(3) DEFAULT NULL,
+  `lastError` text DEFAULT NULL,
+  `createdAt` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updatedAt` datetime(3) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `zoho_integrations`
+--
+
+LOCK TABLES `zoho_integrations` WRITE;
+/*!40000 ALTER TABLE `zoho_integrations` DISABLE KEYS */;
+INSERT INTO `zoho_integrations` VALUES ('zoho-default-config','production','1000.EXAMPLE_ZOHO_CLIENT_ID','EXAMPLE_ZOHO_CLIENT_SECRET',NULL,NULL,NULL,'https://www.zohoapis.com',1,1,15,NULL,NULL,'2026-11-23 17:00:26.319','2026-11-23 17:00:26.319');
+/*!40000 ALTER TABLE `zoho_integrations` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-11-24 23:48:57

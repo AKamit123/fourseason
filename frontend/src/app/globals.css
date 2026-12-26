@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF8F5;
+  --foreground: #1E1A16;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #1E1A16;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Luxury Scrollbar - Light Neutral Edition */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EDE2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B38E36;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8F6E22;
+}
+
+/* Luxury Glassmorphism - Light Pastel Edition */
+.glass-gold {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(179, 142, 54, 0.28);
+  box-shadow: 0 10px 30px -10px rgba(180, 160, 130, 0.15);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 224, 210, 0.9);
+  box-shadow: 0 8px 25px -8px rgba(30, 26, 22, 0.05);
+}
+
+.pastel-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E0D2;
+  box-shadow: 0 8px 25px -8px rgba(30, 26, 22, 0.04);
+}
+
+.pastel-pill {
+  background: #F6EED8;
+  border: 1px solid #E3D4B3;
+  color: #785E1A;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #B38E36 0%, #8F6E22 50%, #6A5016 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #DFBE6F 0%, #B38E36 52%, #95721F 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 25px -8px rgba(179, 142, 54, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-gradient-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -8px rgba(179, 142, 54, 0.65);
+}
+
+.gold-border-glow {
+  box-shadow: 0 0 0 1px rgba(179, 142, 54, 0.3), 0 8px 30px -10px rgba(180, 160, 130, 0.2);
+}
+
+/* Luxury animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+@keyframes pulseSubtleGlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.04); }
+}
+
+@keyframes shimmerEffect {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseSubtleGlow 8s ease-in-out infinite;
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(90deg, #B38E36 0%, #6A5016 50%, #B38E36 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerEffect 4s linear infinite;
+}
