@@ -41,6 +41,15 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   const themes = ['All', 'Engagement', 'Haldi', 'Hindu Wedding', 'Mehendi', 'Nikah', 'Reception', 'Sufi Night'];
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const q = new URLSearchParams(window.location.search).get('q');
+      if (q && q.trim()) {
+        setSearchQuery(q.trim());
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     loadData();
   }, [selectedCategory, selectedTheme, searchQuery]);
 
