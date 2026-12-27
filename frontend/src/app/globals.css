@@ -117,3 +117,21 @@ body {
   -webkit-text-fill-color: transparent;
   animation: shimmerEffect 4s linear infinite;
 }
+
+/* Hide Google Translate top banner & tooltip while keeping full-site translation active */
+body {
+  top: 0 !important;
+}
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+font {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}

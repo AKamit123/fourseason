@@ -136,6 +136,33 @@ const LanguageContext = createContext<LanguageContextValue>({
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<LangCode>('en');
 
+  const setGoogleTranslateCookie = (target: LangCode) => {
+    if (typeof document === 'undefined') return;
+    if (target === 'ar') {
+      document.cookie = 'googtrans=/en/ar; path=/';
+      document.cookie = `googtrans=/en/ar; path=/; domain=${window.location.hostname}`;
+    } else {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname}`;
+    }
+  };
+
+  const applyGoogleTranslate = (target: LangCode, retries = 12) => {
+    if (typeof window === 'undefined') return;
+    setGoogleTranslateCookie(target);
+    const select = document.querySelector<HTMLSelectElement>('select.goog-te-combo');
+    if (select) {
+      if (select.value !== target) {
+        select.value = target;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      return;
+    }
+    if (retries > 0) {
+      setTimeout(() => applyGoogleTranslate(target, retries - 1), 250);
+    }
+  };
+
   useEffect(() => {
     try {
       const saved = localStorage.getItem('fs_lang') as LangCode | null;
@@ -143,8 +170,35 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setLangState(saved);
         document.documentElement.lang = saved;
         document.documentElement.dir = saved === 'ar' ? 'rtl' : 'ltr';
+        setGoogleTranslateCookie(saved);
       }
     } catch (_) {}
+
+    if (typeof window !== 'undefined' && !document.getElementById('google-translate-script')) {
+      (window as any).googleTranslateElementInit = () => {
+        const gt = (window as any).google?.translate;
+        if (gt?.TranslateElement) {
+          new gt.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages: 'en,ar',
+              autoDisplay: false,
+            },
+            'google_translate_element'
+          );
+          const current = (localStorage.getItem('fs_lang') as LangCode | null) || 'en';
+          if (current === 'ar') {
+            setTimeout(() => applyGoogleTranslate('ar'), 300);
+          }
+        }
+      };
+
+      const script = document.createElement('script');
+      script.id = 'google-translate-script';
+      script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+      document.body.appendChild(script);
+    }
   }, []);
 
   const setLang = (next: LangCode) => {
@@ -156,12 +210,14 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       localStorage.setItem('fs_lang', next);
     } catch (_) {}
+    applyGoogleTranslate(next);
   };
 
   const t = (key: string) => TRANSLATIONS[lang]?.[key] || TRANSLATIONS.en[key] || key;
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>
+      <div id="google_translate_element" className="hidden" aria-hidden="true" />
       {children}
     </LanguageContext.Provider>
   );

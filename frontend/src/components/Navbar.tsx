@@ -153,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* Language Switcher (EN | AR RTL) */}
-            <div className="hidden lg:flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
+            <div className="notranslate hidden lg:flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
               {(['en', 'ar'] as const).map((code) => (
                 <button
                   key={code}
@@ -356,7 +356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <div className="pt-4 border-t border-[#EDE3D2] flex items-center justify-between">
               <span className="text-[11px] font-semibold text-[#786F62]">Language</span>
-              <div className="flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
+              <div className="notranslate flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
                 {(['en', 'ar'] as const).map((code) => (
                   <button
                     key={code}
