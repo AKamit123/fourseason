@@ -24,31 +24,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
   return (
     <section
       id="home"
-      className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 overflow-hidden bg-[#18130F] text-white"
+      className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 overflow-hidden bg-[#18130F] text-[#1E1A16]"
     >
-      {/* Full-Width Rich Darkened Luxury Beach Background Banner */}
+      {/* Full-Width Vivid Luxury Beach Background Banner */}
       <img
         src="/ai_home/beach_wedding_banner.jpg"
         alt="Luxury Beach Celebration"
-        className="absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-[1.08]"
+        className="absolute inset-0 w-full h-full object-cover brightness-[0.88] contrast-[1.08]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#16110D]/88 via-[#16110D]/55 to-[#16110D]/25" />
+      {/* Soft Light Gradient on Left for Text Readability, Clear Vivid Beach on Right */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(255,253,249,0.88) 0%, rgba(250,243,232,0.72) 42%, rgba(24,19,15,0.10) 100%)',
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-            <p className="font-script text-2xl sm:text-3xl text-[#F2D17B] drop-shadow-sm">
+            <p className="font-script text-2xl sm:text-3xl text-[#9E7822]">
               {isAr ? 'حيث تتحول الأحلام إلى احتفالات خالدة' : 'Where Dreams Become Timeless Celebrations'}
             </p>
 
-            <h1 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white drop-shadow-md">
+            <h1 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-[#1E1A16]">
               {isAr ? 'صمّم احتفالك ' : 'Design Your Grand '}
-              <span className="text-[#E8C56E] block sm:inline">
+              <span className="gold-gradient-text block sm:inline">
                 {isAr ? 'بلمسة فاخرة' : 'Celebration'}
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-white/90 max-w-lg font-medium leading-relaxed drop-shadow-sm">
+            <p className="text-sm sm:text-base text-[#2D261E] max-w-lg font-medium leading-relaxed">
               {isAr
                 ? 'اختر من مخزوننا الفاخر، وشاهد التصميم بالذكاء الاصطناعي بزاوية 16:9، وأرسل دعوات رقمية فاخرة.'
                 : 'Curate real in-house luxury decor, preview your full venue in 16:9 with AI, send digital RSVP invitations, and export instant client proposals.'}
