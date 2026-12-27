@@ -154,18 +154,16 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
     <>
       {/* Floating Bottom Action Buttons */}
       <div className="fixed bottom-5 right-4 sm:right-6 z-50 flex items-center gap-2.5">
-        {/* Direct WhatsApp Quick Pill */}
+        {/* Direct WhatsApp Icon-Only Button */}
         <a
           href={directWhatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-2xl hover:scale-105 active:scale-95 transition-all border border-emerald-400/40 group"
-          title="Direct WhatsApp Chat with Four Seasons Concierge"
+          className="w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl hover:scale-105 active:scale-95 transition-all border border-emerald-400/40 flex items-center justify-center"
+          title={lang === 'ar' ? 'كونسيرج واتساب' : 'WhatsApp Concierge'}
+          aria-label={lang === 'ar' ? 'كونسيرج واتساب' : 'WhatsApp Concierge'}
         >
-          <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
-            <MessageCircle className="w-3.5 h-3.5 text-white" />
-          </div>
-          <span className="tracking-wide">{lang === 'ar' ? 'كونسيرج واتساب' : 'WhatsApp Concierge'}</span>
+          <MessageCircle className="w-5 h-5 text-white" />
         </a>
 
         {/* AI Concierge Chatbot Launcher Button */}
