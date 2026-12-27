@@ -108,9 +108,13 @@ export async function GET(req: NextRequest) {
           mehndi: 'mehendi',
           sangeeth: 'sangeet',
           jhula: 'jhoola',
-          centerpiece: 'centrepiece',
-          centerpieces: 'centrepieces',
           flwrs: 'floral',
+        };
+        const synonymMap: Record<string, string[]> = {
+          centerpiece: ['centerpiece', 'centrepiece'],
+          centrepiece: ['centerpiece', 'centrepiece'],
+          centerpieces: ['centerpieces', 'centrepieces'],
+          centrepieces: ['centerpieces', 'centrepieces'],
         };
         const tokens = searchParam
           .toLowerCase()
@@ -145,9 +149,12 @@ export async function GET(req: NextRequest) {
         filtered = filtered.filter((i) => {
           const hay = `${i.name} ${i.description} ${i.theme} ${i.category?.name || ''}`.toLowerCase();
           const hayWords = hay.split(/[^a-z0-9]+/).filter(Boolean);
-          return tokens.every(
-            (tok) => hay.includes(tok) || (tok.length >= 4 && hayWords.some((hw) => editDist1(tok, hw)))
-          );
+          return tokens.every((tok) => {
+            const variants = synonymMap[tok] || [tok];
+            return variants.some(
+              (v) => hay.includes(v) || (v.length >= 4 && hayWords.some((hw) => editDist1(v, hw)))
+            );
+          });
         });
       }
 
