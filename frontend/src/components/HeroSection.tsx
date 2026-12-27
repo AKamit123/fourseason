@@ -24,31 +24,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
   return (
     <section
       id="home"
-      className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 overflow-hidden text-[#1E1A16]"
+      className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 lg:pb-28 overflow-hidden bg-[#18130F] text-white"
     >
-      {/* Full-Width Luxury Beach Background Banner */}
+      {/* Full-Width Rich Darkened Luxury Beach Background Banner */}
       <img
         src="/ai_home/beach_wedding_banner.jpg"
         alt="Luxury Beach Celebration"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover brightness-[0.82] contrast-[1.08]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/95 via-[#FAF3E8]/85 to-[#FAF3E8]/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#16110D]/88 via-[#16110D]/55 to-[#16110D]/25" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-            <p className="font-script text-2xl sm:text-3xl text-[#B38E36]">
+            <p className="font-script text-2xl sm:text-3xl text-[#F2D17B] drop-shadow-sm">
               {isAr ? 'حيث تتحول الأحلام إلى احتفالات خالدة' : 'Where Dreams Become Timeless Celebrations'}
             </p>
 
-            <h1 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-[#1E1A16]">
+            <h1 className="font-serif text-3xl min-[400px]:text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white drop-shadow-md">
               {isAr ? 'صمّم احتفالك ' : 'Design Your Grand '}
-              <span className="gold-gradient-text block sm:inline">
+              <span className="text-[#E8C56E] block sm:inline">
                 {isAr ? 'بلمسة فاخرة' : 'Celebration'}
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#3D352B] max-w-lg font-medium leading-relaxed">
+            <p className="text-sm sm:text-base text-white/90 max-w-lg font-medium leading-relaxed drop-shadow-sm">
               {isAr
                 ? 'اختر من مخزوننا الفاخر، وشاهد التصميم بالذكاء الاصطناعي بزاوية 16:9، وأرسل دعوات رقمية فاخرة.'
                 : 'Curate real in-house luxury decor, preview your full venue in 16:9 with AI, send digital RSVP invitations, and export instant client proposals.'}
@@ -58,7 +58,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
             <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-3 pt-1">
               <button
                 onClick={onExploreStudio}
-                className="gold-gradient-btn px-7 py-3.5 rounded-full text-white font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-[#B38E36]/25 transition-transform hover:scale-[1.02]"
+                className="gold-gradient-btn px-7 py-3.5 rounded-full text-white font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-black/30 transition-transform hover:scale-[1.02]"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isAr ? 'استكشف الاستوديو' : 'Explore AI Studio'}</span>
@@ -66,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
 
               <button
                 onClick={() => router.push('/packages')}
-                className="px-7 py-3.5 rounded-full bg-white/95 border border-[#DFCCA8] hover:bg-[#FAF4E6] text-[#1E1A16] font-semibold text-xs sm:text-sm transition-colors text-center shadow-xs"
+                className="px-7 py-3.5 rounded-full bg-white/95 border border-[#DFCCA8] hover:bg-[#FAF4E6] text-[#1E1A16] font-semibold text-xs sm:text-sm transition-colors text-center shadow-md"
               >
                 {isAr ? 'تصفح الباقات' : 'Browse Packages'}
               </button>
@@ -74,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
 
             {/* Unified Pill Search Bar */}
             <form onSubmit={handleSearch} className="pt-1 max-w-md">
-              <div className="flex items-center gap-2 p-1.5 rounded-full bg-white/95 border border-[#E6D9C3] shadow-md">
+              <div className="flex items-center gap-2 p-1.5 rounded-full bg-white/95 border border-[#E6D9C3] shadow-lg">
                 <Search className="w-4 h-4 text-[#B38E36] ml-2.5 shrink-0" />
                 <input
                   type="text"
