@@ -152,15 +152,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="min-[420px]:hidden">Plan</span>
             </button>
 
-            <Link
-              href="/portal"
-              className="px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-[#E2D8C6] text-[#1E1A16] bg-white hover:bg-[#FAF5E8] transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
-              title="Customer Login & My Plans"
-            >
-              <User className="w-3.5 h-3.5 text-[#B38E36]" />
-              <span className="hidden min-[380px]:inline">{clientName ? `Hi, ${clientName}` : 'Login'}</span>
-            </Link>
-
             {/* Language Switcher (EN | AR RTL) */}
             <div className="hidden lg:flex items-center bg-[#F5EFE6] border border-[#E2D8C6] rounded-xl p-0.5 text-[10px] font-bold">
               {(['en', 'ar'] as const).map((code) => (
@@ -262,6 +253,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               )}
             </div>
+
+            {/* Login Button (Last position on desktop) */}
+            <Link
+              href="/portal"
+              className="px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-[#E2D8C6] text-[#1E1A16] bg-white hover:bg-[#FAF5E8] transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"
+              title="Customer Login & My Plans"
+            >
+              <User className="w-3.5 h-3.5 text-[#B38E36]" />
+              <span className="hidden min-[380px]:inline">{clientName ? `Hi, ${clientName}` : 'Login'}</span>
+            </Link>
 
             {/* Mobile Sidebar Menu Icon */}
             <button
