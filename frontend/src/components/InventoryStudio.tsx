@@ -28,12 +28,8 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   // Filters
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedTheme, setSelectedTheme] = useState('All');
-  const [searchQuery, setSearchQuery] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return new URLSearchParams(window.location.search).get('q')?.trim() || '';
-    }
-    return '';
-  });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [urlReady, setUrlReady] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'builder'>('grid');
   const loadSeqRef = useRef(0);
 
@@ -47,8 +43,15 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   const themes = ['All', 'Engagement', 'Haldi', 'Hindu Wedding', 'Mehendi', 'Nikah', 'Reception', 'Sufi Night'];
 
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q')?.trim() || '';
+    if (q) setSearchQuery(q);
+    setUrlReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!urlReady) return;
     loadData();
-  }, [selectedCategory, selectedTheme, searchQuery]);
+  }, [urlReady, selectedCategory, selectedTheme, searchQuery]);
 
   const normalizeSearch = (q: string) =>
     q
