@@ -71,6 +71,34 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
     try {
       setLoading(true);
       const normalizedSearch = searchQuery.trim() ? normalizeSearch(searchQuery) : undefined;
+      const filterDemoItems = () => {
+        let list = [...DEMO_ITEMS];
+        if (selectedCategory !== 'All') {
+          list = list.filter(
+            (i) =>
+              i.category?.name?.toLowerCase() === selectedCategory.toLowerCase() ||
+              i.category?.slug?.toLowerCase() === selectedCategory.toLowerCase()
+          );
+        }
+        if (selectedTheme !== 'All') {
+          list = list.filter((i) => i.theme?.toLowerCase() === selectedTheme.toLowerCase());
+        }
+        if (normalizedSearch) {
+          const syn: Record<string, string[]> = {
+            centerpiece: ['centerpiece', 'centrepiece'],
+            centrepiece: ['centerpiece', 'centrepiece'],
+            centerpieces: ['centerpieces', 'centrepieces'],
+            centrepieces: ['centerpieces', 'centrepieces'],
+          };
+          const toks = normalizedSearch.toLowerCase().split(/\s+/).filter(Boolean);
+          list = list.filter((i) => {
+            const hay = `${i.name} ${i.description || ''} ${i.theme || ''} ${i.category?.name || ''}`.toLowerCase();
+            return toks.every((t) => (syn[t] || [t]).some((v) => hay.includes(v)));
+          });
+        }
+        return list;
+      };
+
       const [catsRes, itemsRes] = await Promise.all([
         api.getCategories().catch(() => DEMO_CATEGORIES),
         api.getItems({
@@ -78,7 +106,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
           theme: selectedTheme !== 'All' ? selectedTheme : undefined,
           search: normalizedSearch,
           limit: 100,
-        }).catch(() => ({ items: DEMO_ITEMS })),
+        }).catch(() => ({ items: filterDemoItems() })),
       ]);
       if (seq !== loadSeqRef.current) return;
       setCategories(catsRes?.length ? catsRes : DEMO_CATEGORIES);
