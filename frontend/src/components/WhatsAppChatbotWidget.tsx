@@ -153,7 +153,7 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
   return (
     <>
       {/* Floating Bottom Action Buttons */}
-      <div className="fixed bottom-5 right-4 sm:right-6 z-50 flex items-center gap-2.5">
+      <div className="fixed bottom-3 sm:bottom-5 right-3 sm:right-6 z-30 flex items-center gap-2">
         {/* Direct WhatsApp Icon-Only Button */}
         <a
           href={directWhatsAppUrl}
@@ -169,7 +169,7 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
         {/* AI Concierge Chatbot Launcher Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative flex items-center gap-2 px-4 py-3 rounded-full bg-white border border-[#B38E36] text-[#1E1A16] text-xs font-bold shadow-xl hover:scale-105 active:scale-95 transition-all group"
+          className="relative flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-full bg-white border border-[#B38E36] text-[#1E1A16] text-xs font-bold shadow-xl hover:scale-105 active:scale-95 transition-all group"
           aria-label="Open Four Seasons AI Concierge Chatbot"
         >
           {/* Animated Gold Ring Glow */}
@@ -197,7 +197,7 @@ export const WhatsAppChatbotWidget: React.FC<WhatsAppChatbotWidgetProps> = ({
 
       {/* Floating Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-24px)] sm:w-[400px] h-[560px] max-h-[82vh] bg-[#FAF8F5] border border-[#E8E0D2] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+        <div className="fixed bottom-20 right-3 sm:right-6 z-40 w-[calc(100vw-24px)] sm:w-[400px] h-[520px] max-h-[70dvh] bg-[#FAF8F5] border border-[#E8E0D2] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
           {/* Chat Window Header */}
           <div className="px-5 py-3.5 bg-white border-b border-[#E8E0D2] flex items-center justify-between">
             <div className="flex items-center gap-3">

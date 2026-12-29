@@ -70,6 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setCartOpen(false);
   }, [pathname]);
 
   const navLinks = [
@@ -81,6 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
+    <>
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
         ? 'bg-[#FAF8F5]/95 backdrop-blur-md shadow-md shadow-stone-200/50 border-b border-[#E2D8C6] py-1.5 sm:py-2'
@@ -187,7 +189,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {cartOpen && (
-                <div className="fixed top-16 right-3 sm:right-4 w-80 max-w-[calc(100vw-1.5rem)] bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                <div className="fixed top-16 right-3 sm:right-4 w-80 max-w-[calc(100vw-1.5rem)] bg-white border border-[#E2D4B7] rounded-2xl shadow-2xl p-4 z-[60] space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-[#E8E0D2]">
                     <span className="font-serif font-bold text-sm text-[#1E1A16]">
                       Your Cart ({cartItems.length})
@@ -267,7 +269,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Sidebar Menu Icon */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => {
+                setCartOpen(false);
+                setMobileMenuOpen(true);
+              }}
               aria-label="Open navigation menu"
               className="md:hidden p-2 rounded-xl border border-[#E2D8C6] bg-white hover:bg-[#FAF5E8] text-[#1E1A16] flex items-center justify-center transition-colors shadow-xs"
             >
@@ -276,8 +281,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Slide-Over Sidebar Drawer */}
+      {/* Outside-click backdrop for Cart dropdown */}
+      {cartOpen && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={() => setCartOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Mobile Slide-Over Sidebar Drawer (outside <header> so backdrop-blur never traps fixed positioning on iOS) */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-[100] flex justify-end">
           <div
@@ -374,6 +389,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </aside>
         </div>
       )}
-    </header>
+    </>
   );
 };

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Plus, Check, Eye, Trash2, ArrowRight, Filter, Search, Layers, Info, X, FileText } from 'lucide-react';
 import { api } from '@/lib/api';
 import { DEMO_CATEGORIES, DEMO_ITEMS } from '@/lib/demoData';
@@ -28,8 +28,14 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
   // Filters
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedTheme, setSelectedTheme] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('q')?.trim() || '';
+    }
+    return '';
+  });
   const [viewMode, setViewMode] = useState<'grid' | 'builder'>('grid');
+  const loadSeqRef = useRef(0);
 
   // Combination Builder / Cart State
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -39,15 +45,6 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
 
   // Themes (matching ceremony collections)
   const themes = ['All', 'Engagement', 'Haldi', 'Hindu Wedding', 'Mehendi', 'Nikah', 'Reception', 'Sufi Night'];
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const q = new URLSearchParams(window.location.search).get('q');
-      if (q && q.trim()) {
-        setSearchQuery(q.trim());
-      }
-    }
-  }, []);
 
   useEffect(() => {
     loadData();
@@ -67,6 +64,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
       .join(' ');
 
   const loadData = async () => {
+    const seq = ++loadSeqRef.current;
     try {
       setLoading(true);
       const normalizedSearch = searchQuery.trim() ? normalizeSearch(searchQuery) : undefined;
@@ -79,6 +77,7 @@ export const InventoryStudio: React.FC<InventoryStudioProps> = ({
           limit: 100,
         }).catch(() => ({ items: DEMO_ITEMS })),
       ]);
+      if (seq !== loadSeqRef.current) return;
       setCategories(catsRes?.length ? catsRes : DEMO_CATEGORIES);
       if (Array.isArray(itemsRes?.items)) {
         if (

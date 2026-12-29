@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sparkles, Search, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -19,6 +19,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
   const [heroSearch, setHeroSearch] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [catalogItems, setCatalogItems] = useState<any[]>(DEMO_ITEMS);
+  const searchBoxRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: PointerEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutside);
+    return () => document.removeEventListener('pointerdown', handleOutside);
+  }, []);
 
   useEffect(() => {
     api
@@ -128,20 +139,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
             </div>
 
             {/* Unified Pill Search Bar with Live Suggestions */}
-            <form onSubmit={handleSearch} className="pt-1 max-w-md relative z-30">
+            <form ref={searchBoxRef} onSubmit={handleSearch} className="pt-1 max-w-md relative z-30">
               <div className="flex items-center gap-2 p-1.5 rounded-full bg-white/95 border border-[#E6D9C3] shadow-lg">
                 <Search className="w-4 h-4 text-[#B38E36] ml-2.5 shrink-0" />
                 <input
                   type="text"
                   value={heroSearch}
                   onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                   onChange={(e) => {
                     setHeroSearch(e.target.value);
                     setSearchFocused(true);
                   }}
                   placeholder={isAr ? 'ابحث عن منداب، مسرح، باقة...' : 'Search mandaps, stages, floral decor, DJ...'}
-                  className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-[#1E1A16] placeholder-[#9B9183] py-1 focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent text-[16px] sm:text-sm text-[#1E1A16] placeholder-[#9B9183] py-1 focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -162,13 +172,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPlanner, onExplo
                       <ArrowRight className="w-3.5 h-3.5 text-[#B38E36]" />
                     </button>
                   ) : (
-                    <div className="divide-y divide-[#F3ECE0] max-h-72 overflow-y-auto">
+                    <div className="divide-y divide-[#F3ECE0] max-h-64 overflow-y-auto">
                       {suggestions.map((s) => (
                         <button
                           key={s.id}
                           type="button"
-                          onMouseDown={(e) => {
-                            e.preventDefault();
+                          onClick={() => {
                             setSearchFocused(false);
                             router.push(s.href);
                           }}
