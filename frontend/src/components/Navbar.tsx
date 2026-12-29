@@ -147,6 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <button
               onClick={onOpenPlanner}
+              suppressHydrationWarning
               className="gold-gradient-btn px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-md shadow-[#B38E36]/20 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap text-white"
             >
               <Sparkles className="w-3.5 h-3.5 text-white flex-shrink-0" />
@@ -176,6 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => setCartOpen((o) => !o)}
+                suppressHydrationWarning
                 className="relative px-2.5 py-1.5 rounded-xl border border-[#E2D8C6] bg-white hover:bg-[#FAF5E8] text-[#1E1A16] flex items-center gap-1.5 text-[11px] font-bold transition-colors shadow-xs"
                 title="View Cart"
               >
